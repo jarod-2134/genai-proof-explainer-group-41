@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE';
-pptx.title = 'Proof Explanation Studio: from proof to insight';
+pptx.title = 'Explaining Lean proofs';
 pptx.author = 'GenAI project team';
 pptx.subject = 'Creative explanations, architecture and development roadmap';
 pptx.lang = 'en-GB';
@@ -11,8 +11,8 @@ pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
 const C = {
   bg: '0D1B2A', panel: '172B40', raised: '20394F', line: '36556C',
-  white: 'F3F7FA', muted: 'A9BDCC', lean: '68D0C6', model: 'B9A2ED',
-  ours: 'F2BA78', purple: '41375B', teal: '164B50', amber: '54402D',
+  white: 'F3F7FA', muted: 'A9BDCC', lean: '83C2BA', model: 'ACB7CA',
+  ours: 'D9C6A6', purple: '172B40', teal: '172B40', amber: '172B40',
 };
 const S = pptx.ShapeType;
 const refs = {
@@ -25,7 +25,7 @@ const refs = {
   mathlib: 'https://github.com/leanprover-community/mathlib4',
   creativity: 'https://doi.org/10.1145/1323688.1323689',
 };
-const morphSlides = [5, 7, 9];
+const morphSlides = [5, 7];
 
 function t(slide, value, x, y, w, h, size = 24, extra = {}) {
   slide.addText(value, { x, y, w, h, fontFace: 'Libron', fontSize: size,
@@ -47,11 +47,8 @@ function dot(slide, x, y, d, fill, name, border = fill) {
 }
 function base(section, title, n) {
   const slide = pptx.addSlide(); slide.background = { color: C.bg };
-  t(slide, section, 0.68, 0.32, 11.9, 0.35, 15, { color: C.muted });
-  t(slide, title, 0.68, 0.88, 11.95, 0.95, 33, { bold: true });
-  ln(slide, 0.75, 7.12, 1.52, 7.12);
-  [C.lean, C.model, C.ours].forEach((c, i) => dot(slide, 0.73 + i * 0.34, 7.055, 0.13, c));
-  t(slide, 'Proof Explanation Studio', 1.83, 6.97, 7.9, 0.29, 11, { color: C.muted });
+  t(slide, title, 0.78, 0.67, 11.75, 1.0, 32);
+  t(slide, section.replace(' · ', ' / '), 0.8, 6.97, 10.5, 0.29, 11, { color: C.muted });
   t(slide, String(n).padStart(2, '0'), 12.05, 6.95, 0.55, 0.3, 12, { color: C.muted, align: 'right' });
   return slide;
 }
@@ -62,7 +59,7 @@ function tile(slide, label, x, y, fill, name, w = 1.25) {
   t(slide, label, x, y, w, w, 36, { bold: true, color: C.bg,
     fill: { color: fill }, line: { color: fill }, align: 'center', objectName: name });
 }
-function network(slide, x, y, w, h, small = false, animate = false) {
+function network(slide, x, y, w, h, small = false) {
   const d = small ? 0.22 : 0.33;
   const points = Array.from({ length: 4 }, (_, col) =>
     Array.from({ length: 4 }, (_, row) => ({ x: x + col * w / 3, y: y + row * h / 3 })));
@@ -70,14 +67,12 @@ function network(slide, x, y, w, h, small = false, animate = false) {
     points[c + 1].forEach((b, q) => {
       const highlight = r === q;
       ln(slide, a.x + d / 2, a.y + d / 2, b.x + d / 2, b.y + d / 2,
-        highlight ? '6B668E' : C.line,
-        animate && highlight ? `wipe_${c + 1}_path_${r}` : `!!net_edge_${c}_${r}_${q}`,
-        false, highlight ? 1.7 : 0.55);
+        C.line, `net_edge_${c}_${r}_${q}`, false, highlight ? 1.0 : 0.55);
     });
   }));
   points.forEach((layer, c) => layer.forEach((p, r) =>
     dot(slide, p.x, p.y, d, c === 0 ? C.lean : c === 3 ? C.ours : C.model,
-      `!!net_node_${c}_${r}`, C.bg)));
+      `net_node_${c}_${r}`, C.bg)));
 }
 function logic(reassembled) {
   const title = reassembled ? 'Reassemble them for the goal' : 'Start from what the proof gives us';
@@ -97,7 +92,7 @@ function logic(reassembled) {
 function rectangle(split) {
   const n = split ? 7 : 6;
   const s = base('Example 2 · rewriting as a change of representation',
-    split ? 'The grouping changes; the quantity stays' : 'The same objects can tell a clearer story', n);
+    split ? 'Separate the two groups' : 'A visual explanation of distributivity', n);
   t(s, 'a × (b + c) = a × b + a × c', 0.82, 2.02, 11.6, 0.75, 31, { fontFace: 'Cambria Math', color: C.lean });
   const size = 0.58, gap = 0.045;
   for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) {
@@ -110,21 +105,22 @@ function rectangle(split) {
     t(s, '12', 2.13, 5.48, 2.46, 0.65, 30, { align: 'center' });
     t(s, '+', 4.92, 3.85, 0.5, 0.6, 30, { align: 'center' });
     t(s, '9', 5.62, 5.48, 1.84, 0.65, 30, { align: 'center' });
-    t(s, 'One rewrite, made visible.', 8.43, 3.48, 3.8, 1.2, 28, { bold: true });
+    t(s, '3 × (4 + 3)\n= 3 × 4 + 3 × 3', 8.43, 3.48, 3.8, 1.2, 25, { fontFace: 'Cambria Math' });
   }
   note(s, 'A candidate explanation of distributivity over natural numbers. The illustration uses three rows and seven columns. Morph between slides 6 and 7 preserves the identities of all twenty-one tiles while moving them into groups of twelve and nine. A finite numeric picture illustrates an instance rather than proving the universal theorem. The source Lean proof may use a different strategy; in that case this is an additional intuition, not a transcript of the source derivation. The initial implementation must make that provenance distinction explicit and account for boundary cases such as zero.');
 }
 
 {
-  const s = base('Research proposal', 'From proof to insight', 1);
-  t(s, 'Proof Explanation\nStudio', 0.8, 2.03, 6.25, 1.7, 43, { bold: true });
-  t(s, 'GenAI turns Lean proofs into\nexplanations people can work with.', 0.84, 4.16, 6.1, 1.02, 25);
-  network(s, 7.7, 2.14, 3.6, 2.85, false, true);
-  t(s, 'Formal meaning. Creative explanation.', 0.85, 6.05, 11.6, 0.65, 25, { color: C.ours });
-  note(s, 'The project asks how a checked proof can become useful human understanding. We reuse existing Lean proofs and a pretrained generative model, then build the context, mathematical block vocabulary and interaction around them. The neural drawing is conceptual, not a claim about the actual internal layers of a transformer. Its staged signals introduce the circuit visual theme. The application remains a proposal; diagrams and examples in this deck are design illustrations, and no user-study results are claimed. Prepared with Codex assistance.', ['openai', 'creativity']);
+  const s = base('Research proposal', 'Explaining Lean proofs', 1);
+  t(s, 'Can GenAI make a checked\nproof easier to understand?', 0.84, 2.35, 6.1, 1.8, 28);
+  rect(s, 7.35, 2.35, 5.12, 2.75);
+  t(s, 'example (P Q : Prop) :\n  P ∧ Q → Q ∧ P := by\n  intro h\n  exact And.intro h.right h.left',
+    7.6, 2.72, 4.62, 1.95, 16, { fontFace: 'Consolas', lineSpacingMultiple: 1.22 });
+  t(s, 'Generate explanations and visual objects from existing proofs.', 0.85, 5.85, 11.6, 0.75, 24);
+  note(s, 'The project asks how a checked proof can become useful human understanding. We reuse existing Lean proofs and a pretrained generative model, then build the context, mathematical block vocabulary and interaction around them. The code fragment illustrates a conjunction proof; it has not been checked locally. The application remains a proposal; diagrams and examples in this deck are design illustrations, and no user-study results are claimed. Prepared with Codex assistance.', ['openai', 'creativity']);
 }
 {
-  const s = base('The problem', 'Verification leaves an explanation gap', 2);
+  const s = base('The problem', 'A checked proof still needs an explanation', 2);
   rect(s, 0.82, 2.25, 5.8, 3.35);
   t(s, 'example (P Q : Prop) :\n  And P Q -> And Q P := by\n  intro h\n  exact And.intro h.right h.left',
     1.08, 2.74, 5.28, 2.0, 19, { fontFace: 'Consolas', lineSpacingMultiple: 1.22 });
@@ -134,41 +130,41 @@ function rectangle(split) {
   note(s, 'OpenAI\'s October mathematics release includes Lean formalizations and discusses improving mathematical exposition and human understanding. The repository also contains artifacts at different verification stages, so selected proofs still need local checking. The small code fragment here is illustrative and has not been executed locally. A formal validity result does not certify the explanatory prose or the visual analogy. We want readers to understand assumptions, key moves and reusable ideas.', ['openai', 'lean', 'check']);
 }
 {
-  const s = base('The idea', 'An explanation you can question and reshape', 3);
+  const s = base('The idea', 'Let the reader choose how to explore the proof', 3);
   rect(s, 0.85, 2.32, 5.2, 2.05, C.teal);
-  t(s, 'The proof fixes\nthe mathematics.', 1.15, 2.68, 4.6, 1.15, 29, { bold: true, color: C.lean });
+  t(s, 'Keep the theorem\nand its assumptions.', 1.15, 2.68, 4.6, 1.15, 29, { color: C.lean });
   rect(s, 6.55, 2.32, 5.9, 2.05, C.purple);
-  t(s, 'GenAI chooses\nthe representation.', 6.86, 2.68, 5.25, 1.15, 29, { bold: true, color: C.model });
+  t(s, 'Generate a way\nto explain each step.', 6.86, 2.68, 5.25, 1.15, 29);
   ['Show objects', 'Explain this step', 'Try another view'].forEach((v, i) => {
-    rect(s, 0.88 + i * 4.02, 5.3, 3.6, 0.9, C.panel, undefined, C.ours);
+    rect(s, 0.88 + i * 4.02, 5.3, 3.6, 0.9, C.panel);
     t(s, v, 1.02 + i * 4.02, 5.49, 3.32, 0.5, 21, { align: 'center', color: C.ours });
   });
   note(s, 'The primary user is a student or tutor working through an existing proof and preparing an explanation for someone else. Their creative activity is choosing and revising a pedagogical representation. The model can group steps, choose among supported objects and animations, vary detail and respond to questions. Formal types, assumptions, scopes and source references constrain the mathematical content. This is a design aim, not a guarantee that a generated analogy is faithful. Human control and expert review are part of the proposed workflow.', ['creativity']);
 }
 logic(false); logic(true); rectangle(false); rectangle(true);
 {
-  const s = base('Architecture · existing neural model', 'Reuse the model. Give it mathematical context.', 8);
-  network(s, 3.6, 2.55, 5.63, 2.6, false, true);
+  const s = base('Architecture · existing neural model', 'An existing model proposes the scene', 8);
+  network(s, 3.6, 2.55, 5.63, 2.6);
   t(s, 'Proof context', 0.78, 3.22, 2.55, 1.1, 27, { color: C.lean, bold: true });
   t(s, 'Candidate\nscene plan', 10.05, 3.22, 2.5, 1.1, 26, { color: C.ours, bold: true });
   t(s, 'An existing pretrained model', 3.17, 5.6, 6.7, 0.7, 28, { color: C.model, align: 'center' });
   t(s, 'Conceptual network view; the internal layers are illustrative.', 1.0, 6.45, 11.3, 0.3, 14, { color: C.muted, align: 'center' });
-  note(s, 'This is the requested neural-network representation. The lines and nodes are a conceptual view of information moving through an existing pretrained generative model; they are not the literal architecture of a particular transformer. We are not proposing training a new neural network or adding neurons. Proof context enters and a structured candidate scene plan leaves. Click through the highlighted paths to show information flow. The next slide keeps the same matched neural nodes and shrinks the model to show where our components fit.');
+  note(s, 'The lines and nodes are a conceptual view of an existing pretrained generative model; they are not the literal architecture of a particular transformer. We are not proposing training a new neural network or adding neurons. Proof context enters and a structured candidate scene plan leaves. This diagram stays still so the presenter can explain the input and output. The next slide shows where our components fit.');
 }
 {
-  const s = base('Architecture · where we slot in', 'We build the context, constraints and interaction', 9);
-  rect(s, 0.78, 2.4, 3.3, 2.9, C.amber, undefined, C.ours);
+  const s = base('Architecture · where we slot in', 'Our components around the model', 9);
+  rect(s, 0.78, 2.4, 3.3, 2.9, C.panel);
   t(s, 'Proof adapter', 1.03, 2.65, 2.82, 0.65, 27, { bold: true, color: C.ours });
   t(s, 'Goals and scope\nSource-linked steps\nBlock catalogue', 1.03, 3.43, 2.82, 1.65, 20);
-  network(s, 5.0, 3.02, 2.5, 1.85, true, false);
+  network(s, 5.0, 3.02, 2.5, 1.85, true);
   t(s, 'Pretrained model', 4.43, 5.37, 3.85, 0.6, 23, { color: C.model, align: 'center' });
   ln(s, 4.18, 3.83, 4.78, 3.83, C.ours, undefined, true);
   ln(s, 7.9, 3.83, 8.5, 3.83, C.ours, undefined, true);
-  rect(s, 8.77, 2.4, 3.77, 2.9, C.amber, undefined, C.ours);
+  rect(s, 8.77, 2.4, 3.77, 2.9, C.panel);
   t(s, 'Validator + view', 9.03, 2.65, 3.25, 0.65, 27, { bold: true, color: C.ours });
   t(s, 'Check the scene\nRender objects + moves\nLog user choices', 9.03, 3.43, 3.25, 1.65, 20);
-  t(s, 'Our contribution surrounds the model.', 0.9, 6.25, 11.6, 0.5, 25, { color: C.ours });
-  note(s, 'Morph moves the same schematic network into a smaller central position. Amber identifies the parts we propose to implement, rather than changes to the model weights. The left adapter exports and packages checked proof context plus a typed block catalogue. Regex can classify exported event labels and suggest candidate blocks. The right side validates the generated scene, renders accepted operations and records human choices. Semantic checks cover references, type/domain information and scope; they do not certify every sentence or analogy. The model-facing contract and renderer are the central engineering interface. All components are proposed, not implemented.', ['lean', 'check', 'widgets']);
+  t(s, 'Regex routes exported events to candidate block types.', 0.9, 6.25, 11.6, 0.5, 24);
+  note(s, 'The diagram is static. The two labelled panels are the parts we propose to build. The left adapter exports and packages checked proof context plus a typed block catalogue. Regex can classify exported event labels and suggest candidate blocks. The right side validates the generated scene, renders accepted operations and records human choices. Semantic checks cover references, type/domain information and scope; they do not certify every sentence or analogy. The model-facing contract and renderer are the central engineering interface. All components are proposed, not implemented.', ['lean', 'check', 'widgets']);
 }
 {
   const s = base('Implementation · the shared interface', 'The scene plan is our shared interface', 10);
@@ -183,7 +179,7 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'The development guide specifies ProofRecord, BlockSpec and ScenePlan. This slide shows only an illustrative node fragment, not a complete valid plan or an exported result. The backend checks version/hash, source IDs, types, local scopes and catalogue actions before the frontend renders it. Moving a tile changes layout; a mathematical transformation requires a supported operation and proof event. Proposed stack: Lean exporter, Python/FastAPI/Pydantic contracts and a React/TypeScript/SVG renderer. These choices must be tested in the first integration spike.');
 }
 {
-  const s = base('Development · the first vertical slice', 'Build one complete explanation loop first', 11);
+  const s = base('Development · first prototype', 'From two source proofs to an interactive scene', 11);
   const stages = [
     ['Check', 'Two proofs', C.lean], ['Export', 'proof.json', C.lean],
     ['Generate', 'scene.json', C.model], ['Validate', 'Accepted plan', C.ours], ['Render', 'Interactive scene', C.ours],
@@ -200,7 +196,7 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'Do not start by building a general proof visualiser. Select two small existing proofs, ideally a short equality and induction example. Build and inspect the source, then export usable context. Implement a hand-authored fixture scene and a validator before connecting the model. Only then add bounded generation and repair. Save accepted scenes so the demonstration replays without a live API call. The development guide gives proposed modules, contracts, acceptance checks and fallbacks. No application is implemented by this presentation.');
 }
 {
-  const s = base('Planning · checkpoints', 'Six weeks from source proofs to a tested demo', 12);
+  const s = base('Planning · checkpoints', 'Development schedule', 12);
   const milestones = [
     ['25 Oct–1 Nov', 'Proofs + exporter', 'Two usable records'],
     ['2–8 Nov', 'Blocks + fixture UI', 'Inspect and manipulate'],
@@ -211,8 +207,8 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   ];
   milestones.forEach(([date, title, out], i) => {
     const col = i % 3, row = Math.floor(i / 3), x = 0.88 + col * 4.16, y = 2.16 + row * 1.85;
-    dot(s, x, y + 0.1, 0.2, i < 2 ? C.lean : i < 4 ? C.model : C.ours, `wipe_${row + 1}_dot${i}`);
-    if (col < 2) ln(s, x + 0.35, y + 0.2, x + 3.75, y + 0.2, C.line, `wipe_${row + 1}_line${i}`);
+    dot(s, x, y + 0.1, 0.2, C.lean);
+    if (col < 2) ln(s, x + 0.35, y + 0.2, x + 3.75, y + 0.2, C.line);
     t(s, date, x, y + 0.42, 3.65, 0.44, 19, { color: C.muted });
     t(s, title, x, y + 0.94, 3.65, 0.57, 24, { bold: true });
     t(s, out, x, y + 1.52, 3.65, 0.43, 18);
@@ -221,7 +217,7 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'These are proposed engineering checkpoints based on the supplied course schedule, not verified portal entries. Week one freezes usable proof input and a shared contract. Week two builds the fixture renderer and validator in parallel. Week three connects one pretrained model and bounded repair. Week four integrates and prepares reviewed tasks. Week five runs a small consenting pilot if recruitment permits. Week six freezes the demonstration, with demo slides due 7 December. Keep the remaining time for analysis and the final report due 23 December at 23:59. The guide contains acceptance criteria and what to cut if time becomes short.');
 }
 {
-  const s = base('Planning · ownership and dependencies', 'Parallel work starts after the shared contract', 13);
+  const s = base('Planning · ownership and dependencies', 'Workstreams and handoffs', 13);
   const work = [
     ['Formal source', 'Proof selections + export', C.lean],
     ['Model + contracts', 'Scene plans + validator', C.model],
@@ -239,7 +235,7 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'Responsibilities are proposed roles, not assigned people. For a two-person team, combine formal source with validation, and model orchestration with rendering; share evaluation and mathematical review. The shared scene contract is the coordination point. The critical dependency is obtaining reliable proof context. Source extraction blocks grounding; model access and budget block generation; reviewed tasks and consenting recruitment block the user study. The roadmap guide specifies handoffs and acceptance checks.');
 }
 {
-  const s = base('Evaluation', 'Understanding is the outcome we test', 14);
+  const s = base('Evaluation', 'Does the explanation improve understanding?', 14);
   rect(s, 0.9, 2.3, 5.35, 1.25, C.panel);
   rect(s, 6.72, 2.3, 5.65, 1.25, C.purple);
   t(s, 'Fixed explanation', 1.15, 2.6, 4.85, 0.6, 27, { bold: true, align: 'center' });
@@ -250,7 +246,7 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'Use technical ablations to separate better grounding from visual composition, then select two principal conditions for a small counterbalanced pilot with matched proofs. An expert rubric scores reconstruction, necessary assumptions and bounded transfer. Experts also assess unsupported mathematical claims, domain and scope errors, misleading visual operations and missing conditions. Record user edits and selected alternatives as evidence about explanation authoring. Confidence and attractive visuals alone do not establish understanding. Sample size and recruitment are not yet fixed.');
 }
 {
-  const s = base('Development · fallbacks', 'Keep the smallest complete system working', 15);
+  const s = base('Development · fallbacks', 'If a component fails', 15);
   const rows = [
     ['Export integration stalls', 'Use reviewed cached proof records'],
     ['The model proposes an invalid scene', 'One repair, then a disclosed fixed view'],
@@ -266,8 +262,8 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'The fallback preserves the core research task. Cached records must come from pinned checked sources, with manual annotations labelled and reviewed if needed. Keep opaque events opaque rather than inventing their substeps. Planning uses at most one initial generation and one repair within configured time and token limits. A cached scene or fixed proof view is disclosed as a fallback. Save rejected attempts. If time runs short, cut hardware, advanced proofs, extra representations and corpus growth before cutting validation or replay.');
 }
 {
-  const s = base('The next step', 'Make verified ideas usable by people', 16);
-  t(s, 'Two Lean proofs.\nOne complete explanation loop.', 0.87, 2.14, 11.5, 1.65, 39, { bold: true });
+  const s = base('The next step', 'First prototype and later extensions', 16);
+  t(s, 'Two existing Lean proofs,\nexplained step by step.', 0.87, 2.14, 11.5, 1.65, 36);
   const items = [['Screen objects', C.lean], ['Tangible pieces', C.model], ['Advanced proof ideas', C.ours]];
   items.forEach(([v, c], i) => {
     const x = 0.94 + i * 4.1;
@@ -291,6 +287,6 @@ logic(false); logic(true); rectangle(false); rectangle(true);
   note(s, 'Titles are clickable. These sources support motivation, existing work and technical grounding, not results from our unbuilt system. The deck and accompanying development guide were prepared with Codex assistance. All native diagrams are original candidate designs. Libron is embedded with its licence retained in the source assets. No local Lean verification, prototype implementation, user-study outcome or course submission is claimed.', Object.keys(refs));
 }
 
-pptx.writeFile({ fileName: path.join(__dirname, 'proof-explanation-studio.pptx') });
+pptx.writeFile({ fileName: path.join(__dirname, 'proof-explanation-studio-revised.pptx') });
 require('node:fs').writeFileSync(path.join(__dirname, 'animation-plan.json'),
-  JSON.stringify({ morphSlides, morphDuration: 1.15, entranceDuration: 0.5 }, null, 2) + '\n');
+  JSON.stringify({ morphSlides, morphDuration: 1.15 }, null, 2) + '\n');

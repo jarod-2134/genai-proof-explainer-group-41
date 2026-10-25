@@ -8,7 +8,7 @@ The chosen input is **existing Lean 4 proofs**, whether written by humans or AI.
 
 - [Research analysis and proposed implementation](docs/research-plan.md)
 - [Proposal presentation outline](docs/proposal-outline.md)
-- [Proposal PowerPoint](presentation/proof-explanation-studio.pptx), [PDF](presentation/proof-explanation-studio.pdf) and [motion preview](presentation/proof-motion-preview.mp4)
+- [Proposal PowerPoint](presentation/proof-explanation-studio-revised.pptx), [PDF](presentation/proof-explanation-studio-revised.pdf) and [motion preview](presentation/proof-motion-preview-revised.mp4)
 - [Development roadmap and build guide](docs/development-guide.md)
 - [Local skills and sources](docs/skills.md)
 

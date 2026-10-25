@@ -1,9 +1,7 @@
 {
   "morphSlides": [
     5,
-    7,
-    9
+    7
   ],
-  "morphDuration": 1.15,
-  "entranceDuration": 0.5
+  "morphDuration": 1.15
 }

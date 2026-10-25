@@ -1,8 +1,8 @@
 # Proposal presentation structure
 
-Latest: [PowerPoint](../presentation/proof-explanation-studio.pptx), [PDF](../presentation/proof-explanation-studio.pdf), [motion preview](../presentation/proof-motion-preview.mp4). The deck has 16 story slides plus a reference appendix. The [development guide](development-guide.md) expands the engineering plan.
+Latest: [PowerPoint](../presentation/proof-explanation-studio-revised.pptx), [PDF](../presentation/proof-explanation-studio-revised.pdf), [motion preview](../presentation/proof-motion-preview-revised.mp4). The deck has 16 story slides plus a reference appendix. The [development guide](development-guide.md) expands the engineering plan.
 
-1. **From proof to insight:** the project's purpose and circuit theme.
+1. **Explaining Lean proofs:** the research question and an illustrative Lean fragment.
 2. **The explanation gap:** a checked result still needs human interpretation.
 3. **Creative control:** fixed mathematical meaning, user-directed representations.
 4–5. **Logical building blocks:** briefly show a conjunction and its reassembly. Morph moves the same objects directly into the goal.

@@ -1,5 +1,5 @@
 param(
-    [string]$PresentationPath = (Join-Path $PSScriptRoot 'proof-explanation-studio.pptx')
+    [string]$PresentationPath = (Join-Path $PSScriptRoot 'proof-explanation-studio-revised.pptx')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,32 +16,10 @@ try {
     $powerPoint.DisplayAlerts = 1
     $presentation = $powerPoint.Presentations.Open($resolvedDeck, 0, 0, 0)
     $animationPlan = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'animation-plan.json') -Raw | ConvertFrom-Json
-    $effectCount = 0
-    $clickCount = 0
     foreach ($slide in $presentation.Slides) {
         $sequence = $slide.TimeLine.MainSequence
         while ($sequence.Count -gt 0) { $sequence.Item(1).Delete() }
-        $stages = @{}
-        foreach ($shape in $slide.Shapes) {
-            if ($shape.Name -match '^(reveal|wipe)_(\d+)_') {
-                $effectId = if ($Matches[1] -eq 'wipe') { 22 } else { 10 }
-                $stage = [int]$Matches[2]
-                if (-not $stages.ContainsKey($stage)) { $stages[$stage] = @() }
-                $stages[$stage] += @{ Shape = $shape; EffectId = $effectId }
-            }
-        }
-        foreach ($stage in ($stages.Keys | Sort-Object)) {
-            $first = $true
-            foreach ($entry in $stages[$stage]) {
-                $trigger = if ($first) { 1 } else { 2 }
-                $effect = $sequence.AddEffect($entry.Shape, $entry.EffectId, 0, $trigger)
-                $effect.Timing.Duration = $animationPlan.entranceDuration
-                if ($entry.EffectId -eq 22) { $effect.EffectParameters.Direction = 2 }
-                $first = $false
-                $effectCount++
-            }
-            $clickCount++
-        }
+        $slide.SlideShowTransition.EntryEffect = 0
         if ($animationPlan.morphSlides -contains $slide.SlideIndex) {
             $slide.SlideShowTransition.EntryEffect = 3954
             $slide.SlideShowTransition.Duration = $animationPlan.morphDuration
@@ -69,7 +47,7 @@ try {
         throw 'Presentation has text outside its assigned text box.'
     }
     Write-Output ('Exported {0} slides; no text-box overflow detected.' -f $presentation.Slides.Count)
-    Write-Output ('Added {0} click stages across {1} effects, plus {2} Morph transitions.' -f $clickCount, $effectCount, $animationPlan.morphSlides.Count)
+    Write-Output ('Kept {0} Morph transitions for proof objects; all other slides are static.' -f $animationPlan.morphSlides.Count)
     Write-Output $pdfPath
     Write-Output $previewPath
 } finally {
