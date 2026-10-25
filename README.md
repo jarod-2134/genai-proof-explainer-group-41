@@ -8,7 +8,8 @@ The chosen input is **existing Lean 4 proofs**, whether written by humans or AI.
 
 - [Research analysis and proposed implementation](docs/research-plan.md)
 - [Proposal presentation outline](docs/proposal-outline.md)
-- [Proposal PowerPoint](presentation/proof-explanation-proposal-clean.pptx) and [PDF](presentation/proof-explanation-proposal-clean.pdf)
+- [Proposal PowerPoint](presentation/proof-explanation-studio.pptx), [PDF](presentation/proof-explanation-studio.pdf) and [motion preview](presentation/proof-motion-preview.mp4)
+- [Development roadmap and build guide](docs/development-guide.md)
 - [Local skills and sources](docs/skills.md)
 
 ## Proposed first version
@@ -26,7 +27,7 @@ git clone https://github.com/jarod-2134/genai-proof-explainer.git
 cd genai-proof-explainer
 ```
 
-There is no application to run yet. Runtime requirements and run instructions will be added with the prototype. The proposed components are a version-pinned Lean project/exporter, a structured proof representation, one pretrained model, a constrained explanation/scene format and a deterministic renderer. The interface framework is still undecided.
+There is no application to run yet. Runtime requirements and run instructions will be added with the prototype. The proposed components are a version-pinned Lean project/exporter, a structured proof representation, one pretrained model, a constrained explanation/scene format and a deterministic renderer. The proposed stack uses Python/FastAPI/Pydantic for orchestration and contracts, and React/TypeScript/SVG for the interface; these selections still need a feasibility check.
 
 Use small commits throughout development. Keep human-study data, credentials, model weights, and raw private logs out of Git. The original course PDFs stay local; obtain them from the course materials. Skills also stay local; see the skills guide for team setup.
 
@@ -40,4 +41,5 @@ On 25 October 2026, Codex assisted with reviewing the supplied course materials,
 - **25 October 2026:** direction refined to existing Lean proofs, generative explanations and visual building blocks; screen-based interaction first and tangible pieces eventually.
 - **25 October 2026:** proposal presentation created with eight main slides, a references slide, speaker notes and a PDF export, assisted by Codex. Rebuild instructions are in [presentation/README.md](presentation/README.md).
 - **25 October 2026:** presentation simplified to six slides with three visual examples and click-to-reveal animations. Technical detail and references moved to speaker notes.
+- **25 October 2026:** expanded presentation rebuilt with a circuit theme, moving proof pieces, a neural-model architecture view, implementation contracts, a six-week roadmap and workstreams. Added a practical development guide and rendered motion preview.
 - **Proposed responsibilities, not assigned:** Lean extraction and proof selection; generative explanation and visual interaction; evaluation/data; report and presentation. Combine responsibilities for a two-person team. Record actual names and contributions here when the team allocates work.

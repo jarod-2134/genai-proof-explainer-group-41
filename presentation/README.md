@@ -1,14 +1,23 @@
-# Proposal presentation
+# Proof Explanation Studio presentation
 
-- `proof-explanation-proposal-clean.pptx`: latest six-slide presentation with speaker notes and staged animations.
-- `proof-explanation-proposal-clean.pdf`: static export showing the complete diagrams.
-- `build_proposal.cjs`: editable slide source. Diagrams use native PowerPoint shapes.
+Latest deliverables:
 
-The revised deck centres on three examples: rearranging a conjunction, splitting a rectangle, and growing squares with odd numbers. Slides 2, 3 and 4 use five click-to-reveal stages in total. Play the PowerPoint in Slide Show mode to see them; the PDF is static. References, technical detail and the proposal's limitations are in the speaker notes. The earlier nine-slide files are retained because the original PowerPoint was locked during revision.
+- [PowerPoint](proof-explanation-studio.pptx): 19 slides with speaker notes, native editable diagrams and embedded Libron.
+- [PDF](proof-explanation-studio.pdf): static slide states.
+- [Motion preview](proof-motion-preview.mp4): a short rendered excerpt showing moving proof pieces, rectangle partitioning and the model making room for our components.
+- [Development guide](../docs/development-guide.md): proposed stack, contracts, practical build sequence, dated checkpoints, roles and fallbacks.
+
+The circuit theme uses teal for formal context, violet for the existing pretrained model and amber for the parts we propose to build. The neural drawing is conceptual; it is not a literal transformer architecture or a proposal to add neurons. Examples remain candidate designs, not outputs from an implemented application.
+
+## Playback
+
+Use Slide Show mode in a recent desktop PowerPoint for the full animations. Slides 4–6 move the same proof pieces; slides 7–8 partition the same tiles; slides 10–11 resize the model and introduce our surrounding modules. These use Morph. Wipe sequences show network flow, square growth and roadmap progression. The PDF is static; the MP4 demonstrates the actual rendered motion.
+
+The previous nine-slide and six-slide versions are retained under their earlier filenames. The latest files above supersede them.
 
 ## Rebuild
 
-Use Node.js and run these commands from this directory:
+Install the bundled Libron regular/bold fonts, then run from this directory with Node.js and Microsoft PowerPoint on Windows:
 
 ```powershell
 npm ci
@@ -16,6 +25,6 @@ npm run build
 .\export_proposal.ps1
 ```
 
-The export script requires Microsoft PowerPoint on Windows. Install the bundled Libron regular and bold fonts before rebuilding so layout matches the checked version. It applies the click stages to named shapes, embeds fonts, exports PDF and slide PNGs, and checks text-box bounds. Temporary previews go in the ignored `.local/presentation-preview` folder. It closes only the presentation it opened and does not quit PowerPoint when other presentations were already open.
+The generator writes the deck and `animation-plan.json`. The export script applies the animation plan, embeds fonts, exports PDF and slide PNGs, and checks text-box bounds. Temporary previews are in the ignored `.local/presentation-preview` folder. Existing user presentations remain open.
 
-The Libron font files retain their SIL Open Font License and copyright notice in `assets/fonts`. The generated slide text and visuals were prepared with Codex assistance from the team's agreed research plan. Review and add the team's names before submission if required by the course.
+Libron's SIL Open Font License and copyright notice are retained in `assets/fonts`. Source references and the Codex assistance declaration are in the deck and notes. Review the proposal and add team names if the course requires them; no submission has been performed.
