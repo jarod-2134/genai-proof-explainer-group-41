@@ -1,0 +1,11 @@
+{
+  "name": "proof-explanation-proposal",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build_proposal.cjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

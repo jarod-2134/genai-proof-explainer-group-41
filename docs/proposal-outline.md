@@ -1,6 +1,6 @@
 # Proposal presentation outline
 
-Updated to the chosen Lean-proof direction. Outline only; no slide deck has been created. The supplied schedule lists submission on **26 October 2026**, with presentations on **28 and 30 October**. Eight slides is a suggestion, not a course requirement.
+Updated to the chosen Lean-proof direction. The [PowerPoint](../presentation/proof-explanation-proposal.pptx) and [PDF](../presentation/proof-explanation-proposal.pdf) now follow this outline, with eight main slides and a references slide. The supplied schedule lists submission on **26 October 2026**, with presentations on **28 and 30 October**. Eight main slides is a design choice, not a course requirement.
 
 ## Slide 1: From a checked proof to a human explanation
 

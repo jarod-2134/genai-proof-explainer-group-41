@@ -8,6 +8,7 @@ The chosen input is **existing Lean 4 proofs**, whether written by humans or AI.
 
 - [Research analysis and proposed implementation](docs/research-plan.md)
 - [Proposal presentation outline](docs/proposal-outline.md)
+- [Proposal PowerPoint](presentation/proof-explanation-proposal.pptx) and [PDF](presentation/proof-explanation-proposal.pdf)
 - [Local skills and sources](docs/skills.md)
 
 ## Proposed first version
@@ -37,4 +38,5 @@ On 25 October 2026, Codex assisted with reviewing the supplied course materials,
 
 - **25 October 2026:** initial research analysis, proposal outline, local skills, and private repository setup, assisted by Codex. No implementation completed.
 - **25 October 2026:** direction refined to existing Lean proofs, generative explanations and visual building blocks; screen-based interaction first and tangible pieces eventually.
+- **25 October 2026:** proposal presentation created with eight main slides, a references slide, speaker notes and a PDF export, assisted by Codex. Rebuild instructions are in [presentation/README.md](presentation/README.md).
 - **Proposed responsibilities, not assigned:** Lean extraction and proof selection; generative explanation and visual interaction; evaluation/data; report and presentation. Combine responsibilities for a two-person team. Record actual names and contributions here when the team allocates work.
