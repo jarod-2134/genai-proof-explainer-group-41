@@ -1,21 +1,21 @@
 # Proposal presentation structure
 
-Latest: [PowerPoint](../presentation/proof-explanation-studio-revised.pptx), [PDF](../presentation/proof-explanation-studio-revised.pdf), [motion preview](../presentation/proof-motion-preview-revised.mp4). The deck has 16 story slides plus a reference appendix. The [development guide](development-guide.md) expands the engineering plan.
+Latest: [PowerPoint](../presentation/proof-explanation-studio-revised.pptx), [PDF](../presentation/proof-explanation-studio-revised.pdf), [motion preview](../presentation/proof-motion-preview-revised.mp4). The deck has 15 research slides plus a reference appendix. The [development guide](development-guide.md) specifies the contracts, experiments and milestones.
 
-1. **Explaining Lean proofs:** the research question and an illustrative Lean fragment.
-2. **The explanation gap:** a checked result still needs human interpretation.
-3. **Creative control:** fixed mathematical meaning, user-directed representations.
-4–5. **Logical building blocks:** briefly show a conjunction and its reassembly. Morph moves the same objects directly into the goal.
-6–7. **A visual rewrite:** partition a rectangle while preserving tile identities and quantity.
-8. **Existing neural model:** a conceptual network with mathematical context entering and a candidate plan leaving.
-9. **Where we slot in:** our proof adapter/catalogue and validator/interface surround the model.
-10. **Shared scene contract:** typed source references and permitted actions connect generation and rendering.
-11. **First vertical slice:** two proofs through checking, export, generation, validation and interaction.
-12. **Six-week roadmap:** milestones and outputs through the December demo, followed by report buffer.
-13. **Ownership and dependencies:** proposed workstreams, shared schema first and parallel development afterwards.
-14. **Evaluation:** understanding and transfer, with faithfulness assessed separately.
-15. **Fallbacks:** cached records, bounded repair and a small core scope.
-16. **Next step:** one complete explanation loop, then tangible pieces and advanced proof ideas.
-17. **References and status:** source links and AI assistance disclosure.
+1. **Two research questions:** structured grounding and interaction are separate investigations.
+2. **Named inputs:** `Nat.left_distrib` and `List.reverse_reverse`, with local build/export gates.
+3. **Extraction:** Lean `TacticInfo`, saved contexts and an illustrative event record.
+4. **Regex routing:** a concrete syntax-label pattern, candidate view and unknown-label fallback.
+5. **Block catalogue:** grounding, actions and invariants for three initial types.
+6. **Generation:** the model's exact input/output responsibilities and surrounding components.
+7. **Scene contract:** a numeric-instance node and its intended display.
+8–9. **Renderer fixture:** move the same 21 tiles; explicitly distinguish an instance from a universal proof.
+10. **Validation:** wrong references, scope leakage, invalid grids and unchecked prose.
+11. **Technical experiment:** six proofs, two prompt conditions, three runs; 36 raw outputs with fixed denominators.
+12. **Learner pilot:** target twelve participants, four proofs each, static/interactive counterbalancing and a 0–6 rubric.
+13. **Weeks 1–3:** proposed owners, module paths, deliverables and acceptance checks.
+14. **Weeks 4–6:** freeze corpus/tasks, collect evidence and reproduce the demo.
+15. **Failure decisions:** extraction fallback, unsuccessful generation and insufficient recruitment.
+16. **References and status:** primary technical sources and a clear implementation boundary.
 
 Examples and interfaces are proposed designs. No Lean exporter, application or user-study result is claimed. Details, qualifications and speaking prompts are in the notes.
