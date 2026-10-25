@@ -7,7 +7,7 @@ Latest deliverables:
 - [Motion preview](proof-motion-preview-revised.mp4): a short rendered excerpt showing moving proof pieces and rectangle partitioning.
 - [Development guide](../docs/development-guide.md): proposed stack, contracts, practical build sequence, dated checkpoints, roles and fallbacks.
 
-The deck keeps a dark background and Libron typography, with muted colours for diagrams and proof objects. The neural drawing is conceptual; it is not a literal transformer architecture or a proposal to add neurons. Examples remain candidate designs, not outputs from an implemented application.
+The deck uses a charcoal-to-petrol gradient, a faint mathematical grid and Libron typography. Muted sage, steel and bronze distinguish proof objects and diagram roles. The neural drawing is conceptual; it is not a literal transformer architecture or a proposal to add neurons. Examples remain candidate designs, not outputs from an implemented application.
 
 ## Playback
 

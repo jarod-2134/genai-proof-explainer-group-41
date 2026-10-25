@@ -3,5 +3,9 @@
     5,
     7
   ],
-  "morphDuration": 1.15
+  "morphDuration": 1.15,
+  "background": {
+    "from": "1A3236",
+    "to": "242830"
+  }
 }

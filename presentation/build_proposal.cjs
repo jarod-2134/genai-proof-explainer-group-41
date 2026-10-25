@@ -10,9 +10,10 @@ pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
 const C = {
-  bg: '0D1B2A', panel: '172B40', raised: '20394F', line: '36556C',
-  white: 'F3F7FA', muted: 'A9BDCC', lean: '83C2BA', model: 'ACB7CA',
-  ours: 'D9C6A6', purple: '172B40', teal: '172B40', amber: '172B40',
+  bg: '1A3236', bgEnd: '242830', grid: '34474B',
+  panel: '293C41', raised: '33464B', line: '52676C',
+  white: 'E8EBE7', muted: 'AFBCB9', lean: 'A2B6A8', model: '9CAEBE',
+  ours: 'BFA58A', purple: '293C41', teal: '293C41', amber: '293C41',
 };
 const S = pptx.ShapeType;
 const refs = {
@@ -47,6 +48,14 @@ function dot(slide, x, y, d, fill, name, border = fill) {
 }
 function base(section, title, n) {
   const slide = pptx.addSlide(); slide.background = { color: C.bg };
+  for (let i = 0; i < 14; i++) {
+    const x = 9.15 + i * 0.32;
+    ln(slide, x, 0, x, (x - 9.0) * 0.56, C.grid, `!!paper_vertical_${i}`, false, 0.35);
+  }
+  for (let i = 1; i < 8; i++) {
+    const y = i * 0.32;
+    ln(slide, 9.0 + y / 0.56, y, 13.333, y, C.grid, `!!paper_horizontal_${i}`, false, 0.35);
+  }
   t(slide, title, 0.78, 0.67, 11.75, 1.0, 32);
   t(slide, section.replace(' · ', ' / '), 0.8, 6.97, 10.5, 0.29, 11, { color: C.muted });
   t(slide, String(n).padStart(2, '0'), 12.05, 6.95, 0.55, 0.3, 12, { color: C.muted, align: 'right' });
@@ -289,4 +298,4 @@ logic(false); logic(true); rectangle(false); rectangle(true);
 
 pptx.writeFile({ fileName: path.join(__dirname, 'proof-explanation-studio-revised.pptx') });
 require('node:fs').writeFileSync(path.join(__dirname, 'animation-plan.json'),
-  JSON.stringify({ morphSlides, morphDuration: 1.15 }, null, 2) + '\n');
+  JSON.stringify({ morphSlides, morphDuration: 1.15, background: { from: C.bg, to: C.bgEnd } }, null, 2) + '\n');

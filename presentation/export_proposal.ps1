@@ -12,11 +12,21 @@ $powerPoint = New-Object -ComObject PowerPoint.Application
 $presentation = $null
 $originalCount = $powerPoint.Presentations.Count
 $originalAlerts = $powerPoint.DisplayAlerts
+function ConvertTo-OleColor([string]$hex) {
+    return [Convert]::ToInt32($hex.Substring(0, 2), 16) +
+        256 * [Convert]::ToInt32($hex.Substring(2, 2), 16) +
+        65536 * [Convert]::ToInt32($hex.Substring(4, 2), 16)
+}
 try {
     $powerPoint.DisplayAlerts = 1
     $presentation = $powerPoint.Presentations.Open($resolvedDeck, 0, 0, 0)
     $animationPlan = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'animation-plan.json') -Raw | ConvertFrom-Json
     foreach ($slide in $presentation.Slides) {
+        $slide.FollowMasterBackground = 0
+        $fill = $slide.Background.Fill
+        $fill.TwoColorGradient(4, 1)
+        $fill.ForeColor.RGB = ConvertTo-OleColor $animationPlan.background.from
+        $fill.BackColor.RGB = ConvertTo-OleColor $animationPlan.background.to
         $sequence = $slide.TimeLine.MainSequence
         while ($sequence.Count -gt 0) { $sequence.Item(1).Delete() }
         $slide.SlideShowTransition.EntryEffect = 0
