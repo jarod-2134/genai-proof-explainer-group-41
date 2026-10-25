@@ -25,7 +25,7 @@ const refs = {
   mathlib: 'https://github.com/leanprover-community/mathlib4',
   creativity: 'https://doi.org/10.1145/1323688.1323689',
 };
-const morphSlides = [5, 6, 8, 11];
+const morphSlides = [5, 7, 9];
 
 function t(slide, value, x, y, w, h, size = 24, extra = {}) {
   slide.addText(value, { x, y, w, h, fontFace: 'Libron', fontSize: size,
@@ -79,25 +79,23 @@ function network(slide, x, y, w, h, small = false, animate = false) {
     dot(slide, p.x, p.y, d, c === 0 ? C.lean : c === 3 ? C.ours : C.model,
       `!!net_node_${c}_${r}`, C.bg)));
 }
-function logic(stage) {
-  const title = ['Start from what the proof gives us', 'Extract the two facts', 'Reassemble them for the goal'][stage];
-  const s = base('Example 1 · logical building blocks', title, 4 + stage);
+function logic(reassembled) {
+  const title = reassembled ? 'Reassemble them for the goal' : 'Start from what the proof gives us';
+  const s = base('Example 1 · logical building blocks', title, reassembled ? 5 : 4);
   t(s, 'P ∧ Q → Q ∧ P', 0.8, 1.98, 11.6, 0.65, 31, { fontFace: 'Cambria Math', color: C.lean });
   rect(s, 0.88, 3.0, 3.58, 2.0, C.panel, '!!logic_source', C.line);
   rect(s, 8.52, 3.0, 3.58, 2.0, C.panel, '!!logic_goal', C.line);
   t(s, 'Given', 1.0, 5.24, 3.3, 0.45, 22, { color: C.muted, align: 'center', objectName: '!!given_label' });
   t(s, 'Goal', 8.64, 5.24, 3.3, 0.45, 22, { color: C.muted, align: 'center', objectName: '!!goal_label' });
-  const coords = stage === 0 ? [[1.2, 3.36], [2.85, 3.36]] :
-    stage === 1 ? [[5.02, 3.36], [6.68, 3.36]] : [[10.48, 3.36], [8.83, 3.36]];
+  const coords = reassembled ? [[10.48, 3.36], [8.83, 3.36]] : [[1.2, 3.36], [2.85, 3.36]];
   tile(s, 'P', ...coords[0], C.lean, '!!logic_P');
   tile(s, 'Q', ...coords[1], C.model, '!!logic_Q');
-  if (stage === 0) t(s, 'Both facts are available.', 0.95, 6.05, 11.4, 0.62, 26);
-  if (stage === 1) t(s, 'h.left gives P.  h.right gives Q.', 0.95, 6.05, 11.4, 0.62, 26);
-  if (stage === 2) t(s, 'And.intro h.right h.left', 0.95, 6.05, 11.4, 0.62, 24, { fontFace: 'Consolas' });
-  note(s, 'This is an illustrative conjunction proof, not a locally checked Lean export. From a hypothesis h : P and Q, projection supplies each fact and And.intro constructs Q and P. The sequence uses Morph to move the same P and Q objects between proof states. Move from slide 4 to 5 to extract; move from 5 to 6 to construct the result. This is a candidate explanation design. It does not imply arbitrary mathematical operations can be reordered. The user can ask to inspect a block and see the source justification. The proposed application must preserve the formal theorem and assumptions.', ['lean', 'check']);
+  if (!reassembled) t(s, 'Both facts are available.', 0.95, 6.05, 11.4, 0.62, 26);
+  else t(s, 'And.intro h.right h.left', 0.95, 6.05, 11.4, 0.62, 24, { fontFace: 'Consolas' });
+  note(s, 'This is an illustrative conjunction proof, not a locally checked Lean export. From a hypothesis h : P and Q, projection supplies each fact and And.intro constructs Q and P. Advance from slide 4 to 5 to move the same P and Q objects into the goal. This brief example establishes the block metaphor without a separate extraction slide. It does not imply arbitrary mathematical operations can be reordered. The user can ask to inspect a block and see the source justification. The proposed application must preserve the formal theorem and assumptions.', ['lean', 'check']);
 }
 function rectangle(split) {
-  const n = split ? 8 : 7;
+  const n = split ? 7 : 6;
   const s = base('Example 2 · rewriting as a change of representation',
     split ? 'The grouping changes; the quantity stays' : 'The same objects can tell a clearer story', n);
   t(s, 'a × (b + c) = a × b + a × c', 0.82, 2.02, 11.6, 0.75, 31, { fontFace: 'Cambria Math', color: C.lean });
@@ -114,7 +112,7 @@ function rectangle(split) {
     t(s, '9', 5.62, 5.48, 1.84, 0.65, 30, { align: 'center' });
     t(s, 'One rewrite, made visible.', 8.43, 3.48, 3.8, 1.2, 28, { bold: true });
   }
-  note(s, 'A candidate explanation of distributivity over natural numbers. The illustration uses three rows and seven columns. Morph between slides 7 and 8 preserves the identities of all twenty-one tiles while moving them into groups of twelve and nine. A finite numeric picture illustrates an instance rather than proving the universal theorem. The source Lean proof may use a different strategy; in that case this is an additional intuition, not a transcript of the source derivation. The initial implementation must make that provenance distinction explicit and account for boundary cases such as zero.');
+  note(s, 'A candidate explanation of distributivity over natural numbers. The illustration uses three rows and seven columns. Morph between slides 6 and 7 preserves the identities of all twenty-one tiles while moving them into groups of twelve and nine. A finite numeric picture illustrates an instance rather than proving the universal theorem. The source Lean proof may use a different strategy; in that case this is an additional intuition, not a transcript of the source derivation. The initial implementation must make that provenance distinction explicit and account for boundary cases such as zero.');
 }
 
 {
@@ -147,27 +145,9 @@ function rectangle(split) {
   });
   note(s, 'The primary user is a student or tutor working through an existing proof and preparing an explanation for someone else. Their creative activity is choosing and revising a pedagogical representation. The model can group steps, choose among supported objects and animations, vary detail and respond to questions. Formal types, assumptions, scopes and source references constrain the mathematical content. This is a design aim, not a guarantee that a generated analogy is faithful. Human control and expert review are part of the proposed workflow.', ['creativity']);
 }
-logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
+logic(false); logic(true); rectangle(false); rectangle(true);
 {
-  const s = base('Example 3 · induction', 'An induction step can look like growth', 9);
-  t(s, '1 + 3 + 5 = 3²', 0.84, 1.98, 11.65, 0.73, 32, { fontFace: 'Cambria Math', color: C.lean });
-  const sets = [[1, 1.6, 4.12, 'base_'], [2, 5.05, 3.5, 'wipe_1_'], [3, 8.9, 2.88, 'wipe_2_']];
-  sets.forEach(([n, x, y, prefix]) => {
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
-      rect(s, x + c * 0.62, y + r * 0.62, 0.58, 0.58,
-        n > 1 && (r === n - 1 || c === n - 1) ? C.model : C.lean, `${prefix}tile_${r}_${c}`);
-    t(s, `${n}²`, x - 0.14, 5.0, n * 0.62 + 0.22, 0.65, 28,
-      { fontFace: 'Cambria Math', align: 'center', objectName: prefix + 'label' });
-  });
-  ln(s, 2.68, 4.38, 4.42, 4.38, C.line, 'wipe_1_arrow', true);
-  ln(s, 6.8, 4.38, 8.28, 4.38, C.line, 'wipe_2_arrow', true);
-  t(s, '+3', 3.14, 3.57, 1.0, 0.6, 25, { color: C.model, objectName: 'wipe_1_add' });
-  t(s, '+5', 7.1, 3.57, 1.0, 0.6, 25, { color: C.model, objectName: 'wipe_2_add' });
-  t(s, 'The next odd number completes the next square.', 0.91, 6.15, 11.6, 0.6, 25);
-  note(s, 'Click to build the second square, then click to build the third. New cells are purple. In the next diagram those earlier cells become part of the old teal square. The reusable induction idea is that an n-by-n square gains an L-shaped edge of 2n+1 tiles, producing an (n+1)-by-(n+1) square. The illustrated cases alone are not a universal proof. This is a candidate scene design; the actual source proof and base/successor events must be selected and checked during implementation.');
-}
-{
-  const s = base('Architecture · existing neural model', 'Reuse the model. Give it mathematical context.', 10);
+  const s = base('Architecture · existing neural model', 'Reuse the model. Give it mathematical context.', 8);
   network(s, 3.6, 2.55, 5.63, 2.6, false, true);
   t(s, 'Proof context', 0.78, 3.22, 2.55, 1.1, 27, { color: C.lean, bold: true });
   t(s, 'Candidate\nscene plan', 10.05, 3.22, 2.5, 1.1, 26, { color: C.ours, bold: true });
@@ -176,7 +156,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'This is the requested neural-network representation. The lines and nodes are a conceptual view of information moving through an existing pretrained generative model; they are not the literal architecture of a particular transformer. We are not proposing training a new neural network or adding neurons. Proof context enters and a structured candidate scene plan leaves. Click through the highlighted paths to show information flow. The next slide keeps the same matched neural nodes and shrinks the model to show where our components fit.');
 }
 {
-  const s = base('Architecture · where we slot in', 'We build the context, constraints and interaction', 11);
+  const s = base('Architecture · where we slot in', 'We build the context, constraints and interaction', 9);
   rect(s, 0.78, 2.4, 3.3, 2.9, C.amber, undefined, C.ours);
   t(s, 'Proof adapter', 1.03, 2.65, 2.82, 0.65, 27, { bold: true, color: C.ours });
   t(s, 'Goals and scope\nSource-linked steps\nBlock catalogue', 1.03, 3.43, 2.82, 1.65, 20);
@@ -191,7 +171,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'Morph moves the same schematic network into a smaller central position. Amber identifies the parts we propose to implement, rather than changes to the model weights. The left adapter exports and packages checked proof context plus a typed block catalogue. Regex can classify exported event labels and suggest candidate blocks. The right side validates the generated scene, renders accepted operations and records human choices. Semantic checks cover references, type/domain information and scope; they do not certify every sentence or analogy. The model-facing contract and renderer are the central engineering interface. All components are proposed, not implemented.', ['lean', 'check', 'widgets']);
 }
 {
-  const s = base('Implementation · the shared interface', 'The scene plan is our shared interface', 12);
+  const s = base('Implementation · the shared interface', 'The scene plan is our shared interface', 10);
   rect(s, 0.82, 2.25, 6.0, 3.9);
   t(s, '{\n  "kind": "expression",\n  "expressionId": "goal-0",\n  "eventId": "event-0",\n  "scopeId": "root",\n  "allowedActions": ["move", "inspect"]\n}',
     1.08, 2.52, 5.5, 3.2, 18, { fontFace: 'Consolas', color: C.lean, lineSpacingMultiple: 1.2 });
@@ -203,7 +183,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'The development guide specifies ProofRecord, BlockSpec and ScenePlan. This slide shows only an illustrative node fragment, not a complete valid plan or an exported result. The backend checks version/hash, source IDs, types, local scopes and catalogue actions before the frontend renders it. Moving a tile changes layout; a mathematical transformation requires a supported operation and proof event. Proposed stack: Lean exporter, Python/FastAPI/Pydantic contracts and a React/TypeScript/SVG renderer. These choices must be tested in the first integration spike.');
 }
 {
-  const s = base('Development · the first vertical slice', 'Build one complete explanation loop first', 13);
+  const s = base('Development · the first vertical slice', 'Build one complete explanation loop first', 11);
   const stages = [
     ['Check', 'Two proofs', C.lean], ['Export', 'proof.json', C.lean],
     ['Generate', 'scene.json', C.model], ['Validate', 'Accepted plan', C.ours], ['Render', 'Interactive scene', C.ours],
@@ -220,7 +200,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'Do not start by building a general proof visualiser. Select two small existing proofs, ideally a short equality and induction example. Build and inspect the source, then export usable context. Implement a hand-authored fixture scene and a validator before connecting the model. Only then add bounded generation and repair. Save accepted scenes so the demonstration replays without a live API call. The development guide gives proposed modules, contracts, acceptance checks and fallbacks. No application is implemented by this presentation.');
 }
 {
-  const s = base('Planning · checkpoints', 'Six weeks from source proofs to a tested demo', 14);
+  const s = base('Planning · checkpoints', 'Six weeks from source proofs to a tested demo', 12);
   const milestones = [
     ['25 Oct–1 Nov', 'Proofs + exporter', 'Two usable records'],
     ['2–8 Nov', 'Blocks + fixture UI', 'Inspect and manipulate'],
@@ -241,7 +221,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'These are proposed engineering checkpoints based on the supplied course schedule, not verified portal entries. Week one freezes usable proof input and a shared contract. Week two builds the fixture renderer and validator in parallel. Week three connects one pretrained model and bounded repair. Week four integrates and prepares reviewed tasks. Week five runs a small consenting pilot if recruitment permits. Week six freezes the demonstration, with demo slides due 7 December. Keep the remaining time for analysis and the final report due 23 December at 23:59. The guide contains acceptance criteria and what to cut if time becomes short.');
 }
 {
-  const s = base('Planning · ownership and dependencies', 'Parallel work starts after the shared contract', 15);
+  const s = base('Planning · ownership and dependencies', 'Parallel work starts after the shared contract', 13);
   const work = [
     ['Formal source', 'Proof selections + export', C.lean],
     ['Model + contracts', 'Scene plans + validator', C.model],
@@ -259,7 +239,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'Responsibilities are proposed roles, not assigned people. For a two-person team, combine formal source with validation, and model orchestration with rendering; share evaluation and mathematical review. The shared scene contract is the coordination point. The critical dependency is obtaining reliable proof context. Source extraction blocks grounding; model access and budget block generation; reviewed tasks and consenting recruitment block the user study. The roadmap guide specifies handoffs and acceptance checks.');
 }
 {
-  const s = base('Evaluation', 'Understanding is the outcome we test', 16);
+  const s = base('Evaluation', 'Understanding is the outcome we test', 14);
   rect(s, 0.9, 2.3, 5.35, 1.25, C.panel);
   rect(s, 6.72, 2.3, 5.65, 1.25, C.purple);
   t(s, 'Fixed explanation', 1.15, 2.6, 4.85, 0.6, 27, { bold: true, align: 'center' });
@@ -270,7 +250,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'Use technical ablations to separate better grounding from visual composition, then select two principal conditions for a small counterbalanced pilot with matched proofs. An expert rubric scores reconstruction, necessary assumptions and bounded transfer. Experts also assess unsupported mathematical claims, domain and scope errors, misleading visual operations and missing conditions. Record user edits and selected alternatives as evidence about explanation authoring. Confidence and attractive visuals alone do not establish understanding. Sample size and recruitment are not yet fixed.');
 }
 {
-  const s = base('Development · fallbacks', 'Keep the smallest complete system working', 17);
+  const s = base('Development · fallbacks', 'Keep the smallest complete system working', 15);
   const rows = [
     ['Export integration stalls', 'Use reviewed cached proof records'],
     ['The model proposes an invalid scene', 'One repair, then a disclosed fixed view'],
@@ -286,7 +266,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'The fallback preserves the core research task. Cached records must come from pinned checked sources, with manual annotations labelled and reviewed if needed. Keep opaque events opaque rather than inventing their substeps. Planning uses at most one initial generation and one repair within configured time and token limits. A cached scene or fixed proof view is disclosed as a fallback. Save rejected attempts. If time runs short, cut hardware, advanced proofs, extra representations and corpus growth before cutting validation or replay.');
 }
 {
-  const s = base('The next step', 'Make verified ideas usable by people', 18);
+  const s = base('The next step', 'Make verified ideas usable by people', 16);
   t(s, 'Two Lean proofs.\nOne complete explanation loop.', 0.87, 2.14, 11.5, 1.65, 39, { bold: true });
   const items = [['Screen objects', C.lean], ['Tangible pieces', C.model], ['Advanced proof ideas', C.ours]];
   items.forEach(([v, c], i) => {
@@ -298,7 +278,7 @@ logic(0); logic(1); logic(2); rectangle(false); rectangle(true);
   note(s, 'The first deliverable is a small end-to-end system for two existing proofs. Longer-term directions include tangible pieces sharing the same block meanings and the explanation of a bounded region of an advanced AI-produced proof, with a domain expert. Helping people develop new mathematics is the ambition, while the first evaluation measures explanation quality, understanding and bounded transfer. The development guide is the practical companion to this deck.');
 }
 {
-  const s = base('Reference appendix', 'Sources and proposal status', 19);
+  const s = base('Reference appendix', 'Sources and proposal status', 17);
   const list = [['OpenAI mathematics release', 'openai'], ['Lean elaboration and proof states', 'lean'],
     ['Lean proof validation', 'check'], ['Paperproof', 'paper'], ['LeanTutor', 'tutor'],
     ['ProofWidgets4', 'widgets'], ['mathlib4', 'mathlib'], ['Creativity support tools', 'creativity']];
