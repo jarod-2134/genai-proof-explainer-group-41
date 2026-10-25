@@ -1,0 +1,25 @@
+# Local course reference material; keep the originals outside the shared repository.
+/01 Welcome to Generative AI.pdf
+/02 Probabilistic Generative Modelling.pdf
+/03 Evolutionary Algorithms.pdf
+/04a Dense Networks.pdf
+/04b Convolutional Networks.pdf
+/4036GENAIY_2627_S1 Research Project Description.pdf
+/4036GENAIY_2627_S1 Research Project.pdf
+
+# Personal agent skills and temporary reference extractions.
+/.agents/skills/
+/.local/
+
+# Local environments, credentials, and experiment output.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+/data/private/
+/outputs/
+/models/
