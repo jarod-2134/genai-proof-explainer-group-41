@@ -13,8 +13,6 @@ The deck uses a charcoal-to-petrol gradient, a faint mathematical grid and Libro
 
 Use Slide Show mode in a recent desktop PowerPoint for the object movements. Slides 4–5 move the same proof pieces; slides 6–7 partition the same tiles. These are the only Morph transitions. Network diagrams and the development schedule stay still, with no entrance effects or animated transitions. The PDF is static; the MP4 is a separate rendered preview, not an embedded video in the deck.
 
-Earlier versions are retained under their previous filenames. The revised files above supersede them.
-
 ## Rebuild
 
 Install the bundled Libron regular/bold fonts, then run from this directory with Node.js and Microsoft PowerPoint on Windows:
