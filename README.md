@@ -1,10 +1,10 @@
 # Proof Explanation Studio
 
-Generative AI research project exploring how structured representations of mathematical proofs can help people create faithful, useful explanations.
+Generative AI research project exploring how existing Lean proofs can become explanations and manipulable visualisations that help humans understand the mathematics.
 
-The intended input is **general mathematical proofs**, rather than proofs about regular expressions. Regex will help recognise proof markers and tokens; mathematical structure, interpretation, and correctness require separate treatment.
+The chosen input is **existing Lean 4 proofs**, whether written by humans or AI. Lean supplies the formal structure. Regex can help classify patterns and route explanation choices; GenAI assembles explanations from mathematical and visual building blocks.
 
-**Status:** research planning. No parser, model integration, or proof checker has been implemented, and no experiments have been run.
+**Status:** research planning. No Lean extractor, model integration, visual interface or experiments have been implemented.
 
 - [Research analysis and proposed implementation](docs/research-plan.md)
 - [Proposal presentation outline](docs/proposal-outline.md)
@@ -12,9 +12,9 @@ The intended input is **general mathematical proofs**, rather than proofs about 
 
 ## Proposed first version
 
-A user supplies a short, typed proof, reviews the extracted steps and assumptions, then creates and edits alternative explanations. Each explanation points back to source steps. Extraction confidence and mathematical checking have separate status labels.
+A user selects a short Lean proof, explores its goals and assumptions, and asks GenAI to explain it through text and manipulable objects. The model chooses which supported building blocks to combine, what to expand and how to present it. Each mathematical operation links to the source proof; illustrative analogies have a separate label.
 
-Start with a small collection of elementary number-theory proofs. Support plain text and a documented subset of inline mathematical notation. Broader mathematics is the research direction; arbitrary mathematical understanding and verification are outside the first version.
+Begin with a few elementary proofs about natural numbers or finite collections and a small visual vocabulary. Start on screen. The long-term direction includes tangible pieces using the same representation. AI-produced research proofs, including OpenAI's released Lean artifacts, are a later challenge set once extraction and explanation have been evaluated on simpler proofs.
 
 ## Working together
 
@@ -25,7 +25,7 @@ git clone https://github.com/jarod-2134/genai-proof-explainer.git
 cd genai-proof-explainer
 ```
 
-There is no application to run yet. Runtime requirements and run instructions will be added when the team chooses and implements the first prototype. The proposed stack is Python, standard-library regex, a small grammar parser if needed, one pretrained language model, and a lightweight interface.
+There is no application to run yet. Runtime requirements and run instructions will be added with the prototype. The proposed components are a version-pinned Lean project/exporter, a structured proof representation, one pretrained model, a constrained explanation/scene format and a deterministic renderer. The interface framework is still undecided.
 
 Use small commits throughout development. Keep human-study data, credentials, model weights, and raw private logs out of Git. The original course PDFs stay local; obtain them from the course materials. Skills also stay local; see the skills guide for team setup.
 
@@ -36,4 +36,5 @@ On 25 October 2026, Codex assisted with reviewing the supplied course materials,
 ## Development milestones and task allocation
 
 - **25 October 2026:** initial research analysis, proposal outline, local skills, and private repository setup, assisted by Codex. No implementation completed.
-- **Proposed responsibilities, not assigned:** proof representation/extraction; model prompts and explanation interface; evaluation/data; report and presentation. Combine responsibilities for a two-person team. Record actual names and contributions here when the team allocates work.
+- **25 October 2026:** direction refined to existing Lean proofs, generative explanations and visual building blocks; screen-based interaction first and tangible pieces eventually.
+- **Proposed responsibilities, not assigned:** Lean extraction and proof selection; generative explanation and visual interaction; evaluation/data; report and presentation. Combine responsibilities for a two-person team. Record actual names and contributions here when the team allocates work.

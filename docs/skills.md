@@ -36,4 +36,4 @@ New skills become discoverable on the next turn or after refreshing/restarting t
 
 ## Deliberately deferred
 
-No generic “regex proof” skill can supply mathematical soundness. Domain rules, annotated examples and meaningful evaluation belong in the project. Lean tooling is worth considering only if the team chooses formal proofs as an input route. A paper-writing skill may be useful when drafting the final report, but it is not required to begin the prototype. No additional web framework, theorem prover, model weights or paid service was installed.
+No generic “regex proof” skill can supply mathematical soundness. Domain rules, annotated examples and meaningful evaluation belong in the project. The chosen direction now requires Lean tooling and a proof-information exporter; the exact tools and versions need a feasibility check before installation. A paper-writing skill may help with the final report, but is not required to begin the prototype. No additional web framework, theorem prover, model weights or paid service was installed.

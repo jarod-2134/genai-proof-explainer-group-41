@@ -1,96 +1,95 @@
 # Proposal presentation outline
 
-Draft content only, as requested. No slide deck has been created. The supplied course schedule lists slide submission on **26 October 2026**, with presentations on **28 and 30 October**. Confirm the live course instructions and assigned slot. The following eight-slide structure is a suggestion; no required duration or slide count was found in the supplied briefs.
+Updated to the chosen Lean-proof direction. Outline only; no slide deck has been created. The supplied schedule lists submission on **26 October 2026**, with presentations on **28 and 30 October**. Eight slides is a suggestion, not a course requirement.
 
-## Slide 1: Helping people explain mathematical proofs
+## Slide 1: From a checked proof to a human explanation
 
-**Main point:** We propose a creative support tool for authoring explanations of existing mathematical proofs.
+**Main point:** Existing Lean proofs provide formal reasoning that GenAI can help humans understand and explore.
 
 - Working title: **Proof Explanation Studio**.
-- A user brings a proof, corrects its extracted steps and compares explanations.
-- Target audience: students explaining an argument to a peer. Team names to be supplied by the team.
+- Input: an existing human-written or AI-produced Lean proof.
+- Output: an explanation the user can inspect, manipulate and refine.
 
-**Visual:** one short proof beside an explanation of its difficult step. Label both as a proposed interaction, not a working prototype.
+**Visual:** a proof beside a proposed interactive explanation. Label it as a concept, not an implemented system. Add actual team names when known.
 
-## Slide 2: Correct steps can still be difficult to explain
+## Slide 2: Formal correctness leaves an explanation problem
 
-**Main point:** Explanations require choices about omitted reasoning, examples and audience knowledge.
+**Main point:** We want people to understand assumptions, strategy and reusable ideas.
 
-- Example: from n = 2k to n² = 2(2k²), then conclude evenness.
-- The author chooses whether to expand the algebra or explain the definition.
-- The system should support the author's choices and preserve the original assumptions.
+- OpenAI's recent release includes Lean formalizations and discusses human understanding.
+- A checked source does not certify every generated explanation.
+- Mathematical discovery is the long-term ambition; the first study tests understanding and authoring.
 
-**Visual:** highlight the same step with two different explanation requests. Note that a numeric example illustrates a claim but does not prove it.
+**Visual:** a source-proof region linked to “Why is this step allowed?”
 
-## Slide 3: Regex recognises pieces of a proof
+**Source:** [OpenAI's 6 October release](https://openai.com/index/sharing-ai-progress-in-mathematics/). Its [repository](https://github.com/openai/math) contains results at different verification stages; not all manuscripts have formalizations.
 
-**Main point:** Extraction, mathematical interpretation and validity are separate problems.
+## Slide 3: Lean supplies structure; regex recognises patterns
 
-- Regex recognises headings, step markers, formula tokens and explicit references.
-- A grammar handles supported expression structure. The user corrects ambiguous prose and assumptions.
-- General mathematical correctness needs human review or a suitable formal checker.
+**Main point:** Mathematical interpretation comes from Lean's elaborated information.
 
-**Visual:** a proof with source spans marked and one unresolved dependency. Avoid labelling a parsed proof “verified.”
+- Export goals, hypotheses, types, source locations and supported proof events.
+- Regex helps suggest candidate explanatory blocks.
+- Semantic checks enforce references, scope and permitted block operations.
 
-## Slide 4: The user creates and refines the explanation
+**Visual:** an event linked to its before/after states and a candidate block. Do not imply regex alone verifies mathematics.
 
-**Main point:** The proposed interaction combines deterministic extraction, editable structure and a generative model.
+## Slide 4: Building blocks give GenAI room to compose
 
-1. Paste a short typed proof.
-2. Inspect and correct the proposed step structure.
-3. Generate explanations at a chosen detail level.
-4. Compare, edit and retain an explanation with source links.
+**Main point:** Fix the meaning of the pieces while letting the model choose how to use them.
 
-**Visual:** a simple interaction flow. Clearly mark any drawn interface as a mockup.
+- Candidate pieces: typed objects, assumptions, transformations, branches and constructions.
+- Model choices: grouping, emphasis, representation, examples and pacing.
+- Human choices: ask, manipulate, compare, edit and retain.
 
-## Slide 5: The research question is whether structure helps
+**Visual:** one source step arranged into two explanations. Start with screen objects; tangible pieces later use the same representation.
 
-**Main point:** Does user-correctable structure improve explanation authoring compared with the same LLM seeing raw text?
+## Slide 5: A small example makes the idea concrete
 
-- LeanTutor combines formalisation, proof checking and natural-language feedback.
-- Paperproof visualises formal proof states; NaturalProver grounds proof generation in references.
-- Our focus is faithful explanation of a supplied proof and human control over its presentation.
+**Main point:** Visual intuition and the source derivation need explicit connections.
 
-**Visual:** source proof plus raw-text and structured conditions. Do not claim this combination is historically novel.
+- Candidate theorem: `a * (b + c) = a*b + a*c` over natural numbers.
+- A split rectangle provides an intuition.
+- If the source uses induction, explain its base and successor steps separately.
+- Numeric tiles illustrate instances, not the universal theorem.
 
-**Sources for notes:** [LeanTutor](https://leantutor.org/), [Paperproof](https://github.com/Paper-Proof/paperproof), [NaturalProver](https://arxiv.org/abs/2205.12910), [creativity support](https://doi.org/10.1145/1323688.1323689).
+**Visual:** a rectangle beside an induction branch view. Label this as a candidate design, not a selected or locally checked Lean proof.
 
-## Slide 6: A small experiment can expose the trade-offs
+## Slide 6: Existing systems provide strong comparisons
 
-**Main point:** Compare explanation quality with correction effort and human control.
+**Main point:** Test whether generative composition adds value beyond existing structured views.
 
-- Fixed template, raw-proof LLM, extraction-assisted LLM and user-corrected structure.
-- Expert review of faithfulness, mathematical correctness and missing assumptions.
-- Small counterbalanced authoring study with matched proofs, user edits and interviews.
-- Proposed scale: six development proofs, then roughly 24–40 reviewed proofs and 6–10 users if feasible.
+- Paperproof visualises goals, hypotheses and scopes.
+- LeanTutor combines formalisation/checking and natural-language feedback.
+- ProofWidgets4 is a possible integration route.
+- Our focus is source-linked, human-directed explanation through reusable pieces.
 
-**Visual:** a study design diagram, with all counts labelled “proposed.” No outcome charts before data exists.
+**Visual:** fixed proof view beside a composed explanation. Do not claim historical novelty.
 
-## Slide 7: Preserving a flawed proof is part of the test
+**Sources:** [Paperproof](https://github.com/Paper-Proof/paperproof), [LeanTutor](https://arxiv.org/abs/2506.08321), [ProofWidgets4](https://github.com/leanprover-community/ProofWidgets4).
 
-**Main point:** A fluent explanation can hide an altered assumption.
+## Slide 7: The test is whether people can use the reasoning
 
-- Input flaw: “any integer n” is written as 2k without establishing integer k.
-- Desired behaviour: expose the gap and preserve the submitted text.
-- Failure: silently change the premise to “even integer n.”
+**Main point:** Measure faithfulness and demonstrated understanding alongside user control.
 
-**Visual:** the changed assumption and its consequence. Label the example as hand-written.
+- Stage comparisons of text, fixed structure, structured generative text and block composition.
+- Ask users to explain a step, identify its assumption or solve a related task.
+- Experts assess unsupported claims and misleading visual operations.
+- User edits and selected alternatives reveal how explanation authoring works.
 
-**Sources for notes:** [robustness of proof autoformalisation, 2026 preprint](https://arxiv.org/abs/2606.14867), [statement evaluation](https://aclanthology.org/2025.emnlp-main.907/).
+**Visual:** a study design with a comprehension question. Outcomes remain proposed. A small user pilot can compare two main conditions after technical ablations.
 
-## Slide 8: The first version stays focused
+## Slide 8: The first milestone is two inspectable Lean proofs
 
-**Main point:** Start with typed elementary number-theory proofs and one pretrained model.
+**Main point:** Demonstrate a complete small workflow before advanced research proofs.
 
-- November: extraction prototype, correction workflow and evaluation.
-- December: demo/results, then reproducible implementation and final report.
-- Extensions: assumption/scope views, trusted-definition retrieval, or an adapter for existing Lean proofs.
-- Open decisions: team roles, model budget, exact input conventions and study participants.
+- First: pin/build two sources, export their structure and implement the required blocks.
+- November: generative interaction, comparison conditions and evaluation.
+- December: demo/results and reproducible report.
+- Later: tangible pieces, larger proofs and checked exploration of new lemmas.
 
-**Visual:** a short dated timeline ending on 23 December. Use the team's actual names and assignments when known.
+**Visual:** a short timeline ending on 23 December. Roles, corpus, model budget and recruitment still need decisions.
 
-## Notes for turning this into slides
+## Production notes
 
-Use Libron for new visual work, with a suitable mathematical glyph fallback and monospace for regex/code. Keep source URLs in speaker notes or a compact references slide. The local `pptx` skill covers generation, rendering and visual verification when the team asks for the actual deck.
-
-The presentation must describe a proposal. Do not imply that the parser, UI, checker or study already exists. Explain the creative activity as human authoring and exploration of explanations, and ask for feedback on that fit. Declare AI assistance according to the course requirements.
+Use Libron for new visual work, a mathematical glyph fallback and monospace for code. Preserve references in notes or a compact references slide. Use the local `pptx` skill when creating the deck. Declare AI assistance and label unbuilt interactions as proposed.
