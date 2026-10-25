@@ -16,6 +16,7 @@
 venv/
 __pycache__/
 node_modules/
+/presentation/~$*.pptx
 *.py[cod]
 .ipynb_checkpoints/
 .env

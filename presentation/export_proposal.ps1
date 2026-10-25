@@ -1,5 +1,5 @@
 param(
-    [string]$PresentationPath = (Join-Path $PSScriptRoot 'proof-explanation-proposal.pptx')
+    [string]$PresentationPath = (Join-Path $PSScriptRoot 'proof-explanation-proposal-clean.pptx')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,8 +15,36 @@ $originalAlerts = $powerPoint.DisplayAlerts
 try {
     $powerPoint.DisplayAlerts = 1
     $presentation = $powerPoint.Presentations.Open($resolvedDeck, 0, 0, 0)
+    $effectCount = 0
+    $clickCount = 0
+    foreach ($slide in $presentation.Slides) {
+        $sequence = $slide.TimeLine.MainSequence
+        while ($sequence.Count -gt 0) { $sequence.Item(1).Delete() }
+        $stages = @{}
+        foreach ($shape in $slide.Shapes) {
+            if ($shape.Name -match '^reveal_(\d+)_') {
+                $stage = [int]$Matches[1]
+                if (-not $stages.ContainsKey($stage)) { $stages[$stage] = @() }
+                $stages[$stage] += $shape
+            }
+        }
+        foreach ($stage in ($stages.Keys | Sort-Object)) {
+            $first = $true
+            foreach ($shape in $stages[$stage]) {
+                $trigger = if ($first) { 1 } else { 2 }
+                $effect = $sequence.AddEffect($shape, 10, 0, $trigger)
+                $effect.Timing.Duration = 0.35
+                $first = $false
+                $effectCount++
+            }
+            $clickCount++
+        }
+    }
     $presentation.SaveAs($resolvedDeck, 24, -1)
     $presentation.SaveAs($pdfPath, 32)
+    Get-ChildItem -LiteralPath $previewPath -File |
+        Where-Object { $_.Name -match '^Slide\d+\.PNG$' } |
+        ForEach-Object { Remove-Item -LiteralPath $_.FullName }
     $presentation.Export($previewPath, 'PNG', 1600, 900)
     $overflow = @()
     foreach ($slide in $presentation.Slides) {
@@ -34,6 +62,7 @@ try {
         throw 'Presentation has text outside its assigned text box.'
     }
     Write-Output ('Exported {0} slides; no text-box overflow detected.' -f $presentation.Slides.Count)
+    Write-Output ('Added {0} click stages across {1} fade effects.' -f $clickCount, $effectCount)
     Write-Output $pdfPath
     Write-Output $previewPath
 } finally {
