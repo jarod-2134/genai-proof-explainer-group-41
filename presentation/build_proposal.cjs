@@ -5,7 +5,7 @@ const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE';
 pptx.title = 'Explaining Lean proofs';
 pptx.author = 'GenAI project team';
-pptx.subject = 'Research method, data contracts, experiments and implementation milestones';
+pptx.subject = 'Adaptive representations, theory, diverse proof examples and research methods';
 pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
@@ -17,19 +17,19 @@ const C = {
 };
 const S = pptx.ShapeType;
 const refs = {
-  nat: 'https://github.com/leanprover/lean4/blob/v4.24.0/src/Init/Data/Nat/Basic.lean',
-  lists: 'https://github.com/leanprover/lean4/blob/v4.24.0/src/Init/Data/List/Lemmas.lean',
+  protegi: 'https://aclanthology.org/2023.emnlp-main.494/',
+  textgrad: 'https://www.nature.com/articles/s41586-025-08661-4',
+  gentner: 'https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf',
+  deft: 'https://doi.org/10.1016/j.learninstruc.2006.03.001',
+  sets: 'https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BooleanAlgebra/Set.html#Set.compl_union',
+  pigeon: 'https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Pigeonhole.html#Fintype.exists_ne_map_eq_of_card_lt',
+  ivt: 'https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/IntermediateValue.html#intermediate_value_Icc',
+  primes: 'https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html#Nat.exists_infinite_primes',
+  factor: 'https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Defs.html#Nat.exists_prime_and_dvd',
   info: 'https://lean-lang.org/doc/api/Lean/Elab/InfoTree/Types.html',
-  tactics: 'https://github.com/leanprover/lean4/blob/v4.24.0/src/Init/Tactics.lean',
-  lean: 'https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/',
   check: 'https://lean-lang.org/doc/reference/latest/ValidatingProofs/',
-  paper: 'https://github.com/Paper-Proof/paperproof',
-  tutor: 'https://arxiv.org/abs/2506.08321',
-  widgets: 'https://github.com/leanprover-community/ProofWidgets4',
-  mathlib: 'https://github.com/leanprover-community/mathlib4',
-  creativity: 'https://doi.org/10.1145/1323688.1323689',
 };
-const morphSlides = [9];
+const morphSlides = [11];
 
 function t(slide, value, x, y, w, h, size = 24, extra = {}) {
   slide.addText(value, { x, y, w, h, fontFace: 'Libron', fontSize: size,
@@ -56,7 +56,6 @@ function dot(slide, x, y, d, fill, name, border = fill) {
 function base(section, title, n) {
   const slide = pptx.addSlide(); slide.background = { color: C.bg };
   t(slide, title, 0.78, 0.67, 11.75, 1.0, 32);
-  t(slide, section.replace(' · ', ' / '), 0.8, 6.97, 10.5, 0.29, 11, { color: C.muted });
   t(slide, String(n).padStart(2, '0'), 12.05, 6.95, 0.55, 0.3, 12, { color: C.muted, align: 'right' });
   return slide;
 }
@@ -87,221 +86,217 @@ function code(slide, text, x, y, w, h, size = 18) {
 function label(slide, text, x, y, w, colour = C.lean) {
   t(slide, text, x, y, w, 0.46, 20, { color: colour, bold: true });
 }
-function caption(slide, text) {
-  t(slide, text, 0.87, 6.25, 11.65, 0.60, 16, { color: C.muted });
+
+const V={blue:'DDE8EF',sage:'E3ECDF',lavender:'E9E6EF',warm:'ECE5DC'};
+function ring(slide,x,y,w,h,colour,fill=C.bg){
+  slide.addShape(S.ellipse,{x,y,w,h,fill:{color:fill},line:{color:colour,width:1.5}});
+}
+function tree(slide,x,ground){
+  ln(slide,x+.18,ground-.12,x+.18,ground-.62,C.muted,undefined,false,1.1);
+  ring(slide,x-.06,ground-.9,.48,.56,C.lean,V.sage);
+}
+function person(slide,x,ground){
+  dot(slide,x-.075,ground-.67,.15,C.ours);
+  ln(slide,x,ground-.51,x,ground-.22,C.ours,undefined,false,1.6);
+  ln(slide,x,ground-.42,x-.15,ground-.29,C.ours,undefined,false,1.4);
+  ln(slide,x,ground-.42,x+.16,ground-.30,C.ours,undefined,false,1.4);
+  ln(slide,x,ground-.22,x-.13,ground,C.ours,undefined,false,1.6);
+  ln(slide,x,ground-.22,x+.14,ground,C.ours,undefined,false,1.6);
 }
 {
-  const s = base('Research questions', 'Explaining existing Lean proofs', 1);
-  outline(s, 0.77, 1.94, 11.78, 1.88);
-  outline(s, 0.77, 3.96, 11.78, 1.88);
-  label(s, 'RQ1 · Grounding', 0.9, 2.08, 11.4);
-  t(s, 'Does adding structured proof context reduce\nunsupported generated explanations?', 0.9, 2.63, 11.4, 1.1, 29);
-  label(s, 'RQ2 · Interaction', 0.9, 4.04, 11.4, C.model);
-  t(s, 'Does interacting with the same explanation\nhelp readers reconstruct a proof step?', 0.9, 4.59, 11.4, 1.1, 29);
-  caption(s, 'Proposal: one pretrained model, a finite block catalogue and two separate experiments.');
-  note(s, 'These are research questions, not claimed results. Experiment one changes the proof context supplied to the same model. Experiment two changes the interaction available for the same expert-reviewed explanatory content. This separates improved grounding from the contribution of interaction. The repository currently contains research documents and this presentation; no Lean exporter, application, model experiment or participant study has been implemented. No model training is proposed.');
+  const s=base('Research aim','AI chooses representations for Lean proofs',1);
+  t(s,'Given a Lean proof and a learner, generate an explanation\nwhose world, objects and interaction fit the reasoning.',.92,2.0,11.4,1.12,28);
+  const names=['Rings and regions','Objects and capacity','A walk through a park'];
+  names.forEach((v,i)=>{const x=.94+i*4.12;outline(s,x,3.60,3.77,1.72);label(s,v,x+.18,4.60,3.43,i===1?C.model:C.lean);});
+  ring(s,1.70,3.90,.70,.55,C.lean);ring(s,2.14,3.90,.70,.55,C.model);
+  [0,1,2].forEach(i=>rect(s,5.84+i*.45,3.95,.31,.31,C.lean));
+  ln(s,9.63,4.47,11.34,4.18,C.ours,undefined,false,2);person(s,10.35,4.35);
+  note(s,'The research aim is adaptive representation choice, not a universal diagram template. The AI chooses how to explain an existing checked proof for a particular reader. Mathematical source information and general-purpose tools support that search. The same proof may support several useful representations. These examples are hand-authored candidate explanations, not outputs from an implemented system. We have not established that a model finds an optimal representation.');
 }
 {
-  const s = base('Input corpus', 'Start with two named proof selections', 2);
-  label(s, 'Nat.left_distrib', 0.92, 2.04, 5.5);
-  code(s, 'n * (m + k)\n  = n * m + n * k', 0.9, 2.66, 5.55, 1.23, 23);
-  t(s, 'Induction and local scope.\nRewrites and automation.', 0.94, 4.22, 5.4, 1.2, 23);
-  label(s, 'List.reverse_reverse', 6.94, 2.04, 5.45, C.model);
-  code(s, 'xs.reverse.reverse = xs', 6.87, 2.66, 5.55, 1.23, 21);
-  t(s, 'Unfold a definition.\nRewrite with a helper lemma.', 6.94, 4.22, 5.4, 1.2, 23);
-  caption(s, 'Candidate source: Lean core v4.24.0. Local builds, axiom review and trace export are week-one gates.');
-  note(s, 'The declarations were located in the official Lean core v4.24.0 sources. Nat.left_distrib is proved by induction on its first natural-number argument. List.reverse_reverse unfolds reverse, uses a reverseAux helper theorem, then closes by reflexivity; do not present it as a recovered structural-induction proof. The version is a proposed reproducible starting point, not the latest-version claim. Neither declaration has been checked locally for this project. Week one pins the exact source commit/toolchain, preserves source attribution and licences, builds each selection, records axiom dependencies and confirms usable metadata. Reject admitted gaps. Later candidate corpus additions are Nat.right_distrib, Nat.mul_assoc, List.reverse_append and List.append_assoc, subject to build, difficulty and export coverage checks. Freeze six usable proofs before experiments, rather than silently replacing failed cases.', ['nat', 'lists', 'check']);
+  const s=base('Theory · analogy','Map reasoning relationships into a new world',2);
+  label(s,'Mathematical relationship',.95,2.06,5.25);
+  label(s,'Explanatory relationship',7.0,2.06,5.35,C.model);
+  const pairs=[['Membership and exclusion','Inside and outside rings'],['A finite capacity bound','Objects competing for boxes'],['Continuity along a parameter','A walk with no teleportation']];
+  pairs.forEach(([a,b],i)=>{const y=2.83+i*.92;t(s,a,.98,y,5.16,.65,24);ln(s,6.21,y+.30,6.78,y+.30,C.ours,undefined,true);t(s,b,7.0,y,5.35,.65,24,{color:C.ours});});
+  note(s,'Gentner (1983) characterises explanatory analogy through relations carried between domains rather than overall similarity of appearances. We use that theory to record what relation a generated metaphor should preserve. It does not establish that rings, boxes or walkers are effective teaching tools. Inspect whether the central inference survives and where the analogy stops. An alternative proof argument can be useful, but an added derivation needs its own justification rather than being attributed to the source author.', ['gentner']);
 }
 {
-  const s = base('Extraction', 'Export goals together with their local context', 3);
-  code(s, 'Lean elaboration\n  InfoTree / TacticInfo\n\n  goalsBefore + mctxBefore\n  goalsAfter  + mctxAfter\n  syntax + source position', 0.9, 2.12, 5.58, 3.65, 19);
-  code(s, '{\n  "eventId": "e2",\n  "scopeId": "succ-case",\n  "before": ["g2"],\n  "after": ["g3"],\n  "sourceSpan": [120, 148]\n}', 6.85, 2.12, 5.57, 3.65, 19);
-  caption(s, 'Illustrative export fragment. Expression, hypothesis and scope maps resolve these IDs; this is not a captured trace.');
-  note(s, 'Lean TacticInfo stores goal IDs and metavariable contexts before and after tactic execution. Syntax relates the event to the source. The proposed exporter traverses completed elaboration information and resolves each goal using the matching saved context; printing an ID without that context is insufficient. ProofRecord also stores the source hash, declaration, toolchain, expression types/binders, local hypotheses, scope parents and verification evidence. The shown IDs and source offsets are hand-authored interface examples, not extracted data. Retain opaque automation as one event when its internal substeps are unavailable; a generated expansion must be checked separately. Gate: every exported event can be inspected against a source span, before/after goals and active assumptions.', ['info', 'lean']);
+  const s=base('Theory · learner and task','Fit the representation to the reader’s task',3);
+  const rows=[['Design','What must the reader compare, track or manipulate?'],['Function','Which hidden relation should become easier to see?'],['Task','Can the reader justify a step or handle a changed case?']];
+  rows.forEach(([a,b],i)=>{const y=2.04+i*1.04;rect(s,.9,y,11.5,.91);label(s,a,1.09,y+.2,2.12);t(s,b,3.23,y+.10,8.92,.71,24);});
+  t(s,'Choose R to improve understanding for proof P and learner L.',.98,5.45,11.2,.58,25,{color:C.ours});
+  note(s,'Ainsworth (2006) organises learning with multiple representations around design, functions and learner tasks; benefits are not automatic. Our proposed application asks a model to choose and revise a representation using proof content, reader background and the intended inference. R is a candidate representation, P the proof and L the learner context. Actual understanding must be measured through tasks. Model self-confidence is a possible selection heuristic, not evidence of learning.', ['deft']);
 }
 {
-  const s = base('Regex routing', 'Regex routes labels to candidate blocks', 4);
-  outline(s, 7.62, 2.35, 4.82, 3.44);
-  label(s, 'Exported label', 0.93, 2.04, 4.3);
-  code(s, 'Lean.Parser.Tactic.rwSeq', 0.9, 2.66, 5.85, 0.91, 20);
-  label(s, 'Candidate rule', 0.93, 3.96, 4.3);
-  code(s, String.raw`(?:^|\.)rwSeq$`, 0.9, 4.56, 5.85, 0.91, 23);
-  ln(s, 6.97, 3.12, 7.55, 3.12, C.ours, undefined, true);
-  label(s, 'Candidate: rewrite view', 7.82, 2.64, 4.57, C.ours);
-  t(s, 'Resolve before/after expressions.\nCheck the active scope.\nKeep the event source link.', 7.82, 3.35, 4.5, 1.97, 23);
-  caption(s, 'Unknown or macro-expanded labels fall back to a generic proof-state view. Never infer a theorem from a keyword.');
-  note(s, 'This anchored regex matches a syntax-kind suffix, not Lean mathematical syntax. The rwSeq macro name is present in the pinned Init/Tactics source. Actual labels and macro expansion behaviour must be observed in the exporter spike; a version change can break a routing rule. Regex only supplies a candidate view. In the complete pipeline, typed expressions, scope and source events determine whether that view can be used. A match does not identify which equality was applied or certify a caption. Unknown labels, opaque automation and missing metadata remain a generic proof-state view. Store routing decisions so regex coverage and errors can be reported rather than hidden.', ['tactics', 'info']);
+  const s=base('Creative freedom','Mathematical meaning and explanatory freedom',4);
+  outline(s,.86,2.04,5.64,3.65);outline(s,6.8,2.04,5.64,3.65);
+  label(s,'Meaning to preserve',1.10,2.35,5.1);
+  t(s,'The theorem and assumptions\nValid mathematical inferences\nWhere an analogy is limited\nSource links or checked expansions',1.1,3.13,5.04,2.1,23);
+  label(s,'Choices for the AI',7.05,2.35,5.1,C.model);
+  t(s,'Objects, world and metaphor\nStory, dialogue or diagram\nGrouping, pacing and interaction\nAlternative explanations',7.05,3.13,5.04,2.1,23);
+  note(s,'A semantic source anchor should not prescribe a visual form. The model can propose rings, blocks, a park, symbolic calculation, dialogue or another suitable world. General drawing, grouping, paths, text, media and interaction operations realise supported proposals. A proposal can request a missing capability and be retained for extension rather than forced into an unsuitable template. Regex/output syntax supports inspection, not metaphor choice or a guarantee of fidelity. An alternative mathematical argument needs independent checking.');
+}
+
+{
+  const s=base('Theory · textual optimisation','Use feedback as a textual gradient',5);
+  outline(s,.90,2.03,5.63,3.95);outline(s,6.80,2.03,5.63,3.95);
+  label(s,'A specific failure gives direction',1.12,2.30,5.16);
+  code(s,'Illustrative feedback:\n"The reader assumed jumps\nwere allowed."',1.11,3.05,5.17,1.42,18);
+  t(s,'Revise the park scene.\nShow a height jump beside\na continuous walk.',1.13,4.65,5.12,1.18,21);
+  label(s,'Gradient-descent intuition',7.03,2.30,5.16,C.model);
+  code(s,'R_next = revise(R, feedback)',7.02,3.05,5.17,.95,19);
+  t(s,'Generate, diagnose, edit, retest.\nTextual criticism guides the update.\nThe model weights can stay fixed.',7.05,4.45,5.12,1.18,21);
+  note(s,'ProTeGi (Pryzant et al., 2023) optimises prompts with natural-language criticism and candidate selection. TextGrad applies textual feedback to variables in compound AI systems. These are related methods, not evidence for this proof-teaching system. Our proposed application revises a representation proposal or its prompt using source checks, expert feedback or learner-task evidence. The quoted feedback is an illustrative failure, not an observed participant response. LLM criticism is a proxy; actual understanding requires learner evidence. This is textual optimisation over discrete explanations, not a literal numeric derivative of the world description. No optimiser or weight training has been implemented.', ['protegi','textgrad']);
 }
 {
-  const s = base('Block catalogue', 'Three initial block types, with explicit limits', 5);
-  const rows = [
-    ['Expression tile', 'A typed expression ID', 'Move / inspect', 'Expression and type stay fixed'],
-    ['Assumption region', 'A scope + hypothesis IDs', 'Open / inspect', 'No use outside its scope'],
-    ['Nat grid instance', 'Natural-number parameters', 'Move group / inspect', 'Tile count and labels stay fixed'],
-  ];
-  const xs = [0.93, 3.83, 7.17, 9.7], ws = [2.62, 3.07, 2.25, 2.72];
-  ['Block', 'Grounding', 'Actions', 'Invariant'].forEach((v,i)=>label(s,v,xs[i],2.01,ws[i],C.muted));
-  rows.forEach((row,i)=>{
-    const y=2.76+i*1.04;
-    rect(s,0.88,y-0.06,11.6,0.94);
-    row.forEach((v,j)=>t(s,v,xs[j],y,ws[j],0.8,20,{color:j===0?C.lean:C.white}));
-  });
-  [3.61, 6.97, 9.49].forEach(x=>ln(s,x,2.70,x,5.72,C.border,undefined,false,0.5));
-  caption(s, 'Dragging changes layout. A new mathematical transformation requires a supported, justified proof event.');
-  note(s, 'BlockSpec stores kind, typed input slots, preconditions, renderer, allowed actions and semantic invariant. These three types support inspecting source expressions, understanding scope and a bounded numeric illustration. A grid represents a natural-number instance and can have an empty region when a parameter is zero. It is not a universal proof and not a representation of negative dimensions. Do not implement a general branch editor or arbitrary generated code. The initial list-reversal selection may use expression tiles and the source-event view rather than invent a list-specific animation. Add a new block kind only after an input proof and a validation rule justify it.');
+  const s=base('Theory · selection rule','Retain the best assessed explanation',6);
+  t(s,'L_best(k + 1) = min(L_best(k), L(candidate))',.98,1.98,11.34,.72,28,{fontFace:'Cambria Math',color:C.lean});
+  t(s,'Lower L means fewer errors or less confusion on a fixed evaluation.',.98,2.77,11.34,.55,22);
+  outline(s,.90,3.48,5.63,2.56);outline(s,6.80,3.48,5.63,2.56);
+  label(s,'Evaluate and compare',1.13,3.69,5.15);
+  t(s,'Check mathematical fidelity.\nTest inference and transfer.\nKeep the better assessed draft.\nRe-test on held-out questions.',1.13,4.23,5.15,1.60,21);
+  label(s,'The precise guarantee',7.03,3.69,5.15,C.model);
+  t(s,'With a fixed scoring rule,\nbest recorded loss cannot increase.\nThat does not guarantee a global\noptimum or learning every proof.',7.03,4.23,5.15,1.60,21);
+  note(s,'L is a proposed lower-is-better assessment loss, combining task error, unsupported mathematical claims and explanatory burden with frozen rules. The displayed minimum identity follows from retaining the previous best candidate in the comparison set: its recorded score cannot get worse under a fixed scoring rule. This is not a theorem that the search reaches an optimal representation, that noisy/proxy scores reflect real comprehension, or that any learner can understand any proof. Local search can stall, evaluators can be wrong and the reader can lack prerequisites. Keep scored versions, source/condition checks and held-out transfer tasks; stop within explicit evaluation/API budgets. A small exploratory implementation can use LLM edits and comparison without training model weights.', ['protegi','textgrad']);
+}
+
+{
+  const s=base('Worked planner example','Worked input → planner → explanation',7);
+  rect(s,.9,2.17,3.7,3.54);label(s,'Example input',1.12,2.40,3.15);
+  t(s,'h : [0,1] → ℝ\ncontinuous; 100 → 300\nTarget: reach 200\nReader: new to analysis\nAsk: why no skipped level?\nTools: path, walker, zoom',1.12,3.02,3.25,2.45,18);
+  label(s,'LLM planner',4.91,2.30,3.0,C.model);
+  t(s,'Try: park, thermostat,\nor a height graph',4.87,2.83,3.15,.54,15.5,{color:C.muted,align:'center'});
+  network(s,5.23,3.52,2.2,.94,true);
+  t(s,'Propose, test, revise',4.82,5.03,3.25,.53,18,{color:C.model,align:'center'});
+  ln(s,4.72,3.85,5.02,3.85,C.ours,undefined,true);ln(s,7.82,3.85,8.15,3.85,C.ours,undefined,true);
+  rect(s,8.38,2.17,4.02,3.54);label(s,'Proposed output',8.59,2.40,3.58,C.ours);
+  t(s,'World: a park walk\nShow route + 200 marker.\nContrast a height jump.\nExplain boundary point s.\nAsk a transfer question.\nMap continuity ↔ no jumps.',8.59,3.02,3.55,2.45,18);
+  note(s,'This is a worked planner design example, not a captured model run. Input contains the intermediate-value theorem conditions, a beginner learner brief, an explicit why question and rendering capabilities. The planner can compare park, thermostat, graph or other ideas; these candidates are not an exhaustive enum. The shown proposed park output is a concrete explanatory sequence with the mapping continuity=no jumps and a supremum zoom if useful. It does not claim model weights were updated or that the model automatically solved the reasoning. Iteration can revise the world, explanatory order, scene and questions after evidence of misunderstanding. Lean/context data and mathematical review support the planner; generic tool calls render its selected explanation.', ['info','ivt','protegi']);
+}
+
+{
+  const s=base('Example 1 · set reasoning','Overlapping rings can make exclusion visible',8);
+  t(s,'(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ',.96,1.95,11.4,.65,29,{fontFace:'Cambria Math',color:C.lean});
+  rect(s,1.0,2.93,5.7,2.63,V.blue,undefined,C.border);
+  ring(s,1.71,3.19,2.28,2.02,C.lean);ring(s,3.35,3.19,2.28,2.02,C.model);
+  s.addShape(S.ellipse,{x:1.71,y:3.19,w:2.28,h:2.02,fill:{color:C.bg,transparency:100},line:{color:C.lean,width:1.5}});
+  t(s,'A',2.31,3.91,.5,.5,25);t(s,'B',4.49,3.91,.5,.5,25);
+  dot(s,6.03,4.24,.13,C.ours);t(s,'x',6.15,4.09,.4,.45,22);t(s,'Universe U',1.13,3.02,2.4,.37,16,{color:C.muted});
+  label(s,'The same membership condition',7.18,2.93,5.1);
+  t(s,'x is outside A ∪ B\n⇔ neither A nor B contains x\n⇔ x is in both complements',7.18,3.69,5.13,1.7,24);
+  note(s,'Set.compl_union uses one fixed universe for complements. Membership in the complement of the union means not(x in A or x in B), equivalent to x not in A and x not in B. The diagram makes membership combinations inspectable without asserting that every region is inhabited. A learner can place x and explain its status. This is a hand-authored candidate explanation, not an extracted trace or compulsory representation.', ['sets']);
 }
 {
-  const s = base('Generation', 'Model input and output', 6);
-  rect(s,0.9,2.18,3.7,3.5);
-  label(s,'Input package',1.12,2.42,3.28);
-  t(s,'Lean source + ID index\nProofRecord\nBlockSpec catalogue\nAudience request',1.12,3.07,3.25,2.08,22);
-  network(s,5.23,3.18,2.2,1.38,true);
-  t(s,'One fixed model',4.82,4.95,3.12,0.56,21,{color:C.model,align:'center'});
-  ln(s,4.72,3.85,5.02,3.85,C.ours,undefined,true);
-  ln(s,7.82,3.85,8.15,3.85,C.ours,undefined,true);
-  rect(s,8.38,2.18,4.02,3.5);
-  label(s,'ScenePlan JSON',8.6,2.42,3.58,C.ours);
-  t(s,'Choose supported views.\nGroup source events.\nWrite linked captions.\nSet layout and pacing.',8.6,3.07,3.54,2.08,22);
-  caption(s,'Python validates the response; React/SVG renders accepted data. The model never supplies executable UI code.');
-  note(s, 'The network is a static conceptual diagram, not a literal transformer architecture. Proposed stack: Lean exporter; Python/FastAPI orchestration and Pydantic contracts; React/TypeScript/SVG renderer. Keep local JSON files rather than add a database. The catalogue fixes block meanings and permitted actions. The model can compose supported views, choose grouping/detail and write captions; a learner can request another explanation. Use a single configured pretrained model through a provider adapter. Freeze and log its exact identifier, prompt, exposed settings, timeout and output budget. One initial generation and at most one repair; acceptance belongs to the backend validator. No components here are implemented.');
+  const s=base('Same theorem · different readers','One proof, different explanatory worlds',9);
+  label(s,'Region-based explanation',.98,2.04,5.1);label(s,'Entrance story',7.04,2.04,5.1,C.model);
+  ring(s,1.49,2.92,1.63,1.45,C.lean);ring(s,2.69,2.92,1.63,1.45,C.model);
+  dot(s,4.75,3.84,.12,C.ours);t(s,'Outside both regions',1.27,4.74,4.75,.64,25);
+  ['A','B'].forEach((v,i)=>{const x=7.5+i*2.20;outline(s,x,2.91,1.4,1.72);t(s,v,x+.37,3.05,.65,.5,27);ln(s,x+.24,3.80,x+1.13,4.34,C.ours,undefined,false,2);ln(s,x+.24,4.34,x+1.13,3.80,C.ours,undefined,false,2);});
+  t(s,'No entrance works\n⇔ A fails and B fails',7.08,4.77,5.16,.9,24);
+  note(s,'For the entrance story, A means entrance A works and B means entrance B works. No entrance works is not(A or B), equivalent to both failing. Preserve inclusive or and negate the entire condition. Do not invent an ordering or dependency between entrances. These are possible explanations for different reader needs, not fixed learning-style categories. Their usefulness needs evaluation.', ['sets','gentner']);
 }
-{
-  const s = base('Scene contract', 'A scene refers to source IDs and labels its examples', 7);
-  outline(s, 7.27, 1.94, 5.15, 4.19);
-  const node={id:'grid-1',kind:'nat-grid',scopeId:'root',eventId:'e-distrib',illustration:{n:3,m:4,k:3},allowedActions:['moveGroup','inspect']};
-  code(s,'{\n'+Object.entries(node).map(([key,value])=>'  '+JSON.stringify(key)+': '+JSON.stringify(value)).join(',\n')+'\n}',0.9,2.03,6.13,4.09,18);
-  label(s,'On screen',7.5,2.1,4.72,C.ours);
-  t(s,'21 tiles, arranged as 3 × 7.\nTwo groups: 12 and 9.\nInspect opens the source event.',7.5,2.87,4.75,1.97,24);
-  t(s,'Provenance:\nillustrative numeric instance',7.5,5.03,4.75,0.91,21,{color:C.lean});
-  caption(s,'Node fragment only: the full plan also carries proofHash, schema/catalogue versions and linked captions.');
-  note(s, 'The hand-authored fragment illustrates a proposed catalogue node; the IDs do not resolve to an existing export. A complete ScenePlan must bind every reference to an immutable ProofRecord and catalogue. Its captions distinguish source explanation, illustrative example and separately checked expansion. For the grid, verify natural-number parameters, tile count, group totals, label values and permitted layout operations. The right-hand display is the intended renderer result, not a generated output. The next two slides animate this renderer fixture only. The actual Nat.left_distrib proof uses induction; a rectangle partition is supplementary intuition, not a recovered transcript of that proof.');
-}
-function gridFixture(separated) {
-  const s=base('Renderer fixture · illustrative instance',separated?'Move the groups; preserve all 21 tiles':'Render the accepted 3 × (4 + 3) instance',separated?9:8);
-  outline(s, 0.87, 2.95, 11.55, 3.17, '!!fixture_frame');
-  t(s,'Universal source statement: n × (m + k) = n × m + n × k',0.9,1.95,11.5,0.7,25,{fontFace:'Cambria Math',color:C.lean});
-  const size=.58,gap=.045;
-  for(let r=0;r<3;r++)for(let c=0;c<7;c++){
-    const x=separated?(c<4?2.13+c*(size+gap):5.62+(c-4)*(size+gap)):3.65+c*(size+gap);
-    rect(s,x,3.23+r*(size+gap),size,size,separated&&c>=4?C.model:C.lean,`!!rect_${r}_${c}`);
+function packing(packed){
+  const s=base('Example 2 · finite counting',packed?'Capacity forces a shared box':'Six objects and five boxes',packed?11:10);
+  t(s,'General claim: n + 1 distinct objects assigned to n boxes ⇒ a collision',.96,1.95,11.4,.66,25,{fontFace:'Cambria Math',color:C.lean});
+  for(let i=0;i<5;i++){outline(s,1.1+i*1.45,3.32,1.20,1.45,'!!bin_'+i);t(s,String(i+1),1.42+i*1.45,4.85,.55,.45,19,{color:C.muted,align:'center'});}
+  for(let i=0;i<6;i++){
+    const x=packed?(1.37+(i<5?i:0)*1.45):(1.37+i*1.05);
+    const y=packed?(i===5?3.48:4.08):2.70;
+    t(s,String(i+1),x,y,.55,.49,22,{bold:true,color:C.bg,fill:{color:i===5?C.model:C.lean},line:{color:C.bg},align:'center',objectName:'!!counter_'+i});
   }
-  if(!separated)t(s,'3 × 7 = 21',3.65,5.42,4.35,.65,28,{fontFace:'Cambria Math',align:'center'});
-  else{
-    t(s,'12',2.13,5.42,2.46,.65,28,{align:'center'});
-    t(s,'+',4.92,3.85,.5,.6,28,{align:'center'});
-    t(s,'9',5.62,5.42,1.84,.65,28,{align:'center'});
-    t(s,'12 + 9 = 21',8.43,3.55,3.8,1.0,28,{fontFace:'Cambria Math'});
-  }
-  caption(s,'Numeric illustration, not a universal proof. Moving groups changes layout; the source derivation remains induction.');
-  note(s,'This is a manually designed renderer fixture for the numeric parameters n=3, m=4 and k=3. Morph into slide 9 preserves the identities of all twenty-one tiles. The count and labels must remain invariant during layout moves. An instance alone does not establish the universal statement. The production renderer must explicitly support zero rows or columns and disclose when a visual is supplementary intuition. These are presentation shapes, not outputs from an implemented app.', ['nat']);
+  outline(s,8.78,2.96,3.63,2.77);
+  label(s,'Counting argument',9.0,3.2,3.17,C.ours);
+  t(s,packed?'At most one per box\nwould fit at most n.\nBut there are n + 1.':'Each object goes\nto exactly one box.\nAvoid a shared box?',9.0,3.89,3.26,1.51,23);
+  note(s,'Every distinct object is assigned to exactly one of the n boxes. If every box contains at most one object, at most n objects are assigned, contradicting n+1. Morph into slide11 preserves all six counters and puts two in box1. This one assignment is an instance, while the counting bound supplies the general proof. Allocation, seating or an inequality could be alternative explanations. Formal correspondence: Fintype.exists_ne_map_eq_of_card_lt; no local Lean build has been run.', ['pigeon']);
 }
-gridFixture(false);gridFixture(true);
+packing(false);packing(true);
 {
-  const s=base('Validation','Validate structure; review prose separately',10);
-  const cases=[
-    ['Unknown source ID','expressionId = "missing"','Reject before rendering'],
-    ['Leaked assumption','succ-case hypothesis used in zero-case','Reject scope mismatch'],
-    ['Invalid grid','Negative size / changed tile count','Reject catalogue invariant'],
-    ['Unsupported caption','"This example proves every case"','Expert review: not certified by JSON'],
-  ];
-  cases.forEach(([a,b,c],i)=>{
-    const y=2.05+i*1.01;
-    rect(s,0.82,y-0.10,11.7,0.96);
-    label(s,a,.94,y,3.24,i===3?C.ours:C.lean);
-    t(s,b,4.29,y,4.39,.77,20);
-    t(s,c,9.03,y,3.28,.77,20,{color:C.ours});
-  });
-  caption(s,'At most one repair with explicit error codes. Log failures; disclose cached fallback rather than counting it as success.');
-  note(s,'The validator checks schema/version, source hash, unique IDs, reference existence, type/domain compatibility, branch scope and permitted actions. Example errors are UNKNOWN_REF, SCOPE_MISMATCH and BLOCK_INVARIANT, with JSON paths and source IDs. Re-run the validator on repaired output. Rejected plans cannot reach the renderer. Structural acceptance cannot certify unrestricted prose, analogies, pedagogical omissions or a newly invented intermediate theorem. Such content needs expert review, or a separate Lean check where a formal claim can be represented. Save all raw attempts and distinguish initial rejection, repaired acceptance and disclosed fallback.');
+  const s=base('Example 3 · real analysis','A park walk and intermediate values',12);
+  t(s,'Continuous h : [0,1] → ℝ; h(0)=100, h(1)=300 ⇒ some h(t)=200.',.96,1.94,11.4,.71,24,{fontFace:'Cambria Math',color:C.lean});
+  const x0=1.15,w=6.43,bottom=5.48,y=h=>bottom-(h-50)*.011;
+  ln(s,x0,2.8,x0,5.52,C.border);ln(s,x0,5.52,x0+w,5.52,C.border);
+  ln(s,x0,y(200),x0+w,y(200),C.border,undefined,false,.8);
+  const height=t=>100+200*t+50*Math.sin(2*Math.PI*t);
+  for(let i=0;i<64;i++){const a=i/64,b=(i+1)/64;ln(s,x0+a*w,y(height(a)),x0+b*w,y(height(b)),C.lean,undefined,false,2.1);}
+  [.12,.36,.65].forEach(a=>tree(s,x0+a*w-.18,y(height(a))));person(s,x0+.43*w,y(height(.43)));
+  [.25,.5,.75].forEach(a=>dot(s,x0+a*w-.04,y(200)-.04,.08,C.ours));
+  t(s,'100 m',1.26,4.98,1.4,.35,18);t(s,'300 m',6.59,2.54,1.35,.35,18);t(s,'200 m',7.45,3.35,.8,.35,16,{color:C.ours});
+  t(s,'Time along the walk, t',2.4,5.65,4.5,.38,18,{color:C.muted,align:'center'});
+  label(s,'The correspondence',8.3,2.93,4.1,C.ours);
+  t(s,'Time ↔ parameter t\nHeight ↔ function h(t)\nNo jumps ↔ continuity\nMeeting a level ↔ h(t) = 200',8.3,3.62,4.1,2.1,21);
+  note(s,'The diagram is height over time, not a physical map. Its illustrative curve h(t)=100+200t+50 sin(2πt) has the stated endpoints and meets200 at1/4,1/2,3/4. Trees/walker support the story without implying monotone ascent. The theorem holds for any continuous real-valued height along the route. The picture suggests the result but cannot establish it universally. The following slide explains a continuity/completeness argument. Mathlib intermediate_value_Icc supplies theorem correspondence, not a claim that this is the library proof trace.', ['ivt']);
 }
+
 {
-  const s=base('Experiment 1 · technical','Test whether structured context improves grounding',11);
-  outline(s,0.8,1.94,5.76,2.04);
-  outline(s,6.8,1.94,5.76,2.04);
-  label(s,'A · Source prompt',.94,2.08,5.46);
-  t(s,'Source + all reference IDs\n+ catalogue + fixed request',.94,2.7,5.42,1.18,24);
-  label(s,'B · Structured prompt',6.96,2.08,5.46,C.model);
-  t(s,'The same input, plus typed goals,\nlocal scopes and source events',6.96,2.7,5.42,1.18,24);
-  rect(s,.9,4.25,11.5,1.65);
-  t(s,'6 frozen proofs × 2 conditions × 3 runs = 36 raw plans',1.15,4.43,11.0,.62,27,{bold:true});
-  t(s,'Report acceptance /18 per condition, expert errors, latency and usage.',1.15,5.14,11.0,.51,20);
-  caption(s,'Same model/version, catalogue, request and output/repair budgets. Score malformed outputs as failures.');
-  note(s,'This experiment tests added structured context rather than visual learning. Both conditions receive the same source, a minimal source-linked index of every expression, scope and event ID required by the output schema, the schema itself, block catalogue, audience request and output budget. Both can form all required references without guessing identifiers. The shared index identifies source anchors but omits inferred type information, scope relationships and event context. B additionally receives typed goals, local hypotheses, scope relationships and supported event context. The extra structure is the intended intervention; log token usage and latency rather than claim equal input length. Freeze six buildable proofs and one request before testing; run each condition independently three times per proof for 18 raw outputs per condition. Review every raw output; malformed/missing output is failure, not an exclusion. Report first-pass acceptance /18, expert unsupported claims per output, and repaired acceptance /18 separately. Record failure category and regex/view coverage by proof. Pair results by proof, show individual observations and avoid population-level claims from six proofs. Have a second reviewer score a subset and record disagreements.');
+  const s=base('The proof inside the park metaphor','Explain why the walker cannot miss the level',13);
+  code(s,'S = { t ∈ [0,1] | h(t) < 200 }\ns = sup S',.94,2.04,11.45,1.08,21);
+  const cases=[['h(s) < 200','Continuity gives t > s with h(t) < 200.','Then t ∈ S contradicts s being an upper bound.'],['h(s) > 200','Continuity gives a gap below s with no S.','The supremum forces a member of S into that gap.']];
+  cases.forEach(([a,b,c],i)=>{const y=3.27+i*1.27;outline(s,.94,y,11.45,1.12);label(s,a,1.13,y+.13,2.30,i===0?C.lean:C.model);t(s,b,3.55,y+.08,8.55,.43,21);t(s,c,3.55,y+.57,8.55,.43,20,{color:C.muted});});
+  note(s,'This candidate strategy is not a claim about the exact mathlib derivation. S is nonempty because h(0)=100 and bounded by1. Endpoint continuity gives S points after0 and no S near1, so0<s<1. If h(s)<200, continuity gives t>s with h(t)<200, contradicting the upper bound. If h(s)>200, continuity gives a gap below s containing no S, contradicting the supremum approximation property. Thus h(s)=200. S need not be an initial interval, and s is not necessarily a first crossing. An alternative formal derivation must be checked separately and labelled as an explanatory expansion.', ['ivt']);
 }
 {
-  const s=base('Experiment 2 · learner pilot','Test interaction with the same content',12);
-  outline(s,0.8,1.91,5.76,1.94);
-  outline(s,6.8,1.91,5.76,1.94);
-  outline(s,0.8,3.99,11.76,2.17);
-  label(s,'Static condition',.94,2.03,5.43);
-  t(s,'Expert-reviewed scene, captions,\nsteps and source notes.',.94,2.65,5.43,1.02,24);
-  label(s,'Interactive condition',6.96,2.03,5.43,C.model);
-  t(s,'The same content, with inspect,\nstep and move controls.',6.96,2.65,5.43,1.02,24);
-  t(s,'Target: 12 consenting students · 4 distinct proofs each\n2 static + 2 interactive; counterbalance proofs and order.',.96,4.15,11.4,1.04,24);
-  t(s,'Rubric 0–6: domain/assumptions, step justification, transfer (0–2 each).',.96,5.44,11.3,.65,23,{color:C.lean});
-  caption(s,'Recruitment is pending. This is a pilot: report paired scores and limitations; preference is a separate measure.');
-  note(s,'Freeze four distinct human-study proofs selected from the technical corpus and review their difficulty in a small procedure trial before the measured pilot. Target twelve consenting students with basic proof/induction knowledge; collect prior Lean and proof experience. Each participant sees each proof once, two in each condition. Counterbalance the proof-to-condition mapping and task order across participants; avoid explaining the same theorem in both conditions to one learner. Both versions contain the same mathematical content, captions, event links and source notes; only access/navigation and supported manipulation differ. Use a fixed time budget per proof, target a 30–40 minute session including briefing, and record actual time. For each proof, score domain/assumptions, justification of a selected inference and one related transfer question, each 0–2 using frozen answer anchors. Example scope task: explain why the successor branch may use its induction hypothesis and why the zero branch may not. Target 48 proof responses if all twelve complete. Score anonymised answers without condition labels; second-score a subset. Report actual recruitment, paired participant scores, proof-level results and missing data. With this small pilot, do not claim general learning gains.');
+  const s=base('Example 4 · infinitely many primes','Euclid’s argument as a construction machine',14);
+  const steps=[['Any finite list','p₁, p₂, …, pₖ'],['Construct','N = p₁p₂…pₖ + 1'],['Take a prime factor','q divides N']];
+  steps.forEach(([a,b],i)=>{const x=.94+i*4.07;outline(s,x,2.28,3.7,1.69);label(s,a,x+.16,2.51,3.37);t(s,b,x+.15,3.17,3.4,.56,25,{fontFace:'Cambria Math',align:'center'});if(i<2)ln(s,x+3.76,3.11,x+4.0,3.11,C.ours,undefined,true);});
+  t(s,'Every listed prime leaves remainder 1 when dividing N.\nIf q were listed, it would divide N and N − 1, hence 1: impossible.',1.0,4.29,11.25,1.03,25);
+  code(s,'2·3·5·7·11·13 + 1 = 30,031 = 59·509',.97,5.42,11.4,.78,20);
+  note(s,'For any finite list of primes the product is at least1, so N=product+1≥2 has a prime divisor q. A listed q would divide both N and the product, hence their difference1, impossible. Thus q lies outside the list; it need not exceed every listed prime. The deliberately composite example is30031=59×509, both factors prime. The general construction proves infinitude. The referenced library proof uses n!+1, so this finite-list route is an explanatory alternative to review/formalise independently, not a verbatim source trace.', ['primes','factor']);
 }
 {
-  const s=base('Implementation plan · weeks 1–3','Build the data boundary before connecting generation',13);
-  label(s,'Week / owner',.94,2.0,2.18,C.muted);
-  label(s,'Artifact to deliver',3.25,2.0,4.3,C.muted);
-  label(s,'Acceptance check',8.03,2.0,4.25,C.muted);
-  const rows=[
-    ['25 Oct–1 Nov\nA: formal source','lean/ + schema v1 + corpus/\n2 source builds + 2 records','Review source links, scopes\nand before/after goals'],
-    ['2–8 Nov\nA: checks · B: UI','validator.py + SVG fixtures\n2 hand-authored scenes','Wrong ID, type, scope and count\nare rejected before rendering'],
-    ['9–15 Nov\nB: planner','backend/planner.py + runs/\nGeneration + repair + run log','2 accepted scenes render;\nsaved scenes replay offline'],
-  ];
+  const s=base('Fidelity across representations','Check what each explanatory world might hide',15);
+  const rows=[['Rings','Negating “A or B” means neither; keep one universe.'],['Blocks','Every object is assigned once; capacity is finite.'],['Park','Continuity is essential; jumps can skip a height.'],['Prime machine','Product + 1 may be composite; find a prime factor.']];
+  rows.forEach(([a,b],i)=>{const y=2.02+i*.91;rect(s,.94,y,11.43,.79);label(s,a,1.12,y+.15,2.66);t(s,b,4.0,y+.08,8.16,.6,22);});
+  note(s,'These are case-specific fidelity questions, not four compulsory world assignments. Another representation may preserve the relationships or reveal them more clearly. Formal checking certifies the selected theorem under trust assumptions; schema/reference checks support provenance and renderability. Neither automatically certifies a metaphor or learner understanding. A different valid argument can be useful if reviewed and labelled as an explanatory expansion.', ['check']);
+}
+{
+  const s=base('Open representation proposal','Record the chosen world and its correspondence',16);
+  const proposal={proofId:'ivt-case',learner:'new to real analysis',world:'a walk through a park',mapping:{t:'time',h_t:'height',continuity:'no jumps'},tools:['path','walker','zoom','caption'],limits:['drawing alone is not a universal proof']};
+  code(s,'{\n'+Object.entries(proposal).map(([k,v])=>'  '+JSON.stringify(k)+': '+JSON.stringify(v)).join(',\n')+'\n}',.94,2.0,6.45,4.15,16.5);
+  label(s,'The world field is open',7.68,2.17,4.66,C.ours);
+  t(s,'Link mathematical claims.\nDescribe the correspondence.\nCompose available tools.\nRequest a new tool if needed.\nKeep alternative proposals.',7.68,2.98,4.66,2.8,23);
+  note(s,'This is a hand-authored fragment, not model output or a valid standalone contract. world is not an enum limited to these examples. ProofRecord stores the theorem/context; RepresentationProposal stores learner, world, narrative, claim links, limitations and alternatives; RenderPlan realises supported proposals through extensible primitives and optional ToolRequests. Keep a common inspectable envelope without prescribing common visual form. An unsupported operation is a capability gap, not evidence that its metaphor is mathematically wrong. New mathematical arguments require independent validation, while free prose and analogy still need expert/learner review.');
+}
+{
+  const s=base('Evaluation','Test understanding of the chosen explanation',17);
+  label(s,'Technical comparison',.99,2.04,5.4);label(s,'Learner pilot',6.97,2.04,5.4,C.model);
+  t(s,'4 proofs × 2 learner briefs\n× 3 starts = 24 search runs.\nReview fidelity and tool gaps.',.99,2.72,5.40,1.78,23);
+  t(s,'Target 12 consenting learners.\nReviewed text versus a chosen\nAI explanation of the same proof.',6.97,2.72,5.35,1.78,23);
+  t(s,'Counterbalance proof/order; test assumptions, inference and transfer.\nLog chosen worlds, errors and learner-driven revisions.',.99,5.04,11.34,1.03,23);
+  note(s,'The technical pilot targets4 families×2 reader briefs×3 independent starts=24 search runs, with every initial proposal and revision logged. Freeze source context, model/version, requests and budgets. Review correspondence, unsupported claims, reader suitability and capability gaps; retain failures and log repairs separately. Do not require the four example worlds: another world or the same world for two cases may be appropriate. For a consenting human pilot, target12 readers with stated prerequisites, each seeing4 distinct proof tasks once:2 reviewed source-linked text explanations and2 AI-chosen explanations, counterbalanced by proof/order. Review both conditions for fidelity and prerequisite information. This tests the whole chosen explanation, not the isolated effect of a medium; a later study can compare static/interactive versions of one world. Record time, prior knowledge, missing data and actual recruitment. These pilot targets are not a powered population-learning claim.');
+}
+{
+  const s=base('Understanding tasks','Ask questions that expose the central inference',18);
+  const tasks=[['Rings','Is “(not A) or B” equivalent to “not (A or B)”?'],['Blocks','Why can n boxes hold at most n if none is shared?'],['Park','If height jumps, can the walker skip 200 m?'],['Primes','N is composite. Why does the proof still work?']];
+  tasks.forEach(([a,b],i)=>{const y=2.04+i*.91;outline(s,.94,y,11.44,.80);label(s,a,1.12,y+.16,2.5);t(s,b,3.77,y+.09,8.35,.6,22);});
+  note(s,'Candidate diagnostic prompts must be refined and trialled, not treated as a validated instrument. Use explicit parentheses in the first question so it tests negation scope rather than ambiguous language. The remaining tasks test the capacity bound, necessity of continuity and the prime-divisor inference. Freeze prerequisite information and scoring anchors, anonymise answers, score without condition labels and second-score a subset. Comments about what helped or misled can guide revisions without being mistaken for evidence of comprehension.');
+}
+{
+  const s=base('Build plan · weeks 1–3','Build representation choice into the prototype',19);
+  label(s,'Week / owner',.94,2.0,2.2,C.muted);label(s,'Deliverable',3.25,2.0,4.4,C.muted);label(s,'Acceptance check',8.03,2.0,4.2,C.muted);
+  const rows=[['26 Oct–1 Nov\nA: proof context','Two pinned theorem selections\nContext records + learner briefs','Source and assumptions reviewed;\nmanual annotations disclosed'],['2–8 Nov\nB: scenes · A: checks','General scene tools + mappings\nRings, tokens and path prototypes','One theorem can be explained\nin two different worlds'],['9–15 Nov\nA + B: model','AI chooses world and composes it\nAlternatives, tool requests and logs','Choice uses proof + reader brief;\naccepted proposals replay']];
   rows.forEach((r,i)=>{const y=2.63+i*1.22;rect(s,.88,y-.08,11.6,1.14);t(s,r[0],.96,y,2.07,1.06,18,{color:C.lean});t(s,r[1],3.25,y,4.45,1.06,19);t(s,r[2],8.03,y,4.18,1.06,19);});
-  [3.1,7.82].forEach(x=>ln(s,x,2.55,x,6.13,C.border,undefined,false,0.5));
-  caption(s,'Proposed ownership: A = formal export/contracts/validation; B = model orchestration/rendering. Both review mathematics.');
-  note(s,'These are proposed responsibilities, not assigned team members. Freeze ProofRecord, BlockSpec and ScenePlan before parallel work. The exact module paths are planned, not existing software. A owns lean/, corpus/, schemas/ and backend/validator.py; B owns backend/planner.py and frontend/. Review the contract together. Week-one gate determines whether live extraction is feasible. The source span and metadata review must identify manually annotated fields. Week two uses fixtures rather than API calls so model access cannot block the renderer or validator. Week three logs every attempt, enforces one-repair limits and proves offline replay. Every acceptance check requires an actual artifact before claiming completion.');
+  note(s,'Roles are proposed, not assigned names. A owns lean/, corpus/, schemas/ and mathematical claim validation; B owns backend/planner.py and frontend/ scene tools. Start integration with sets/counting, then add analysis/primes. Pin sources/toolchains, preserve licences, build/check inputs and inspect trust assumptions. Label cached/manual context. The planner chooses from proof and reader information, not a theorem-kind-to-world lookup table. A shared envelope does not prescribe a common visual form. Retain new capability requests rather than silently substitute an unsuitable template.');
 }
 {
-  const s=base('Research plan · weeks 4–6','Freeze the corpus and tasks before collecting results',14);
-  label(s,'Week / owner',.94,2.0,2.18,C.muted);
-  label(s,'Artifact to deliver',3.25,2.0,4.3,C.muted);
-  label(s,'Acceptance check',8.03,2.0,4.25,C.muted);
-  const rows=[
-    ['16–22 Nov\nA + B','6 proofs + 4 pilot tasks\nPrompt/rubric/settings frozen','Corpus builds; domain/scope\nand boundary cases reviewed'],
-    ['23–29 Nov\nA + B','36 raw plans + expert ratings\nPilot with actual recruitment','Record failures and actual n;\nscore blind to condition'],
-    ['30 Nov–7 Dec\nA + B','Results, demo slides and replay\nHashed artifacts + startup guide','Second member replays demo\nwith no live API call'],
-  ];
+  const s=base('Research plan · weeks 4–6','Freeze cases, then evaluate the choices',20);
+  label(s,'Week / owner',.94,2.0,2.2,C.muted);label(s,'Deliverable',3.25,2.0,4.4,C.muted);label(s,'Acceptance check',8.03,2.0,4.2,C.muted);
+  const rows=[['16–22 Nov\nA + B','Four cases + two learner briefs\nReviewed tasks, mappings and limits','Cases span logic, counting,\nanalysis and number theory'],['23–29 Nov\nA + B','24 search runs + expert reviews\nLearner pilot, if recruited','Retain failures and tool gaps;\nscore task answers blind'],['30 Nov–7 Dec\nA + B','Results + live/replay demonstration\nSources, prompts and run guide','Another member can reproduce\nthe chosen explanations']];
   rows.forEach((r,i)=>{const y=2.63+i*1.22;rect(s,.88,y-.08,11.6,1.14);t(s,r[0],.96,y,2.07,1.06,18,{color:C.lean});t(s,r[1],3.25,y,4.45,1.06,19);t(s,r[2],8.03,y,4.18,1.06,19);});
-  [3.1,7.82].forEach(x=>ln(s,x,2.55,x,6.13,C.border,undefined,false,0.5));
-  caption(s,'8–23 December: analyse, write and reproduce the report; final course deadline 23 December, 23:59.');
-  note(s,'Dates are planning allocations based on the supplied course documents, not verified portal entries. Proposal slides are due 26 October and proposal presentations are on 28/30 October. By the end of week four, freeze the six technical proofs, four human tasks, prompt templates, error rubric and model settings. Do not choose convenient examples after seeing results. Week five runs the 36 raw plans, separately logged repair attempts and the consenting pilot if recruitment permits. Store source/export hashes, catalogue/schema versions, prompt, model identifier/settings, raw output, validation errors, timings, usage, accepted scenes and anonymised task scores. Do not store credentials or participant identifiers in public research artifacts. Week six freezes the demo for slides due 7 December and presentations on 9/11 December. Use 8–22 December for analysis/report/reproducibility and reserve 23 December for checks before 23:59. No new features in this buffer.');
+  note(s,'Dates are proposed allocations within the supplied course schedule, not verified portal entries. Freeze theorem families, reader briefs, scoring and selection settings before collection. Example worlds remain illustrations, not target labels the AI must reproduce. Week5 records24 independent search runs and every proposal/revision, reviews, choices, tool gaps, revisions and actual recruitment. Week6 freezes accepted explanations with offline replay. Save source/export hashes, model/prompt settings, raw proposals, mapping reviews, tool calls, timing/usage and anonymised task scores. Demo slides are due7December for9/11December presentations. Use the remaining time for the report and reproducibility, without new final-buffer features.');
 }
 {
-  const s=base('Predefined scope decisions','Predefined responses to failed gates',15);
-  const rows=[
-    ['No usable export by 1 Nov','Use reviewed cached records.\nMark manual annotations.'],
-    ['A plan fails after one repair','Use a disclosed cached scene.\nCount generation as failed.'],
-    ['Learner recruitment is insufficient','Report technical results only.\nRQ2 remains unanswered.'],
-  ];
-  rows.forEach(([a,b],i)=>{
-    const y=2.17+i*1.32;
-    outline(s,.82,y-.11,5.46,1.16);
-    outline(s,6.99,y-.11,5.5,1.16,undefined,true);
-    t(s,a,.95,y,5.1,.93,24,{bold:true});
-    ln(s,6.34,y+.43,6.86,y+.43,C.ours,undefined,true);
-    s.addShape(S.diamond,{x:6.51,y:y+.34,w:.18,h:.18,
-      fill:{color:C.shapeInk},line:{color:C.ours,width:.7}});
-    t(s,b,7.12,y,5.25,.98,22,{color:C.ours});
-  });
-  caption(s,'Prototype scope: existing proofs, screen objects and saved runs. Tangible pieces and advanced AI proofs come later.');
-  note(s,'A cached or manually annotated record must still be tied to a locally checked pinned source and reviewed; manual annotation is not proof of automatic export. Cached fallback scenes are useful for demonstration but cannot count as successful model outputs. If the six-proof corpus or participant target cannot be met, report the actual sample and revise the scope claim rather than silently substitute after seeing outcomes. Mathematical ambiguity and unknown scope are unsupported, not guessed. Tangible hardware, a general Lean parser, model training and advanced research-proof coverage are excluded from the first implementation.');
+  const s=base('Scope and checks','Record creative choices and their limits',21);
+  const rows=[['A new metaphor needs a new tool','Keep the proposal; record the missing operation.'],['An explanation adds a proof step','Check the new mathematical argument separately.'],['An attractive scene misleads','Record the failure and revise the mapping.'],['Too few learners can participate','Report technical evidence; leave learning claims open.']];
+  rows.forEach(([a,b],i)=>{const y=2.03+i*.94;label(s,a,.99,y,5.5);t(s,b,6.92,y,5.43,.81,22,{color:C.ours});});
+  note(s,'Keep promising unsupported proposals as evidence about capability needs. Distinguish source-derived explanations, different valid arguments and intuition-only scenes. Source/reference checks cannot validate every sentence or metaphor. A small first implementation may have finite renderable tools while the research aim remains open representation search. Hardware, broad theorem coverage and trained selection models are later stages. No prototype, experiment or learner outcome is claimed by these slides.', ['check']);
 }
 {
-  const s=base('References and status','Technical sources and what is implemented',16);
-  outline(s,.82,1.84,5.73,3.47);
-  outline(s,6.84,1.84,5.58,3.47);
-  const links=[['Lean TacticInfo / saved contexts','info'],['Lean processing pipeline','lean'],['Proof checking and trust','check'],['Nat source · v4.24.0','nat'],['List source · v4.24.0','lists'],['Tactic macro source · v4.24.0','tactics'],['Paperproof · existing proof views','paper']];
-  links.forEach(([name,key],i)=>{const x=i<4?.96:7.0,y=2.02+(i%4)*.83;t(s,name,x,y,5.25,.62,21,{hyperlink:{url:refs[key]}});});
-  t(s,'Current repository: proposal, diagrams and development guide.\nExporter, model integration, renderer and experiments are planned.',.96,5.38,11.4,.82,21,{color:C.ours});
-  caption(s,'Prepared with Codex assistance. Interface fragments and renderer fixtures are illustrative, not experimental results.');
-  note(s,'Links point to primary technical documentation and official source files, plus Paperproof as existing visualisation context. Source declarations were located, but the local Lean builds/export feasibility gate has not been completed. This presentation and its diagrams were prepared with Codex assistance. All data snippets are illustrative interface fixtures and all numerical sample sizes are proposed study designs. Libron is embedded and its licence is retained in the source assets. No implementation, user-study result or submission is claimed.', ['info','lean','check','nat','lists','tactics','paper']);
+  const s=base('References and status','Theory, formal targets and proposal status',22);
+  const links=[['ProTeGi (2023) · textual gradients','protegi'],['TextGrad · feedback optimisation','textgrad'],['Gentner (1983) · analogy','gentner'],['Ainsworth (2006) · DeFT','deft'],['Lean context extraction','info'],['Proof checking and trust','check'],['De Morgan · Set.compl_union','sets'],['Finite pigeonhole principle','pigeon'],['Intermediate value theorem','ivt'],['Infinitude of primes','primes'],['Existence of a prime divisor','factor']];
+  links.forEach(([a,k],i)=>{const col=i<6?0:1,row=i<6?i:i-6;t(s,a,.98+col*6.1,1.90+row*.60,5.3,.50,19,{hyperlink:{url:refs[k]}});});
+  t(s,'Hand-authored examples; formal builds and implementation are pending.',.98,5.68,11.4,.55,20,{color:C.ours});
+  note(s,'Theory motivates relational correspondence and task-sensitive choice, not a claim of improved learning. Official mathlib references establish theorem correspondence. Candidate arguments were reviewed mathematically during drafting, but no local Lean build, extraction, formalised expansion, model run, renderer or participant study has been completed. In particular the library prime proof uses factorial+1, while the displayed finite-list product+1 argument is an explanatory alternative. All figures are native editable shapes. Libron is embedded with its licence retained. No submission is claimed.',Object.keys(refs));
 }
 pptx.writeFile({fileName:path.join(__dirname,'proof-explanation-studio-revised.pptx')});
-require('node:fs').writeFileSync(path.join(__dirname,'animation-plan.json'),
-  JSON.stringify({morphSlides,morphDuration:1.15,background:{color:C.bg,texture:'assets/charcoal-paper.png'}},null,2)+'\n');
+require('node:fs').writeFileSync(path.join(__dirname,'animation-plan.json'),JSON.stringify({morphSlides,morphDuration:1.15,background:{color:C.bg,texture:'assets/charcoal-paper.png'}},null,2)+'\n');

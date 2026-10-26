@@ -2,7 +2,7 @@
 
 Generative AI research project exploring how existing Lean proofs can become explanations and manipulable visualisations that help humans understand the mathematics.
 
-The chosen input is **existing Lean 4 proofs**, whether written by humans or AI. Lean supplies the formal structure. Regex can help classify patterns and route explanation choices; GenAI assembles explanations from mathematical and visual building blocks.
+The chosen input is **existing Lean 4 proofs**, whether written by humans or AI. GenAI chooses an explanation suited to the proof and reader: a diagram, story, physical analogy, dialogue, symbolic argument or another representation. Lean supplies mathematical context; regex can label patterns without prescribing the explanatory world.
 
 **Status:** research planning. No Lean extractor, model integration, visual interface or experiments have been implemented.
 
@@ -14,9 +14,9 @@ The chosen input is **existing Lean 4 proofs**, whether written by humans or AI.
 
 ## Proposed first version
 
-A user selects a short Lean proof, explores its goals and assumptions, and asks GenAI to explain it through text and manipulable objects. The model chooses which supported building blocks to combine, what to expand and how to present it. Each mathematical operation links to the source proof; illustrative analogies have a separate label.
+A user selects a Lean proof and states what they need to understand. The model proposes a representation, describes its correspondence to the mathematics, composes available tools and offers alternatives. Tools are extensible; an unsupported proposal can request a new capability. Source-derived explanations, alternative checked arguments and intuition-only analogies have distinct provenance.
 
-Begin with a few elementary proofs about natural numbers or finite collections and a small visual vocabulary. Start on screen. The long-term direction includes tangible pieces using the same representation. AI-produced research proofs, including OpenAI's released Lean artifacts, are a later challenge set once extraction and explanation have been evaluated on simpler proofs.
+Start on screen with set reasoning and finite counting, then add analysis and number-theory cases. The presentation illustrates rings, blocks, a park walk and a prime construction; these are possible choices, not fixed assignments. Tangible representations and advanced AI-produced research proofs are later work after the first choices have been evaluated.
 
 ## Working together
 
@@ -27,7 +27,7 @@ git clone https://github.com/jarod-2134/genai-proof-explainer.git
 cd genai-proof-explainer
 ```
 
-There is no application to run yet. Runtime requirements and run instructions will be added with the prototype. The proposed components are a version-pinned Lean project/exporter, a structured proof representation, one pretrained model, a constrained explanation/scene format and a deterministic renderer. The proposed stack uses Python/FastAPI/Pydantic for orchestration and contracts, and React/TypeScript/SVG for the interface; these selections still need a feasibility check.
+There is no application to run yet. Runtime requirements and run instructions will be added with the prototype. The proposed components are a version-pinned Lean exporter, proof context, one pretrained model, an open representation proposal and an extensible renderer. The proposed stack uses Python/FastAPI/Pydantic for orchestration and shared formats, and React/TypeScript/SVG for the interface; these selections still need a feasibility check.
 
 Use small commits throughout development. Keep human-study data, credentials, model weights, and raw private logs out of Git. The original course PDFs stay local; obtain them from the course materials. Skills also stay local; see the skills guide for team setup.
 
