@@ -2,7 +2,7 @@
 
 Latest deliverables:
 
-- [PowerPoint](proof-explanation-studio-revised.pptx): 22 slides with theory, diverse proof cases, speaker notes, native editable figures and embedded Libron.
+- [PowerPoint](proof-explanation-studio-revised.pptx): 13 slides with an optimisation hypothesis, diverse proof cases, build plan, speaker notes, native editable figures and embedded Libron.
 - [PDF](proof-explanation-studio-revised.pdf): static slide states.
 - [Motion preview](proof-motion-preview-revised.mp4): the counter-and-box pigeonhole example.
 - [Development guide](../docs/development-guide.md): proposed stack, contracts, practical build sequence, dated checkpoints, roles and fallbacks.
@@ -11,9 +11,9 @@ The deck uses an off-white paper background with pale blue and sage corners, dar
 
 ## Playback
 
-Use Slide Show mode in a recent desktop PowerPoint for the counter movement between slides 10 and 11. This is the only Morph transition. The other examples, conceptual network and schedule stay still. The PDF is static; the MP4 is a separate rendered preview, not an embedded video in the deck.
+Use Slide Show mode in a recent desktop PowerPoint for the counter movement between slides 5 and 6. This is the only Morph transition. The other examples, conceptual network and schedule stay still. The PDF is static; the MP4 is a separate rendered preview, not an embedded video in the deck.
 
-The examples show possible explanations, not compulsory proof-to-picture assignments: De Morgan through rings or entrances, pigeonhole through capacity, intermediate values through a park walk, and Euclid through a construction machine. The AI is intended to choose and revise representations for the proof and reader using an extensible toolkit.
+The examples show possible explanations, not compulsory proof-to-picture assignments: De Morgan through rings, pigeonhole through capacity, intermediate values through a park walk, and Euclid through a construction. The optimisation slide presents the team's hypothesis: AI can use feedback to search for representations humans understand. Gradient descent is a textual-feedback analogy, not a universal convergence guarantee.
 
 ## Rebuild
 
