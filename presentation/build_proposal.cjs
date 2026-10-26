@@ -10,10 +10,10 @@ pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
 const C = {
-  bg: '303030', shapeInk: '26333D',
-  panel: '303F4B', raised: '364653', line: '71838F', border: '596D7D',
-  white: 'E7ECEF', muted: 'B4C0C9', lean: '9FB5C4', model: 'C0CBD4',
-  ours: 'B3C4D0', purple: '303F4B', teal: '303F4B', amber: '303F4B',
+  bg: 'F7F7F3', shapeInk: 'F7F7F3',
+  panel: 'EEF2F4', raised: 'E8EDF0', line: '6B8191', border: 'A8BAC6',
+  white: '25343D', muted: '52636D', lean: '3D6273', model: '5F6375',
+  ours: '4D6876', purple: 'EEF2F4', teal: 'EEF2F4', amber: 'EEF2F4',
 };
 const S = pptx.ShapeType;
 const refs = {
