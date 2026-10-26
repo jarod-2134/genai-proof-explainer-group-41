@@ -10,7 +10,7 @@ pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
 const C = {
-  bg: '26333D', bgEnd: '2C3641', grid: '38454F',
+  bg: '26333D',
   panel: '303F4B', raised: '364653', line: '71838F', border: '596D7D',
   white: 'E7ECEF', muted: 'B4C0C9', lean: '9FB5C4', model: 'C0CBD4',
   ours: 'B3C4D0', purple: '303F4B', teal: '303F4B', amber: '303F4B',
@@ -55,14 +55,6 @@ function dot(slide, x, y, d, fill, name, border = fill) {
 }
 function base(section, title, n) {
   const slide = pptx.addSlide(); slide.background = { color: C.bg };
-  for (let i = 0; i < 14; i++) {
-    const x = 9.15 + i * 0.32;
-    ln(slide, x, 0, x, (x - 9.0) * 0.56, C.grid, `!!paper_vertical_${i}`, false, 0.35);
-  }
-  for (let i = 1; i < 8; i++) {
-    const y = i * 0.32;
-    ln(slide, 9.0 + y / 0.56, y, 13.333, y, C.grid, `!!paper_horizontal_${i}`, false, 0.35);
-  }
   t(slide, title, 0.78, 0.67, 11.75, 1.0, 32);
   t(slide, section.replace(' · ', ' / '), 0.8, 6.97, 10.5, 0.29, 11, { color: C.muted });
   t(slide, String(n).padStart(2, '0'), 12.05, 6.95, 0.55, 0.3, 12, { color: C.muted, align: 'right' });
@@ -312,4 +304,4 @@ gridFixture(false);gridFixture(true);
 }
 pptx.writeFile({fileName:path.join(__dirname,'proof-explanation-studio-revised.pptx')});
 require('node:fs').writeFileSync(path.join(__dirname,'animation-plan.json'),
-  JSON.stringify({morphSlides,morphDuration:1.15,background:{from:C.bg,to:C.bgEnd}},null,2)+'\n');
+  JSON.stringify({morphSlides,morphDuration:1.15,background:{color:C.bg}},null,2)+'\n');

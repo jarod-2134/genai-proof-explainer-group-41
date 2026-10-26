@@ -24,9 +24,8 @@ try {
     foreach ($slide in $presentation.Slides) {
         $slide.FollowMasterBackground = 0
         $fill = $slide.Background.Fill
-        $fill.TwoColorGradient(4, 1)
-        $fill.ForeColor.RGB = ConvertTo-OleColor $animationPlan.background.from
-        $fill.BackColor.RGB = ConvertTo-OleColor $animationPlan.background.to
+        $fill.Solid()
+        $fill.ForeColor.RGB = ConvertTo-OleColor $animationPlan.background.color
         $sequence = $slide.TimeLine.MainSequence
         while ($sequence.Count -gt 0) { $sequence.Item(1).Delete() }
         $slide.SlideShowTransition.EntryEffect = 0
