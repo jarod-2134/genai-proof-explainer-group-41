@@ -10,10 +10,10 @@ pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
 const C = {
-  bg: '1A3236', bgEnd: '242830', grid: '34474B',
-  panel: '293C41', raised: '33464B', line: '52676C',
-  white: 'E8EBE7', muted: 'AFBCB9', lean: 'A2B6A8', model: '9CAEBE',
-  ours: 'BFA58A', purple: '293C41', teal: '293C41', amber: '293C41',
+  bg: '26333D', bgEnd: '2C3641', grid: '38454F',
+  panel: '303F4B', raised: '364653', line: '71838F', border: '596D7D',
+  white: 'E7ECEF', muted: 'B4C0C9', lean: '9FB5C4', model: 'C0CBD4',
+  ours: 'B3C4D0', purple: '303F4B', teal: '303F4B', amber: '303F4B',
 };
 const S = pptx.ShapeType;
 const refs = {
@@ -36,9 +36,13 @@ function t(slide, value, x, y, w, h, size = 24, extra = {}) {
     color: C.white, margin: 0, valign: 'mid', lineSpacingMultiple: 1.06,
     paraSpaceAfter: 0, ...extra });
 }
-function rect(slide, x, y, w, h, fill = C.panel, name, border = fill) {
+function rect(slide, x, y, w, h, fill = C.panel, name, border) {
   slide.addShape(S.rect, { x, y, w, h, objectName: name,
-    fill: { color: fill }, line: { color: border, width: 0.8 } });
+    fill: { color: fill }, line: { color: border ?? (fill === C.panel ? C.border : fill), width: 0.8 } });
+}
+function outline(slide, x, y, w, h, name, rounded = false) {
+  slide.addShape(rounded ? S.roundRect : S.rect, { x, y, w, h, objectName: name,
+    fill: { color: C.panel, transparency: 100 }, line: { color: C.border, width: 0.8 } });
 }
 function ln(slide, x1, y1, x2, y2, colour = C.line, name, arrow = false, width = 1.3) {
   slide.addShape(S.line, { x: Math.min(x1, x2), y: Math.min(y1, y2),
@@ -96,6 +100,8 @@ function caption(slide, text) {
 }
 {
   const s = base('Research questions', 'Explaining existing Lean proofs', 1);
+  outline(s, 0.77, 1.94, 11.78, 1.88);
+  outline(s, 0.77, 3.96, 11.78, 1.88);
   label(s, 'RQ1 · Grounding', 0.9, 2.08, 11.4);
   t(s, 'Does adding structured proof context reduce\nunsupported generated explanations?', 0.9, 2.63, 11.4, 1.1, 29);
   label(s, 'RQ2 · Interaction', 0.9, 4.04, 11.4, C.model);
@@ -123,6 +129,7 @@ function caption(slide, text) {
 }
 {
   const s = base('Regex routing', 'Regex routes labels to candidate blocks', 4);
+  outline(s, 7.62, 2.35, 4.82, 3.44);
   label(s, 'Exported label', 0.93, 2.04, 4.3);
   code(s, 'Lean.Parser.Tactic.rwSeq', 0.9, 2.66, 5.85, 0.91, 20);
   label(s, 'Candidate rule', 0.93, 3.96, 4.3);
@@ -147,6 +154,7 @@ function caption(slide, text) {
     rect(s,0.88,y-0.06,11.6,0.94);
     row.forEach((v,j)=>t(s,v,xs[j],y,ws[j],0.8,20,{color:j===0?C.lean:C.white}));
   });
+  [3.61, 6.97, 9.49].forEach(x=>ln(s,x,2.70,x,5.72,C.border,undefined,false,0.5));
   caption(s, 'Dragging changes layout. A new mathematical transformation requires a supported, justified proof event.');
   note(s, 'BlockSpec stores kind, typed input slots, preconditions, renderer, allowed actions and semantic invariant. These three types support inspecting source expressions, understanding scope and a bounded numeric illustration. A grid represents a natural-number instance and can have an empty region when a parameter is zero. It is not a universal proof and not a representation of negative dimensions. Do not implement a general branch editor or arbitrary generated code. The initial list-reversal selection may use expression tiles and the source-event view rather than invent a list-specific animation. Add a new block kind only after an input proof and a validation rule justify it.');
 }
@@ -167,6 +175,7 @@ function caption(slide, text) {
 }
 {
   const s = base('Scene contract', 'A scene refers to source IDs and labels its examples', 7);
+  outline(s, 7.27, 1.94, 5.15, 4.19);
   const node={id:'grid-1',kind:'nat-grid',scopeId:'root',eventId:'e-distrib',illustration:{n:3,m:4,k:3},allowedActions:['moveGroup','inspect']};
   code(s,'{\n'+Object.entries(node).map(([key,value])=>'  '+JSON.stringify(key)+': '+JSON.stringify(value)).join(',\n')+'\n}',0.9,2.03,6.13,4.09,18);
   label(s,'On screen',7.5,2.1,4.72,C.ours);
@@ -177,6 +186,7 @@ function caption(slide, text) {
 }
 function gridFixture(separated) {
   const s=base('Renderer fixture · illustrative instance',separated?'Move the groups; preserve all 21 tiles':'Render the accepted 3 × (4 + 3) instance',separated?9:8);
+  outline(s, 0.87, 2.95, 11.55, 3.17, '!!fixture_frame');
   t(s,'Universal source statement: n × (m + k) = n × m + n × k',0.9,1.95,11.5,0.7,25,{fontFace:'Cambria Math',color:C.lean});
   const size=.58,gap=.045;
   for(let r=0;r<3;r++)for(let c=0;c<7;c++){
@@ -204,6 +214,7 @@ gridFixture(false);gridFixture(true);
   ];
   cases.forEach(([a,b,c],i)=>{
     const y=2.05+i*1.01;
+    rect(s,0.82,y-0.10,11.7,0.96);
     label(s,a,.94,y,3.24,i===3?C.ours:C.lean);
     t(s,b,4.29,y,4.39,.77,20);
     t(s,c,9.03,y,3.28,.77,20,{color:C.ours});
@@ -213,6 +224,8 @@ gridFixture(false);gridFixture(true);
 }
 {
   const s=base('Experiment 1 · technical','Test whether structured context improves grounding',11);
+  outline(s,0.8,1.94,5.76,2.04);
+  outline(s,6.8,1.94,5.76,2.04);
   label(s,'A · Source prompt',.94,2.08,5.46);
   t(s,'Source + all reference IDs\n+ catalogue + fixed request',.94,2.7,5.42,1.18,24);
   label(s,'B · Structured prompt',6.96,2.08,5.46,C.model);
@@ -225,6 +238,9 @@ gridFixture(false);gridFixture(true);
 }
 {
   const s=base('Experiment 2 · learner pilot','Test interaction with the same content',12);
+  outline(s,0.8,1.91,5.76,1.94);
+  outline(s,6.8,1.91,5.76,1.94);
+  outline(s,0.8,3.99,11.76,2.17);
   label(s,'Static condition',.94,2.03,5.43);
   t(s,'Expert-reviewed scene, captions,\nsteps and source notes.',.94,2.65,5.43,1.02,24);
   label(s,'Interactive condition',6.96,2.03,5.43,C.model);
@@ -245,6 +261,7 @@ gridFixture(false);gridFixture(true);
     ['9–15 Nov\nB: planner','backend/planner.py + runs/\nGeneration + repair + run log','2 accepted scenes render;\nsaved scenes replay offline'],
   ];
   rows.forEach((r,i)=>{const y=2.63+i*1.22;rect(s,.88,y-.08,11.6,1.14);t(s,r[0],.96,y,2.07,1.06,18,{color:C.lean});t(s,r[1],3.25,y,4.45,1.06,19);t(s,r[2],8.03,y,4.18,1.06,19);});
+  [3.1,7.82].forEach(x=>ln(s,x,2.55,x,6.13,C.border,undefined,false,0.5));
   caption(s,'Proposed ownership: A = formal export/contracts/validation; B = model orchestration/rendering. Both review mathematics.');
   note(s,'These are proposed responsibilities, not assigned team members. Freeze ProofRecord, BlockSpec and ScenePlan before parallel work. The exact module paths are planned, not existing software. A owns lean/, corpus/, schemas/ and backend/validator.py; B owns backend/planner.py and frontend/. Review the contract together. Week-one gate determines whether live extraction is feasible. The source span and metadata review must identify manually annotated fields. Week two uses fixtures rather than API calls so model access cannot block the renderer or validator. Week three logs every attempt, enforces one-repair limits and proves offline replay. Every acceptance check requires an actual artifact before claiming completion.');
 }
@@ -259,6 +276,7 @@ gridFixture(false);gridFixture(true);
     ['30 Nov–7 Dec\nA + B','Results, demo slides and replay\nHashed artifacts + startup guide','Second member replays demo\nwith no live API call'],
   ];
   rows.forEach((r,i)=>{const y=2.63+i*1.22;rect(s,.88,y-.08,11.6,1.14);t(s,r[0],.96,y,2.07,1.06,18,{color:C.lean});t(s,r[1],3.25,y,4.45,1.06,19);t(s,r[2],8.03,y,4.18,1.06,19);});
+  [3.1,7.82].forEach(x=>ln(s,x,2.55,x,6.13,C.border,undefined,false,0.5));
   caption(s,'8–23 December: analyse, write and reproduce the report; final course deadline 23 December, 23:59.');
   note(s,'Dates are planning allocations based on the supplied course documents, not verified portal entries. Proposal slides are due 26 October and proposal presentations are on 28/30 October. By the end of week four, freeze the six technical proofs, four human tasks, prompt templates, error rubric and model settings. Do not choose convenient examples after seeing results. Week five runs the 36 raw plans, separately logged repair attempts and the consenting pilot if recruitment permits. Store source/export hashes, catalogue/schema versions, prompt, model identifier/settings, raw output, validation errors, timings, usage, accepted scenes and anonymised task scores. Do not store credentials or participant identifiers in public research artifacts. Week six freezes the demo for slides due 7 December and presentations on 9/11 December. Use 8–22 December for analysis/report/reproducibility and reserve 23 December for checks before 23:59. No new features in this buffer.');
 }
@@ -269,15 +287,26 @@ gridFixture(false);gridFixture(true);
     ['A plan fails after one repair','Use a disclosed cached scene.\nCount generation as failed.'],
     ['Learner recruitment is insufficient','Report technical results only.\nRQ2 remains unanswered.'],
   ];
-  rows.forEach(([a,b],i)=>{const y=2.17+i*1.32;t(s,a,.95,y,5.1,.93,24,{bold:true});ln(s,6.34,y+.43,6.86,y+.43,C.ours,undefined,true);t(s,b,7.12,y,5.25,.98,22,{color:C.ours});});
+  rows.forEach(([a,b],i)=>{
+    const y=2.17+i*1.32;
+    outline(s,.82,y-.11,5.46,1.16);
+    outline(s,6.99,y-.11,5.5,1.16,undefined,true);
+    t(s,a,.95,y,5.1,.93,24,{bold:true});
+    ln(s,6.34,y+.43,6.86,y+.43,C.ours,undefined,true);
+    s.addShape(S.diamond,{x:6.51,y:y+.34,w:.18,h:.18,
+      fill:{color:C.bg},line:{color:C.ours,width:.7}});
+    t(s,b,7.12,y,5.25,.98,22,{color:C.ours});
+  });
   caption(s,'Prototype scope: existing proofs, screen objects and saved runs. Tangible pieces and advanced AI proofs come later.');
   note(s,'A cached or manually annotated record must still be tied to a locally checked pinned source and reviewed; manual annotation is not proof of automatic export. Cached fallback scenes are useful for demonstration but cannot count as successful model outputs. If the six-proof corpus or participant target cannot be met, report the actual sample and revise the scope claim rather than silently substitute after seeing outcomes. Mathematical ambiguity and unknown scope are unsupported, not guessed. Tangible hardware, a general Lean parser, model training and advanced research-proof coverage are excluded from the first implementation.');
 }
 {
   const s=base('References and status','Technical sources and what is implemented',16);
+  outline(s,.82,1.84,5.73,3.47);
+  outline(s,6.84,1.84,5.58,3.47);
   const links=[['Lean TacticInfo / saved contexts','info'],['Lean processing pipeline','lean'],['Proof checking and trust','check'],['Nat source · v4.24.0','nat'],['List source · v4.24.0','lists'],['Tactic macro source · v4.24.0','tactics'],['Paperproof · existing proof views','paper']];
   links.forEach(([name,key],i)=>{const x=i<4?.96:7.0,y=2.02+(i%4)*.83;t(s,name,x,y,5.25,.62,21,{hyperlink:{url:refs[key]}});});
-  t(s,'Current repository: proposal, diagrams and development guide.\nExporter, model integration, renderer and experiments are planned.',.96,5.65,11.4,.82,21,{color:C.ours});
+  t(s,'Current repository: proposal, diagrams and development guide.\nExporter, model integration, renderer and experiments are planned.',.96,5.38,11.4,.82,21,{color:C.ours});
   caption(s,'Prepared with Codex assistance. Interface fragments and renderer fixtures are illustrative, not experimental results.');
   note(s,'Links point to primary technical documentation and official source files, plus Paperproof as existing visualisation context. Source declarations were located, but the local Lean builds/export feasibility gate has not been completed. This presentation and its diagrams were prepared with Codex assistance. All data snippets are illustrative interface fixtures and all numerical sample sizes are proposed study designs. Libron is embedded and its licence is retained in the source assets. No implementation, user-study result or submission is claimed.', ['info','lean','check','nat','lists','tactics','paper']);
 }
