@@ -21,11 +21,13 @@ try {
     $powerPoint.DisplayAlerts = 1
     $presentation = $powerPoint.Presentations.Open($resolvedDeck, 0, 0, 0)
     $animationPlan = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'animation-plan.json') -Raw | ConvertFrom-Json
+    $backgroundTexture = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot $animationPlan.background.texture)).Path
     foreach ($slide in $presentation.Slides) {
         $slide.FollowMasterBackground = 0
         $fill = $slide.Background.Fill
         $fill.Solid()
         $fill.ForeColor.RGB = ConvertTo-OleColor $animationPlan.background.color
+        $fill.UserPicture($backgroundTexture)
         $sequence = $slide.TimeLine.MainSequence
         while ($sequence.Count -gt 0) { $sequence.Item(1).Delete() }
         $slide.SlideShowTransition.EntryEffect = 0

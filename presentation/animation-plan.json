@@ -4,6 +4,7 @@
   ],
   "morphDuration": 1.15,
   "background": {
-    "color": "26333D"
+    "color": "303030",
+    "texture": "assets/charcoal-paper.png"
   }
 }

@@ -7,7 +7,7 @@ Latest deliverables:
 - [Motion preview](proof-motion-preview-revised.mp4): the two-state rectangle renderer fixture.
 - [Development guide](../docs/development-guide.md): proposed stack, contracts, practical build sequence, dated checkpoints, roles and fallbacks.
 
-The deck uses a plain slate background and Libron typography. Related blue-grey tones, fine outlines, framed comparisons and simple decision shapes group the content throughout the presentation. The neural drawing is conceptual; it is not a literal transformer architecture or a proposal to add neurons. Examples remain candidate designs, not outputs from an implemented application.
+The deck uses a neutral charcoal background with fine paper grain and Libron typography. Related blue-grey tones, fine outlines, framed comparisons and simple decision shapes group the content throughout the presentation. The neural drawing is conceptual; it is not a literal transformer architecture or a proposal to add neurons. Examples remain candidate designs, not outputs from an implemented application.
 
 ## Playback
 

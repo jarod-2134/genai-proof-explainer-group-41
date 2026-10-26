@@ -10,7 +10,7 @@ pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Libron', bodyFontFace: 'Libron', lang: 'en-GB' };
 
 const C = {
-  bg: '26333D',
+  bg: '303030', shapeInk: '26333D',
   panel: '303F4B', raised: '364653', line: '71838F', border: '596D7D',
   white: 'E7ECEF', muted: 'B4C0C9', lean: '9FB5C4', model: 'C0CBD4',
   ours: 'B3C4D0', purple: '303F4B', teal: '303F4B', amber: '303F4B',
@@ -76,7 +76,7 @@ function network(slide, x, y, w, h, small = false) {
   }));
   points.forEach((layer, c) => layer.forEach((p, r) =>
     dot(slide, p.x, p.y, d, c === 0 ? C.lean : c === 3 ? C.ours : C.model,
-      `net_node_${c}_${r}`, C.bg)));
+      `net_node_${c}_${r}`, C.shapeInk)));
 }
 
 function code(slide, text, x, y, w, h, size = 18) {
@@ -286,7 +286,7 @@ gridFixture(false);gridFixture(true);
     t(s,a,.95,y,5.1,.93,24,{bold:true});
     ln(s,6.34,y+.43,6.86,y+.43,C.ours,undefined,true);
     s.addShape(S.diamond,{x:6.51,y:y+.34,w:.18,h:.18,
-      fill:{color:C.bg},line:{color:C.ours,width:.7}});
+      fill:{color:C.shapeInk},line:{color:C.ours,width:.7}});
     t(s,b,7.12,y,5.25,.98,22,{color:C.ours});
   });
   caption(s,'Prototype scope: existing proofs, screen objects and saved runs. Tangible pieces and advanced AI proofs come later.');
@@ -304,4 +304,4 @@ gridFixture(false);gridFixture(true);
 }
 pptx.writeFile({fileName:path.join(__dirname,'proof-explanation-studio-revised.pptx')});
 require('node:fs').writeFileSync(path.join(__dirname,'animation-plan.json'),
-  JSON.stringify({morphSlides,morphDuration:1.15,background:{color:C.bg}},null,2)+'\n');
+  JSON.stringify({morphSlides,morphDuration:1.15,background:{color:C.bg,texture:'assets/charcoal-paper.png'}},null,2)+'\n');
