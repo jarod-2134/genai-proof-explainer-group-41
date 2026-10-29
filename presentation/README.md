@@ -2,18 +2,18 @@
 
 Latest deliverables:
 
-- [PowerPoint](proof-explanation-studio-revised.pptx): 13 slides with an optimisation hypothesis, diverse proof cases, build plan, speaker notes, native editable figures and embedded Libron.
+- [PowerPoint](proof-explanation-studio-revised.pptx): three visual main slides plus one sources slide, for a three-minute proposal; speaker cues, native editable figures and embedded Libron.
 - [PDF](proof-explanation-studio-revised.pdf): static slide states.
-- [Motion preview](proof-motion-preview-revised.mp4): the counter-and-box pigeonhole example.
+- [Supplementary counting demo](proof-motion-preview-revised.mp4): the earlier counter-and-box illustration, separate from the three-slide talk.
 - [Development guide](../docs/development-guide.md): proposed stack, contracts, practical build sequence, dated checkpoints, roles and fallbacks.
 
 The deck uses an off-white paper background with pale blue and sage corners, dark slate text and Libron typography. Fine outlines, framed comparisons and simple decision shapes group the content throughout the presentation. The neural drawing is conceptual; it is not a literal transformer architecture or a proposal to add neurons. Examples remain candidate designs, not outputs from an implemented application.
 
 ## Playback
 
-Use Slide Show mode in a recent desktop PowerPoint for the counter movement between slides 5 and 6. This is the only Morph transition. The other examples, conceptual network and schedule stay still. The PDF is static; the MP4 is a separate rendered preview, not an embedded video in the deck.
+The current four-page deck is static. Slides01–03 are the counted presentation; the extra sources page is labelledS. Speaking cues allocate about50seconds,60seconds and60seconds, leaving10seconds for transitions. Questions are outside the three-minute slot. Detailed Q&A/method notes follow the short cues.
 
-The examples show possible explanations, not compulsory proof-to-picture assignments: De Morgan through rings, pigeonhole through capacity, intermediate values through a park walk, and Euclid through a construction. The optimisation slide presents the team's hypothesis: AI can use feedback to search for representations humans understand. Gradient descent is a textual-feedback analogy, not a universal convergence guarantee.
+The AI chooses representations for the proof and reader; the regions, objects and park walk are illustrations, not fixed templates. The feedback-search argument is a research hypothesis, not a guarantee of convergence or universal understanding. No application or learner results are claimed. The supplementary MP4 is retained as a separate illustration and is not the current deck's playback or part of the talk.
 
 ## Rebuild
 

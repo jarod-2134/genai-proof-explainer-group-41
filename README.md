@@ -8,7 +8,7 @@ The chosen input is **existing Lean 4 proofs**, whether written by humans or AI.
 
 - [Research analysis and proposed implementation](docs/research-plan.md)
 - [Proposal presentation outline](docs/proposal-outline.md)
-- [Proposal PowerPoint](presentation/proof-explanation-studio-revised.pptx), [PDF](presentation/proof-explanation-studio-revised.pdf) and [motion preview](presentation/proof-motion-preview-revised.mp4)
+- [Proposal PowerPoint](presentation/proof-explanation-studio-revised.pptx), [PDF](presentation/proof-explanation-studio-revised.pdf) and [supplementary counting demo](presentation/proof-motion-preview-revised.mp4)
 - [Development roadmap and build guide](docs/development-guide.md)
 - [Local skills and sources](docs/skills.md)
 
@@ -16,7 +16,7 @@ The chosen input is **existing Lean 4 proofs**, whether written by humans or AI.
 
 A user selects a Lean proof and states what they need to understand. The model proposes a representation, describes its correspondence to the mathematics, composes available tools and offers alternatives. Tools are extensible; an unsupported proposal can request a new capability. Source-derived explanations, alternative checked arguments and intuition-only analogies have distinct provenance.
 
-Start on screen with set reasoning and finite counting, then add analysis and number-theory cases. The presentation illustrates rings, blocks, a park walk and a prime construction; these are possible choices, not fixed assignments. Tangible representations and advanced AI-produced research proofs are later work after the first choices have been evaluated.
+Start on screen with set reasoning and finite counting, then add analysis and number-theory cases. The three-minute presentation illustrates rings, objects and a park walk; these are possible choices, not fixed assignments. Tangible representations and advanced AI-produced research proofs are later work after the first choices have been evaluated.
 
 ## Working together
 
