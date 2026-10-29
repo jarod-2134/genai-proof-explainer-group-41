@@ -13,7 +13,7 @@ The deck uses an off-white paper background with pale blue and sage corners, dar
 
 The current four-page deck is static. Slides01–03 are the counted presentation; the extra sources page is labelledS. Speaking cues allocate about50seconds,60seconds and60seconds, leaving10seconds for transitions. Questions are outside the three-minute slot. Detailed Q&A/method notes follow the short cues.
 
-The AI chooses representations for the proof and reader; the regions, objects and park walk are illustrations, not fixed templates. The feedback-search argument is a research hypothesis, not a guarantee of convergence or universal understanding. No application or learner results are claimed. The supplementary MP4 is retained as a separate illustration and is not the current deck's playback or part of the talk.
+The AI chooses representations for the proof and reader; the regions, objects and park walk are illustrations, not fixed templates. The research question asks whether an LLM can find an optimal explanation for a proof and reader. Feedback guides the search; a finite experiment can identify the best tested candidate, not certify a global optimum. The roadmap uses Ground → Build → Test steps rather than dates. No application or learner results are claimed. The supplementary MP4 is retained as a separate illustration and is not the current deck's playback or part of the talk.
 
 ## Rebuild
 

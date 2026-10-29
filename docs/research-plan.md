@@ -10,7 +10,9 @@ The input will be **existing Lean 4 proofs**, including human-written and AI-pro
 
 OpenAI's [6 October 2026 mathematics release](https://openai.com/index/sharing-ai-progress-in-mathematics/) shares Lean formalizations and discusses improving mathematical exposition and human understanding. Its [math repository](https://github.com/openai/math) contains artifacts at different stages of verification; not every manuscript has a formalization. These are potential later case studies, not a ready student-level corpus. No proof from that collection has been built or checked locally for this project.
 
-**Primary research question:** Can a generative model choosing a source-linked explanation for a proof and learner improve understanding compared with a reviewed text explanation?
+**Primary research question:** Can an LLM find an optimal explanation of a checked proof for a particular reader?
+
+Define optimal relative to the proof, learner brief and stated inference/transfer assessment, with mathematical fidelity as a hard constraint. A bounded prototype can identify the best assessed candidate it tested; it cannot certify an optimum over every possible explanation. The learner comparison against reviewed text is a separate effectiveness question.
 
 **Supporting questions:** Which constraints preserve faithfulness while allowing different useful explanations of the same proof? Do users understand assumptions and strategy, or merely find the presentation convincing? Which missing tools prevent useful ideas from being realised? Can suitable representations eventually support tangible interaction?
 
