@@ -141,13 +141,11 @@ function person(slide,x,ground){
   xx.forEach(x=>outline(s,x,2.72,3.17,2.40));
   label(s,'Ground',1.15,2.92,2.77);
   t(s,'Proof context\n+ reader goal',1.15,3.55,2.78,.83,23);
-  t(s,'Why reach 200 m?',1.15,4.51,2.78,.40,17,{color:C.muted});
   label(s,'Propose',5.30,2.92,2.77,C.model);
   network(s,5.68,3.62,1.72,.72,true);
   t(s,'World + mapping',5.30,4.51,2.77,.40,20,{color:C.model});
   label(s,'Compose',9.45,2.92,2.77);
   t(s,'Draw · narrate\ninspect · move',9.45,3.55,2.78,.83,22);
-  t(s,'Math review',9.45,4.51,2.78,.40,19,{color:C.muted});
   ln(s,4.26,3.98,4.91,3.98,C.ours,undefined,true);
   ln(s,8.40,3.98,9.06,3.98,C.ours,undefined,true);
   ln(s,10.84,5.25,10.84,5.68,C.ours,undefined,false);
