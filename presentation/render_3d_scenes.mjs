@@ -1,8 +1,8 @@
 /**
  * Headless Chrome + Three.js WebGL 2x Retina Render Pipeline
  * Serves presentation/ locally on an ephemeral port, captures all bespoke
- * 3D mathematical sculptures and full-bleed atmospheric backdrops into assets/rendered/,
- * and crops away Windows headless Chrome frame padding to pixel-exact W x H.
+ * Obsidian & Lacquer-Crimson 3D mathematical sculptures and atmospheric backdrops
+ * into assets/rendered/ as crisp 4:4:4 JPEGs.
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -38,16 +38,14 @@ const MIME = {
 };
 
 const SCENES = [
-  { name: 's01_cover', w: 2560, h: 1440 },
-  { name: 's02_prism', w: 2560, h: 1440 },
-  { name: 's03_pipeline', w: 2560, h: 1440 },
+  { name: 's01_cover_portal', w: 1600, h: 1400 },
+  { name: 's02_crimson_stage', w: 2560, h: 1440 },
   { name: 'tier1_demorgan', w: 1400, h: 920 },
   { name: 'tier2_ivt', w: 1400, h: 920 },
   { name: 'tier3_tychonoff', w: 1400, h: 920 },
   { name: 's05_collapse', w: 2560, h: 1440 },
-  { name: 's07_worlds_bg', w: 2560, h: 1440 },
+  { name: 's06_dark_stage', w: 2560, h: 1440 },
   { name: 's10_horizon', w: 2560, h: 1440 },
-  { name: 's11_closing', w: 2560, h: 1440 },
 ];
 
 const server = http.createServer((req, res) => {
@@ -77,7 +75,6 @@ try {
     const rawPath = path.join(OUT_DIR, `_raw-${sc.name}.png`);
     const outPath = path.join(OUT_DIR, `three-${sc.name}.jpg`);
     const url = `http://127.0.0.1:${port}/three_studio.html?scene=${encodeURIComponent(sc.name)}&w=${sc.w}&h=${sc.h}`;
-    // Oversize Chrome window slightly so Windows frame padding never shrinks the viewport below W x H
     await execFileAsync(
       BROWSER,
       [
@@ -97,7 +94,6 @@ try {
       ],
       { timeout: 45000, maxBuffer: 8 * 1024 * 1024 }
     );
-    // Exact crop [0, 0, sc.w, sc.h] and save crisp 4:4:4 JPEG (visually lossless, ~10x smaller PPTX)
     await execFileAsync(
       'python',
       [

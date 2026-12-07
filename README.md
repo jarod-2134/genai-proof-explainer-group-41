@@ -8,7 +8,7 @@ The input is **existing Lean 4 proofs** (human- or AI-written). Formal declarati
 
 ## Key Deliverables & Documentation
 
-- **Demo & Results Presentation (Dec 7):** [PowerPoint](presentation/proof-explanation-studio-demo-results.pptx) (11 slides) · [PDF](presentation/proof-explanation-studio-demo-results.pdf) · Generator [build_demo_results.cjs](presentation/build_demo_results.cjs)
+- **Demo & Results Presentation (Dec 7):** [PowerPoint](presentation/proof-explanation-studio-demo-results.pptx) (9 slides) · [PDF](presentation/proof-explanation-studio-demo-results.pdf) · Generator [build_demo_results.cjs](presentation/build_demo_results.cjs) · 3D Studio [three_studio.html](presentation/three_studio.html)
 - **Formal Academic Mathematical Papers (≤ 2 Pages PDF Each):** Pure black-and-white Computer Modern / KaTeX LaTeX-style expositions written by both models (`runs/<proofId>/<model>.paper.json`) and compiled into `papers/` ([manifest.json](papers/manifest.json)) — [Tier 3 Tychonoff (Astra xhigh)](papers/tier3_tychonoff_ultrafilter/gpt-6.2-astra-xhigh.pdf), [Tier 2 Preconnected IVT (Astra xhigh)](papers/tier2_ivt_preconnected/gpt-6.2-astra-xhigh.pdf), [Tier 1 De Morgan (Astra xhigh)](papers/tier1_compl_union/gpt-6.2-astra-xhigh.pdf), and matching `GPT-6.1 Terra (medium)` PDFs.
 - **Earlier Proposal Presentation (Oct 26):** [PowerPoint](presentation/proof-explanation-studio-revised.pptx) · [PDF](presentation/proof-explanation-studio-revised.pdf) · [Outline](docs/proposal-outline.md)
 - **Continuation Handoff & Agent Rules:** [HANDOFF.md](HANDOFF.md) · [AGENTS.md](AGENTS.md)
@@ -31,10 +31,16 @@ All three proofs are verbatim Mathlib4 declarations pinned to commit `c2eaf80729
 - **Optional (for rebuilding slides):** Node.js 18+ (`presentation/package.json` uses `pptxgenjs`) and Microsoft PowerPoint on Windows (`presentation/export_demo_results.ps1`).
 - **Optional (for live API generation):** Set `OPENAI_API_KEY` (and optionally `OPENAI_API_BASE`) in your environment. Without an API key, the Live / Replay Planner serves exact pre-recorded runs with explicit provenance disclosure.
 
-### Quick Start
+### Quick Start (Cloning on Another Machine)
 
 ```powershell
-# 1. Start Proof Explanation Studio (serves frontend + JSON APIs)
+git clone https://github.com/jarod-2134/genai-proof-explainer.git
+cd genai-proof-explainer
+
+# Optional dev dependencies for PDF compilation / telemetry gauges:
+pip install -r requirements-dev.txt
+
+# Start Proof Explanation Studio (serves frontend + JSON APIs)
 python -m backend.server --host 127.0.0.1 --port 8000
 ```
 
@@ -92,6 +98,6 @@ powershell -ExecutionPolicy Bypass -File .\export_demo_results.ps1
 
 - **25 October 2026:** Initial research analysis, proposal outline, local skills, and private repository setup.
 - **26–29 October 2026:** Condensed proposal presentation (3 main slides + sources) finalized for Oct 28/30 talks; development roadmap drafted.
-- **5 December 2026:** Implemented end-to-end **Proof Explanation Studio** prototype (`schemas/`, `corpus/`, `backend/`, `frontend/`), pinned 3-tier compact Mathlib4 ladder, documented `Qwen3.5-0.8B` baseline disqualification, executed 6 controlled isolated runs (`GPT-6.1 Terra medium` vs. `GPT-6.2 Astra xhigh`) + 1 bounded schema repair, built blinded Human Study workbench, passed 5/5 automated test suites, and exported & validated the 10-slide Demo & Results presentation (`proof-explanation-studio-demo-results.pptx` + `.pdf`) for December 7.
-- **Next milestones:** Dec 9/11 live demo; Dec 12–18 consenting human pilot & blind 0–6 scoring; Dec 23 23:59 final academic report.
+- **5–7 December 2026:** Implemented end-to-end **Proof Explanation Studio** prototype (`schemas/`, `corpus/`, `backend/`, `frontend/`), pinned 3-tier compact Mathlib4 ladder, documented `Qwen3.5-0.8B` baseline disqualification, executed 6 controlled isolated runs (`GPT-6.1 Terra medium` vs. `GPT-6.2 Astra xhigh`) + 1 bounded schema repair, compiled 6 monochrome ≤ 2-page Computer Modern LaTeX PDFs, passed `7/7` automated tests, built custom Three.js WebGL 3D math sculptures & Python radial telemetry gauges, and exported & validated the 9-slide Demo & Results presentation (`proof-explanation-studio-demo-results.pptx` + `.pdf`) for December 7.
+- **Next milestones:** Dec 9/11 presentation; Dec 12–18 consenting human pilot & blind 0–6 scoring; Dec 23 23:59 final academic report & repository submission.
 - **Team task allocation (record member names before final submission):** Member A — formal proof selection, Mathlib4 provenance/mathematical review, and blind rubric scoring; Member B — planner/validator contracts, interactive SVG studio, study instrumentation, and benchmark analysis; Shared — human pilot execution, slides, and final report. Keep raw identifying participant data and API keys out of Git.

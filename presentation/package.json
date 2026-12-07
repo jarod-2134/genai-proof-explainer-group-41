@@ -6,6 +6,7 @@
     "build": "node build_proposal.cjs",
     "render:3d": "node render_3d_scenes.mjs",
     "render:telemetry": "python render_telemetry.py",
+    "capture:studio": "node capture_studio_artifacts.mjs",
     "build:demo": "node build_demo_results.cjs"
   },
   "dependencies": {

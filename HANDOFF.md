@@ -96,13 +96,14 @@ papers/
   manifest.json                       # Page count & build verification for all 6 compiled PDFs
   <proofId>/<model>.pdf & .html       # 6 compiled pure-monochrome 2-page A4 academic math papers (all scale=1.0)
 presentation/
-  three_studio.html                   # Custom Three.js WebGL + GLSL volumetric fog & UnrealBloomPass 3D math studio
-  render_3d_scenes.mjs                # Headless Chrome 2560x1440 / 1400x920 capture pipeline -> assets/rendered/three-*.jpg
-  render_telemetry.py                 # 4x supersampled dark-mode radial gauges & darkroom PDF frames -> assets/rendered/*.png
-  build_demo_results.cjs              # 11-slide Noir Atmospheric 3D Mathematical Exhibition deck generator
+  three_studio.html                   # Custom Three.js WebGL + GLSL crimson-smoke & UnrealBloomPass 3D math studio
+  render_3d_scenes.mjs                # Headless Chrome 3D capture pipeline -> assets/rendered/three-*.jpg
+  render_telemetry.py                 # 4x supersampled crimson/alabaster radial gauges & gallery PDF frames
+  capture_studio_artifacts.mjs        # Captures unedited Studio UI & Terra vs. Astra SVG outputs -> assets/rendered/
+  build_demo_results.cjs              # 9-slide Alabaster/Obsidian/Crimson non-redundant Demo & Results generator
   export_demo_results.ps1             # Windows PowerPoint COM PDF/PNG export & automated text-box overflow checker
-  proof-explanation-studio-demo-results.pptx / .pdf # Ready Dec 7 submission (0 overflow, OOXML validated)
-  assets/                             # Bundled Libron fonts, paper-tychonoff-p1/p2.png, and rendered/ 3D + telemetry assets
+  proof-explanation-studio-demo-results.pptx / .pdf # Ready Dec 7 submission (9 slides, 0 overflow, OOXML validated)
+  assets/                             # Bundled Libron fonts, paper-tychonoff-p1/p2.png, and rendered/ 3D + UI + telemetry assets
 docs/
   research-plan.md, development-guide.md, proposal-outline.md, skills.md
 ```
