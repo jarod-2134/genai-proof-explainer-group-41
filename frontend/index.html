@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof Explanation Studio — Lean 4 to Human Understanding</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">⊢</div>
+      <div>
+        <h1>Proof Explanation Studio</h1>
+        <p class="brand-sub">Fixed Lean 4 mathematics · Open AI explanatory worlds</p>
+      </div>
+    </div>
+    <nav class="mode-nav" role="tablist" aria-label="Workspace modes">
+      <button class="nav-btn active" data-view="explorer" role="tab" aria-selected="true">Studio Explorer</button>
+      <button class="nav-btn" data-view="compare" role="tab" aria-selected="false">Astra vs. Terra</button>
+      <button class="nav-btn" data-view="qwen" role="tab" aria-selected="false">Qwen3.5-0.8B Case</button>
+      <button class="nav-btn" data-view="study" role="tab" aria-selected="false">Human Study</button>
+    </nav>
+  </header>
+
+  <section class="proof-bar" id="proofBar" aria-label="Three-tier compact Lean 4 proof ladder"></section>
+
+  <main class="workspace">
+    <!-- VIEW 1: STUDIO EXPLORER -->
+    <section id="view-explorer" class="view active">
+      <div class="explorer-grid">
+        <aside class="formal-rail" id="formalRail"></aside>
+        <div class="visual-stage" id="visualStage"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SIDE-BY-SIDE COMPARE -->
+    <section id="view-compare" class="view">
+      <div id="compareRoot"></div>
+    </section>
+
+    <!-- VIEW 3: QWEN FAILURE CASE -->
+    <section id="view-qwen" class="view">
+      <div id="qwenRoot"></div>
+    </section>
+
+    <!-- VIEW 4: HUMAN STUDY MODE -->
+    <section id="view-study" class="view">
+      <div id="studyRoot"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footerCorpusMeta">Mathlib4 pinned corpus · deterministic SVG renderer (no generated code execution)</span>
+    <span>Course 4036GENAIY · Leiden University · Research Prototype</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
