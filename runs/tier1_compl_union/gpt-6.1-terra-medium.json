@@ -1,0 +1,1397 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "tier1_compl_union__gpt-6.1-terra-medium",
+  "proofId": "tier1_compl_union",
+  "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+  "modelId": "gpt-6.1-terra",
+  "reasoningEffort": "medium",
+  "generatedAt": "2026-12-05T16:42:37.164026Z",
+  "initialDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proposalId": "tier1_compl_union__draft1",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "draftNumber": 1,
+      "learnerBrief": "First-year learner: explain the ambient universe, inclusive union, all elements, and the one-word Lean proof in five minutes.",
+      "world": "A membership inspection desk inside an ambient universe",
+      "medium": "Interactive membership case display",
+      "narrativeSummary": "An arbitrary element of the ambient universe is checked for membership in s and t. The two sides agree in each possible membership case. Mathlib supplies the general law through compl_sup; the pointwise explanation is a disclosed unfolding, not a recorded tactic trace.",
+      "coreInsight": "For every x in ?, not (x in s or x in t) holds exactly when x is outside s and outside t.",
+      "correspondence": [
+        {
+          "id": "c_universe",
+          "kind": "object",
+          "visualElement": "Ambient universe frame",
+          "formalRefId": "expr_alpha",
+          "scopeId": "scope_root",
+          "explanation": "The frame stands for the fixed ambient type ? relative to which complements are taken.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "c_sets",
+          "kind": "object",
+          "visualElement": "s and t membership columns",
+          "formalRefId": "expr_s",
+          "scopeId": "scope_root",
+          "explanation": "The first membership column asks whether an element is in s; the second asks the same for t.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "c_t",
+          "kind": "object",
+          "visualElement": "t membership column",
+          "formalRefId": "expr_t",
+          "scopeId": "scope_root",
+          "explanation": "t is another arbitrary subset of ?.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_x",
+          "kind": "assumption",
+          "visualElement": "Arbitrary element x",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "In the disclosed pointwise view x is an arbitrary element of ?, not a fixed representative of all elements.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_transform",
+          "kind": "transformation",
+          "visualElement": "Equivalent membership tests",
+          "formalRefId": "ev_2_compl_sup",
+          "scopeId": "scope_elem",
+          "explanation": "The disclosed pointwise unfolding relates not-or to and of not; the source itself delegates to compl_sup.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_case",
+          "kind": "branch",
+          "visualElement": "Four possible membership cases",
+          "formalRefId": "expr_thm",
+          "scopeId": "scope_elem",
+          "explanation": "The four membership combinations illustrate a separate case analysis for an arbitrary element.",
+          "provenance": "alternative_argument"
+        }
+      ],
+      "claims": [
+        {
+          "id": "cl_all",
+          "statement": "For all s and t in the fixed ambient type, and every x in that type, x belongs to the complement of the union exactly when x belongs to both complements.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_lhs",
+            "expr_rhs",
+            "hyp_x"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl_source",
+          "statement": "The source proof applies compl_sup; the elementwise not-or explanation is a disclosed opaque-compression annotation, not an extracted tactic trace.",
+          "formalRefIds": [
+            "ev_2_compl_sup"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl_example",
+          "statement": "In the illustrative case where x is in both s and t, neither side contains x; union includes the overlap.",
+          "formalRefIds": [
+            "expr_lhs",
+            "expr_rhs",
+            "hyp_x"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": false
+        }
+      ],
+      "limits": [
+        "The desk and finite case display are analogies; ? and its sets need not be finite or drawable.",
+        "A selected case is an illustration, not a proof from one example. The exhaustive logical cases for an arbitrary x support the general explanation.",
+        "The pointwise unfolding is disclosed metadata, not a locally extracted Lean tactic trace."
+      ],
+      "alternatives": [
+        {
+          "world": "Overlapping Venn regions in a universe rectangle",
+          "whenBetter": "For a learner who recognizes set regions immediately.",
+          "tradeoff": "The overlap and outside region can become visually crowded."
+        },
+        {
+          "world": "Logic truth table",
+          "whenBetter": "For a learner comfortable with propositional logic.",
+          "tradeoff": "The ambient universe and set membership need explicit explanation."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The membership cases are listed, but the result for each side is not visible for each case; the overlap and universal conclusion need clearer emphasis.",
+        "revisionChanges": [],
+        "targetMisconception": "Outside the union means outside at least one set, or checking one element proves equality."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier1_compl_union__plan1",
+      "proposalId": "tier1_compl_union__draft1",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "universe",
+          "tool": "frame",
+          "proofRef": "expr_alpha",
+          "x": 20,
+          "y": 18,
+          "w": 760,
+          "h": 398,
+          "label": "Ambient universe ?",
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 70,
+          "content": "For any x in ?: compare two membership tests",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "logic",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 102,
+          "content": "not (in s OR in t)  ?  (not in s) AND (not in t)",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "head",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 145,
+          "content": "Possible membership cases for x",
+          "size": 15,
+          "color": "#3D6273"
+        },
+        {
+          "id": "case0",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 180,
+          "content": "in s: No                 in t: No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case1",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 214,
+          "content": "in s: Yes                 in t: No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case2",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 248,
+          "content": "in s: No                 in t: Yes",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case3",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 282,
+          "content": "in s: Yes                 in t: Yes",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "inclusive",
+          "tool": "text",
+          "proofRef": "expr_s",
+          "x": 40,
+          "y": 334,
+          "content": "OR is inclusive: being in both sets counts as being in the union.",
+          "size": 14,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "conclusion",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 362,
+          "content": "The tests agree for every x in ?, so the sets are equal.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "source",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 393,
+          "content": "Lean: compl_sup  |  Pointwise explanation is a disclosed unfolding.",
+          "size": 13,
+          "color": "#3D6273"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Set the universe",
+          "caption": "Complements are relative to ?; s and t are subsets of it.",
+          "eventRef": "ev_1_decl",
+          "highlightIds": [
+            "universe",
+            "title"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Inspect membership",
+          "caption": "For arbitrary x, compare the two membership conditions. OR includes the overlap.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "logic",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Connect to Lean",
+          "caption": "Agreement for every x gives set equality; compl_sup supplies the general Boolean algebra law.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "conclusion",
+            "source"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "membership",
+          "label": "Choose a membership case",
+          "kind": "choice",
+          "proofRef": "hyp_x",
+          "options": [
+            {
+              "id": "option0",
+              "label": "in s: No; in t: No",
+              "highlightIds": [
+                "case0"
+              ],
+              "operationIds": [
+                "case0"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "option1",
+              "label": "in s: Yes; in t: No",
+              "highlightIds": [
+                "case1"
+              ],
+              "operationIds": [
+                "case1"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "option2",
+              "label": "in s: No; in t: Yes",
+              "highlightIds": [
+                "case2"
+              ],
+              "operationIds": [
+                "case2"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "option3",
+              "label": "in s: Yes; in t: Yes",
+              "highlightIds": [
+                "case3"
+              ],
+              "operationIds": [
+                "case3"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            }
+          ]
+        },
+        {
+          "probeId": "focus",
+          "label": "Focus the explanation",
+          "kind": "toggle",
+          "proofRef": "expr_thm",
+          "options": [
+            {
+              "id": "logic_focus",
+              "label": "Membership logic",
+              "highlightIds": [
+                "logic",
+                "inclusive"
+              ],
+              "operationIds": [
+                "logic",
+                "inclusive"
+              ],
+              "proofRefs": [
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "lean_focus",
+              "label": "Lean source",
+              "highlightIds": [
+                "source"
+              ],
+              "operationIds": [
+                "source"
+              ],
+              "proofRefs": [
+                "ev_2_compl_sup"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "tier1_compl_union__request1",
+        "proposalId": "tier1_compl_union__draft1",
+        "proofId": "tier1_compl_union",
+        "capabilityName": "Interactive set-region shading",
+        "intendedOperation": "Dynamically shade the selected membership region and the results of both complement expressions.",
+        "whyNeeded": "Spatial shading would connect each case to a Venn picture without requiring overlapping opaque approximations.",
+        "requiredMathChecks": [
+          "Membership in union is inclusive.",
+          "Both expressions agree for all four membership cases.",
+          "Complements are relative to the ambient universe."
+        ],
+        "fallbackUsed": "A four-case membership display with selectable highlights."
+      }
+    ]
+  },
+  "revisedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proposalId": "tier1_compl_union__draft2",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "draftNumber": 2,
+      "learnerBrief": "First-year learner: explain the ambient universe, inclusive union, all elements, and the one-word Lean proof in five minutes.",
+      "world": "A membership inspection desk inside an ambient universe",
+      "medium": "Interactive membership case display",
+      "narrativeSummary": "An arbitrary element of the ambient universe is checked for membership in s and t. The two sides agree in each possible membership case. Mathlib supplies the general law through compl_sup; the pointwise explanation is a disclosed unfolding, not a recorded tactic trace.",
+      "coreInsight": "For every x in ?, not (x in s or x in t) holds exactly when x is outside s and outside t.",
+      "correspondence": [
+        {
+          "id": "c_universe",
+          "kind": "object",
+          "visualElement": "Ambient universe frame",
+          "formalRefId": "expr_alpha",
+          "scopeId": "scope_root",
+          "explanation": "The frame stands for the fixed ambient type ? relative to which complements are taken.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "c_sets",
+          "kind": "object",
+          "visualElement": "s and t membership columns",
+          "formalRefId": "expr_s",
+          "scopeId": "scope_root",
+          "explanation": "The first membership column asks whether an element is in s; the second asks the same for t.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "c_t",
+          "kind": "object",
+          "visualElement": "t membership column",
+          "formalRefId": "expr_t",
+          "scopeId": "scope_root",
+          "explanation": "t is another arbitrary subset of ?.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_x",
+          "kind": "assumption",
+          "visualElement": "Arbitrary element x",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "In the disclosed pointwise view x is an arbitrary element of ?, not a fixed representative of all elements.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_transform",
+          "kind": "transformation",
+          "visualElement": "Equivalent membership tests",
+          "formalRefId": "ev_2_compl_sup",
+          "scopeId": "scope_elem",
+          "explanation": "The disclosed pointwise unfolding relates not-or to and of not; the source itself delegates to compl_sup.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_case",
+          "kind": "branch",
+          "visualElement": "Four possible membership cases",
+          "formalRefId": "expr_thm",
+          "scopeId": "scope_elem",
+          "explanation": "The four membership combinations illustrate a separate case analysis for an arbitrary element.",
+          "provenance": "alternative_argument"
+        }
+      ],
+      "claims": [
+        {
+          "id": "cl_all",
+          "statement": "For all s and t in the fixed ambient type, and every x in that type, x belongs to the complement of the union exactly when x belongs to both complements.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_lhs",
+            "expr_rhs",
+            "hyp_x"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl_source",
+          "statement": "The source proof applies compl_sup; the elementwise not-or explanation is a disclosed opaque-compression annotation, not an extracted tactic trace.",
+          "formalRefIds": [
+            "ev_2_compl_sup"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl_example",
+          "statement": "In the illustrative case where x is in both s and t, neither side contains x; union includes the overlap.",
+          "formalRefIds": [
+            "expr_lhs",
+            "expr_rhs",
+            "hyp_x"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": false
+        }
+      ],
+      "limits": [
+        "The desk and finite case display are analogies; ? and its sets need not be finite or drawable.",
+        "A selected case is an illustration, not a proof from one example. The exhaustive logical cases for an arbitrary x support the general explanation.",
+        "The pointwise unfolding is disclosed metadata, not a locally extracted Lean tactic trace."
+      ],
+      "alternatives": [
+        {
+          "world": "Overlapping Venn regions in a universe rectangle",
+          "whenBetter": "For a learner who recognizes set regions immediately.",
+          "tradeoff": "The overlap and outside region can become visually crowded."
+        },
+        {
+          "world": "Logic truth table",
+          "whenBetter": "For a learner comfortable with propositional logic.",
+          "tradeoff": "The ambient universe and set membership need explicit explanation."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The first draft lists four cases but does not put the two resulting tests next to every case, making it harder to verify their agreement and inclusive union.",
+        "revisionChanges": [
+          "Put both outputs beside each membership case.",
+          "Add an explicit inclusive-OR cue and a universal conclusion; keep source delegation distinct from the explanation."
+        ],
+        "targetMisconception": "Outside the union means outside at least one set, or checking one element proves equality."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier1_compl_union__plan2",
+      "proposalId": "tier1_compl_union__draft2",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "universe",
+          "tool": "frame",
+          "proofRef": "expr_alpha",
+          "x": 20,
+          "y": 18,
+          "w": 760,
+          "h": 398,
+          "label": "Ambient universe ?",
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 70,
+          "content": "For any x in ?: compare two membership tests",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "logic",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 102,
+          "content": "not (in s OR in t)  ?  (not in s) AND (not in t)",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "head",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 145,
+          "content": "in s     in t          outside union          outside both",
+          "size": 15,
+          "color": "#3D6273"
+        },
+        {
+          "id": "case0",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 180,
+          "content": "No         No         Yes                      Yes",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case1",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 214,
+          "content": "Yes        No         No                       No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case2",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 248,
+          "content": "No         Yes        No                       No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case3",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 282,
+          "content": "Yes        Yes        No                       No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "inclusive",
+          "tool": "text",
+          "proofRef": "expr_s",
+          "x": 40,
+          "y": 334,
+          "content": "OR is inclusive: being in both sets counts as being in the union.",
+          "size": 14,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "conclusion",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 362,
+          "content": "The tests agree for every x in ?, so the sets are equal.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "source",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 393,
+          "content": "Lean: compl_sup  |  Pointwise explanation is a disclosed unfolding.",
+          "size": 13,
+          "color": "#3D6273"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Set the universe",
+          "caption": "Complements are relative to ?; s and t are subsets of it.",
+          "eventRef": "ev_1_decl",
+          "highlightIds": [
+            "universe",
+            "title"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Inspect membership",
+          "caption": "For arbitrary x, compare the two membership conditions. OR includes the overlap.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "logic",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Connect to Lean",
+          "caption": "Agreement for every x gives set equality; compl_sup supplies the general Boolean algebra law.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "conclusion",
+            "source"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "membership",
+          "label": "Choose a membership case",
+          "kind": "choice",
+          "proofRef": "hyp_x",
+          "options": [
+            {
+              "id": "option0",
+              "label": "in s: No; in t: No",
+              "highlightIds": [
+                "case0"
+              ],
+              "operationIds": [
+                "case0"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "option1",
+              "label": "in s: Yes; in t: No",
+              "highlightIds": [
+                "case1"
+              ],
+              "operationIds": [
+                "case1"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "option2",
+              "label": "in s: No; in t: Yes",
+              "highlightIds": [
+                "case2"
+              ],
+              "operationIds": [
+                "case2"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "option3",
+              "label": "in s: Yes; in t: Yes",
+              "highlightIds": [
+                "case3"
+              ],
+              "operationIds": [
+                "case3"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            }
+          ]
+        },
+        {
+          "probeId": "focus",
+          "label": "Focus the explanation",
+          "kind": "toggle",
+          "proofRef": "expr_thm",
+          "options": [
+            {
+              "id": "logic_focus",
+              "label": "Membership logic",
+              "highlightIds": [
+                "logic",
+                "inclusive"
+              ],
+              "operationIds": [
+                "logic",
+                "inclusive"
+              ],
+              "proofRefs": [
+                "expr_lhs",
+                "expr_rhs"
+              ]
+            },
+            {
+              "id": "lean_focus",
+              "label": "Lean source",
+              "highlightIds": [
+                "source"
+              ],
+              "operationIds": [
+                "source"
+              ],
+              "proofRefs": [
+                "ev_2_compl_sup"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "tier1_compl_union__request2",
+        "proposalId": "tier1_compl_union__draft2",
+        "proofId": "tier1_compl_union",
+        "capabilityName": "Interactive set-region shading",
+        "intendedOperation": "Dynamically shade the selected membership region and the results of both complement expressions.",
+        "whyNeeded": "Spatial shading would connect each case to a Venn picture without requiring overlapping opaque approximations.",
+        "requiredMathChecks": [
+          "Membership in union is inclusive.",
+          "Both expressions agree for all four membership cases.",
+          "Complements are relative to the ambient universe."
+        ],
+        "fallbackUsed": "A four-case membership display with selectable highlights."
+      }
+    ]
+  },
+  "schemaRepairApplied": true,
+  "schemaRepairReason": "Fixed 6 missing singular proofRef fields on renderPlan.probes[].options[] from structured validator errors",
+  "repairedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proposalId": "tier1_compl_union__draft2",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "draftNumber": 2,
+      "learnerBrief": "First-year learner: explain the ambient universe, inclusive union, all elements, and the one-word Lean proof in five minutes.",
+      "world": "A membership inspection desk inside an ambient universe",
+      "medium": "Interactive membership case display",
+      "narrativeSummary": "An arbitrary element of the ambient universe is checked for membership in s and t. The two sides agree in each possible membership case. Mathlib supplies the general law through compl_sup; the pointwise explanation is a disclosed unfolding, not a recorded tactic trace.",
+      "coreInsight": "For every x in ?, not (x in s or x in t) holds exactly when x is outside s and outside t.",
+      "correspondence": [
+        {
+          "id": "c_universe",
+          "kind": "object",
+          "visualElement": "Ambient universe frame",
+          "formalRefId": "expr_alpha",
+          "scopeId": "scope_root",
+          "explanation": "The frame stands for the fixed ambient type ? relative to which complements are taken.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "c_sets",
+          "kind": "object",
+          "visualElement": "s and t membership columns",
+          "formalRefId": "expr_s",
+          "scopeId": "scope_root",
+          "explanation": "The first membership column asks whether an element is in s; the second asks the same for t.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "c_t",
+          "kind": "object",
+          "visualElement": "t membership column",
+          "formalRefId": "expr_t",
+          "scopeId": "scope_root",
+          "explanation": "t is another arbitrary subset of ?.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_x",
+          "kind": "assumption",
+          "visualElement": "Arbitrary element x",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "In the disclosed pointwise view x is an arbitrary element of ?, not a fixed representative of all elements.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_transform",
+          "kind": "transformation",
+          "visualElement": "Equivalent membership tests",
+          "formalRefId": "ev_2_compl_sup",
+          "scopeId": "scope_elem",
+          "explanation": "The disclosed pointwise unfolding relates not-or to and of not; the source itself delegates to compl_sup.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c_case",
+          "kind": "branch",
+          "visualElement": "Four possible membership cases",
+          "formalRefId": "expr_thm",
+          "scopeId": "scope_elem",
+          "explanation": "The four membership combinations illustrate a separate case analysis for an arbitrary element.",
+          "provenance": "alternative_argument"
+        }
+      ],
+      "claims": [
+        {
+          "id": "cl_all",
+          "statement": "For all s and t in the fixed ambient type, and every x in that type, x belongs to the complement of the union exactly when x belongs to both complements.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_lhs",
+            "expr_rhs",
+            "hyp_x"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl_source",
+          "statement": "The source proof applies compl_sup; the elementwise not-or explanation is a disclosed opaque-compression annotation, not an extracted tactic trace.",
+          "formalRefIds": [
+            "ev_2_compl_sup"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl_example",
+          "statement": "In the illustrative case where x is in both s and t, neither side contains x; union includes the overlap.",
+          "formalRefIds": [
+            "expr_lhs",
+            "expr_rhs",
+            "hyp_x"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": false
+        }
+      ],
+      "limits": [
+        "The desk and finite case display are analogies; ? and its sets need not be finite or drawable.",
+        "A selected case is an illustration, not a proof from one example. The exhaustive logical cases for an arbitrary x support the general explanation.",
+        "The pointwise unfolding is disclosed metadata, not a locally extracted Lean tactic trace."
+      ],
+      "alternatives": [
+        {
+          "world": "Overlapping Venn regions in a universe rectangle",
+          "whenBetter": "For a learner who recognizes set regions immediately.",
+          "tradeoff": "The overlap and outside region can become visually crowded."
+        },
+        {
+          "world": "Logic truth table",
+          "whenBetter": "For a learner comfortable with propositional logic.",
+          "tradeoff": "The ambient universe and set membership need explicit explanation."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The first draft lists four cases but does not put the two resulting tests next to every case, making it harder to verify their agreement and inclusive union.",
+        "revisionChanges": [
+          "Put both outputs beside each membership case.",
+          "Add an explicit inclusive-OR cue and a universal conclusion; keep source delegation distinct from the explanation."
+        ],
+        "targetMisconception": "Outside the union means outside at least one set, or checking one element proves equality."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier1_compl_union__plan2",
+      "proposalId": "tier1_compl_union__draft2",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "universe",
+          "tool": "frame",
+          "proofRef": "expr_alpha",
+          "x": 20,
+          "y": 18,
+          "w": 760,
+          "h": 398,
+          "label": "Ambient universe ?",
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 70,
+          "content": "For any x in ?: compare two membership tests",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "logic",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 102,
+          "content": "not (in s OR in t)  ?  (not in s) AND (not in t)",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "head",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 145,
+          "content": "in s     in t          outside union          outside both",
+          "size": 15,
+          "color": "#3D6273"
+        },
+        {
+          "id": "case0",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 180,
+          "content": "No         No         Yes                      Yes",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case1",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 214,
+          "content": "Yes        No         No                       No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case2",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 248,
+          "content": "No         Yes        No                       No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "case3",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 50,
+          "y": 282,
+          "content": "Yes        Yes        No                       No",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "inclusive",
+          "tool": "text",
+          "proofRef": "expr_s",
+          "x": 40,
+          "y": 334,
+          "content": "OR is inclusive: being in both sets counts as being in the union.",
+          "size": 14,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "conclusion",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 362,
+          "content": "The tests agree for every x in ?, so the sets are equal.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "source",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 393,
+          "content": "Lean: compl_sup  |  Pointwise explanation is a disclosed unfolding.",
+          "size": 13,
+          "color": "#3D6273"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Set the universe",
+          "caption": "Complements are relative to ?; s and t are subsets of it.",
+          "eventRef": "ev_1_decl",
+          "highlightIds": [
+            "universe",
+            "title"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Inspect membership",
+          "caption": "For arbitrary x, compare the two membership conditions. OR includes the overlap.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "logic",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Connect to Lean",
+          "caption": "Agreement for every x gives set equality; compl_sup supplies the general Boolean algebra law.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "conclusion",
+            "source"
+          ],
+          "visibleIds": [
+            "universe",
+            "title",
+            "logic",
+            "head",
+            "case0",
+            "case1",
+            "case2",
+            "case3",
+            "inclusive",
+            "conclusion",
+            "source"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "membership",
+          "label": "Choose a membership case",
+          "kind": "choice",
+          "proofRef": "hyp_x",
+          "options": [
+            {
+              "id": "option0",
+              "label": "in s: No; in t: No",
+              "highlightIds": [
+                "case0"
+              ],
+              "operationIds": [
+                "case0"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ],
+              "proofRef": "hyp_x",
+              "explanation": "Outside both sets, x belongs to both sides."
+            },
+            {
+              "id": "option1",
+              "label": "in s: Yes; in t: No",
+              "highlightIds": [
+                "case1"
+              ],
+              "operationIds": [
+                "case1"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ],
+              "proofRef": "hyp_x",
+              "explanation": "In s, x belongs to neither side."
+            },
+            {
+              "id": "option2",
+              "label": "in s: No; in t: Yes",
+              "highlightIds": [
+                "case2"
+              ],
+              "operationIds": [
+                "case2"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ],
+              "proofRef": "hyp_x",
+              "explanation": "In t, x belongs to neither side."
+            },
+            {
+              "id": "option3",
+              "label": "in s: Yes; in t: Yes",
+              "highlightIds": [
+                "case3"
+              ],
+              "operationIds": [
+                "case3"
+              ],
+              "proofRefs": [
+                "hyp_x",
+                "expr_lhs",
+                "expr_rhs"
+              ],
+              "proofRef": "hyp_x",
+              "explanation": "In both sets, x belongs to neither side."
+            }
+          ]
+        },
+        {
+          "probeId": "focus",
+          "label": "Focus the explanation",
+          "kind": "toggle",
+          "proofRef": "expr_thm",
+          "options": [
+            {
+              "id": "logic_focus",
+              "label": "Membership logic",
+              "highlightIds": [
+                "logic",
+                "inclusive"
+              ],
+              "operationIds": [
+                "logic",
+                "inclusive"
+              ],
+              "proofRefs": [
+                "expr_lhs",
+                "expr_rhs"
+              ],
+              "proofRef": "ev_2_compl_sup",
+              "explanation": "The membership tests express the same logical condition."
+            },
+            {
+              "id": "lean_focus",
+              "label": "Lean source",
+              "highlightIds": [
+                "source"
+              ],
+              "operationIds": [
+                "source"
+              ],
+              "proofRefs": [
+                "ev_2_compl_sup"
+              ],
+              "proofRef": "ev_2_compl_sup",
+              "explanation": "Lean proves the theorem using compl_sup."
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "tier1_compl_union__request2",
+        "proposalId": "tier1_compl_union__draft2",
+        "proofId": "tier1_compl_union",
+        "capabilityName": "Interactive set-region shading",
+        "intendedOperation": "Dynamically shade the selected membership region and the results of both complement expressions.",
+        "whyNeeded": "Spatial shading would connect each case to a Venn picture without requiring overlapping opaque approximations.",
+        "requiredMathChecks": [
+          "Membership in union is inclusive.",
+          "Both expressions agree for all four membership cases.",
+          "Complements are relative to the ambient universe."
+        ],
+        "fallbackUsed": "A four-case membership display with selectable highlights."
+      }
+    ]
+  }
+}

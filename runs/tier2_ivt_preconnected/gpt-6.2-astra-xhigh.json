@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh",
+  "proofId": "tier2_ivt_preconnected",
+  "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+  "modelId": "gpt-6.2-astra",
+  "reasoningEffort": "xhigh",
+  "generatedAt": "2026-12-05T16:43:27.480Z",
+  "initialDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proposalId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__1",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "draftNumber": 1,
+      "learnerBrief": "For a calculus student who knows the interval IVT: use eight minutes to follow how Lean obtains a witness from two closed sets.",
+      "world": "A double-entry field register",
+      "medium": "A stepped, two-column register of membership conditions on X.",
+      "narrativeSummary": "Enter a point in U whenever its f reading is at most its g reading. Reverse the comparison for V. Every point qualifies for at least one entry. Closedness, preconnectedness and the two supplied entries force some point to qualify twice. Read its two comparisons together to obtain equality.",
+      "coreInsight": "The two entries for the final witness must concern the same input.",
+      "correspondence": [
+        {
+          "id": "register",
+          "kind": "object",
+          "visualElement": "Two columns in one register",
+          "formalRefId": "expr_space_X",
+          "scopeId": "scope_root",
+          "explanation": "The register stands for a single domain. Columns record predicates that may both hold.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "readings",
+          "kind": "object",
+          "visualElement": "The two readings",
+          "formalRefId": "expr_fg",
+          "scopeId": "scope_root",
+          "explanation": "Both continuous maps can be evaluated at any input in X.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "columns",
+          "kind": "construction",
+          "visualElement": "U and V headings",
+          "formalRefId": "expr_closed_sets",
+          "scopeId": "scope_root",
+          "explanation": "Each column specifies a closed comparison set.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "given",
+          "kind": "assumption",
+          "visualElement": "a and b entries",
+          "formalRefId": "expr_endpoints",
+          "scopeId": "scope_root",
+          "explanation": "The hypotheses supply one entry in each column.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "double",
+          "kind": "transformation",
+          "visualElement": "Double entry",
+          "formalRefId": "expr_overlap",
+          "scopeId": "scope_witness",
+          "explanation": "Use the closed-cover characterization to obtain a common input.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "pair",
+          "kind": "composition",
+          "visualElement": "Equality line",
+          "formalRefId": "ev_3_antisymm",
+          "scopeId": "scope_witness",
+          "explanation": "Apply antisymmetry to the comparisons for x and return x with that equality.",
+          "provenance": "source_derived"
+        }
+      ],
+      "claims": [
+        {
+          "id": "closed",
+          "statement": "The relation ≤ is closed on α × α. Pulling it back under z ↦ (f z, g z) gives closed U. Swapping the maps gives closed V.",
+          "formalRefIds": [
+            "expr_codomain_alpha",
+            "expr_fg",
+            "hyp_ordclosed",
+            "hyp_hf",
+            "hyp_hg",
+            "ev_1_closed_cover"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cover",
+          "statement": "For every z in X, totality gives f z ≤ g z or g z ≤ f z. Thus U ∪ V = X.",
+          "formalRefIds": [
+            "expr_codomain_alpha",
+            "expr_closed_sets",
+            "ev_1_closed_cover"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "occupied",
+          "statement": "The given a lies in U and the given b lies in V.",
+          "formalRefIds": [
+            "expr_endpoints",
+            "hyp_ha",
+            "hyp_hb"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "overlap",
+          "statement": "A preconnected space covered by two closed sets that it meets must meet their intersection.",
+          "formalRefIds": [
+            "hyp_preconn",
+            "expr_closed_sets",
+            "expr_endpoints",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "equality",
+          "statement": "For the obtained x, hfg and hgf imply f x = g x by antisymmetry. This x witnesses the existential goal.",
+          "formalRefIds": [
+            "hyp_x",
+            "hyp_hfg",
+            "hyp_hgf",
+            "expr_thm",
+            "ev_3_antisymm"
+          ],
+          "scopeId": "scope_witness",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "image",
+          "statement": "Entering a name twice represents one point satisfying both predicates.",
+          "formalRefIds": [
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "example",
+          "statement": "On [0,1] with f(t)=t and g(t)=1−t, the input 1/2 qualifies for both entries.",
+          "formalRefIds": [
+            "expr_fg",
+            "expr_overlap",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": false
+        },
+        {
+          "id": "sup",
+          "statement": "In the real interval example one could instead take the supremum of {t ∈ [0,1] | t ≤ 1−t}, obtaining 1/2.",
+          "formalRefIds": [
+            "expr_overlap",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": false
+        }
+      ],
+      "limits": [
+        "A column specifies membership for every point, including points that are never named. The register suggests no ordering or enumeration of X.",
+        "The witness may equal a or b, and several points may satisfy both comparisons.",
+        "The interval example and its supremum calculation specialize the setting. The cited Lean proof uses the closed-cover lemma."
+      ],
+      "alternatives": [
+        {
+          "world": "Two elevation profiles along a park walk",
+          "whenBetter": "For recognizing the familiar real-interval crossing.",
+          "tradeoff": "A walk parameter and height axis give extra structure."
+        },
+        {
+          "world": "A pullback diagram over the closed order relation",
+          "whenBetter": "For explaining the two applications of isClosed_le.",
+          "tradeoff": "The diagram needs a separate account of how preconnectedness supplies a point."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The columns keep both comparison directions visible. The heading for overlap asks the reader to recall the closed-cover characterization.",
+        "revisionChanges": [],
+        "targetMisconception": "Finding one entry in each column already gives equality."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__plan1",
+      "proposalId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__1",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_space_X",
+          "x": 32,
+          "y": 42,
+          "content": "Comparison register for X",
+          "size": 26,
+          "color": "#25343D"
+        },
+        {
+          "id": "left",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 68,
+          "w": 354,
+          "h": 168,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "right",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 414,
+          "y": 68,
+          "w": 354,
+          "h": 168,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "left-rule",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 54,
+          "y": 112,
+          "content": "U    f(z) ≤ g(z)",
+          "size": 22,
+          "color": "#25343D"
+        },
+        {
+          "id": "right-rule",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 436,
+          "y": 112,
+          "content": "V    g(z) ≤ f(z)",
+          "size": 22,
+          "color": "#25343D"
+        },
+        {
+          "id": "left-closed",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 54,
+          "y": 154,
+          "content": "Closed by isClosed_le hf hg",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "right-closed",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 436,
+          "y": 154,
+          "content": "Closed by isClosed_le hg hf",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "given-a",
+          "tool": "text",
+          "proofRef": "hyp_ha",
+          "x": 54,
+          "y": 206,
+          "content": "Entry supplied: a ∈ U",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "given-b",
+          "tool": "text",
+          "proofRef": "hyp_hb",
+          "x": 436,
+          "y": 206,
+          "content": "Entry supplied: b ∈ V",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "all",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 42,
+          "y": 276,
+          "content": "Totality assigns every z to at least one column.",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "common",
+          "tool": "text",
+          "proofRef": "expr_overlap",
+          "x": 42,
+          "y": 334,
+          "content": "Preconnectedness supplies x ∈ U ∩ V.",
+          "size": 21,
+          "color": "#25343D"
+        },
+        {
+          "id": "equal",
+          "tool": "text",
+          "proofRef": "ev_3_antisymm",
+          "x": 42,
+          "y": 398,
+          "content": "For this x, antisymmetry gives f(x) = g(x).",
+          "size": 21,
+          "color": "#25343D"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "compare",
+          "title": "Fill the columns",
+          "caption": "Continuity of each map into the order-closed codomain makes each comparison set closed. Totality ensures every input belongs to U or V.",
+          "eventRef": "ev_1_closed_cover",
+          "highlightIds": [
+            "left-closed",
+            "right-closed",
+            "all"
+          ],
+          "visibleIds": [
+            "title",
+            "left",
+            "right",
+            "left-rule",
+            "right-rule",
+            "left-closed",
+            "right-closed",
+            "all"
+          ]
+        },
+        {
+          "stepId": "meet",
+          "title": "Obtain a double entry",
+          "caption": "The given entries ensure both closed sets meet X. Preconnectedness therefore gives a point in both.",
+          "eventRef": "ev_2_preconnected_overlap",
+          "highlightIds": [
+            "given-a",
+            "given-b",
+            "common"
+          ],
+          "visibleIds": [
+            "title",
+            "left",
+            "right",
+            "left-rule",
+            "right-rule",
+            "left-closed",
+            "right-closed",
+            "all",
+            "given-a",
+            "given-b",
+            "common"
+          ]
+        },
+        {
+          "stepId": "finish",
+          "title": "Read the double entry",
+          "caption": "For that one input, both inequalities hold. le_antisymm turns them into the equality needed to return ⟨x, le_antisymm hfg hgf⟩.",
+          "eventRef": "ev_3_antisymm",
+          "highlightIds": [
+            "common",
+            "equal"
+          ],
+          "visibleIds": [
+            "title",
+            "left",
+            "right",
+            "left-rule",
+            "right-rule",
+            "left-closed",
+            "right-closed",
+            "all",
+            "given-a",
+            "given-b",
+            "common",
+            "equal"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "order",
+          "kind": "choice",
+          "label": "Which job does the order do?",
+          "options": [
+            {
+              "id": "total",
+              "label": "Cover X",
+              "description": "Totality supplies at least one entry per point.",
+              "proofRefs": [
+                "ev_1_closed_cover"
+              ],
+              "highlightIds": [
+                "all"
+              ],
+              "proofRef": "ev_1_closed_cover",
+              "visibleIds": [
+                "title",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "left-closed",
+                "right-closed",
+                "all"
+              ]
+            },
+            {
+              "id": "anti",
+              "label": "Force equality",
+              "description": "Antisymmetry uses both entries for the same point.",
+              "proofRefs": [
+                "ev_3_antisymm"
+              ],
+              "highlightIds": [
+                "equal"
+              ],
+              "proofRef": "ev_3_antisymm",
+              "visibleIds": [
+                "title",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "left-closed",
+                "right-closed",
+                "all",
+                "given-a",
+                "given-b",
+                "common",
+                "equal"
+              ]
+            }
+          ],
+          "proofRef": "ev_1_closed_cover"
+        },
+        {
+          "probeId": "names",
+          "kind": "choice",
+          "label": "Which membership is given?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Inspect a",
+              "description": "ha gives a ∈ U.",
+              "proofRefs": [
+                "hyp_ha"
+              ],
+              "highlightIds": [
+                "given-a"
+              ],
+              "proofRef": "hyp_ha",
+              "visibleIds": [
+                "title",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "left-closed",
+                "right-closed",
+                "all",
+                "given-a",
+                "given-b",
+                "common"
+              ]
+            },
+            {
+              "id": "b",
+              "label": "Inspect b",
+              "description": "hb gives b ∈ V.",
+              "proofRefs": [
+                "hyp_hb"
+              ],
+              "highlightIds": [
+                "given-b"
+              ],
+              "proofRef": "hyp_hb",
+              "visibleIds": [
+                "title",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "left-closed",
+                "right-closed",
+                "all",
+                "given-a",
+                "given-b",
+                "common"
+              ]
+            }
+          ],
+          "proofRef": "hyp_ha"
+        }
+      ]
+    },
+    "toolRequests": []
+  },
+  "revisedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proposalId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__2",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "draftNumber": 2,
+      "learnerBrief": "For a calculus student who knows the interval IVT: use eight minutes to follow how Lean obtains a witness from two closed sets.",
+      "world": "A double-entry field register",
+      "medium": "A field register with two comparison columns and a shared inference panel. Each step opens a different page of the register.",
+      "narrativeSummary": "First decide which comparisons an arbitrary z satisfies. Next use a and b to certify that neither column is empty. Test the assumption that no entry occurs twice: because the columns cover X, each would be the other's closed complement. They would split X into two disjoint inhabited open sets, which preconnectedness forbids. Now open the common entry obtained by Lean and read off equality.",
+      "coreInsight": "Totality puts every point in at least one column. Preconnectedness forces at least one point into both. Antisymmetry explains what the two entries say about that point.",
+      "correspondence": [
+        {
+          "id": "register",
+          "kind": "object",
+          "visualElement": "Two columns in one register",
+          "formalRefId": "expr_space_X",
+          "scopeId": "scope_root",
+          "explanation": "The register stands for a single domain. Columns record predicates that may both hold.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "readings",
+          "kind": "object",
+          "visualElement": "The two readings",
+          "formalRefId": "expr_fg",
+          "scopeId": "scope_root",
+          "explanation": "Both continuous maps can be evaluated at any input in X.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "columns",
+          "kind": "construction",
+          "visualElement": "U and V headings",
+          "formalRefId": "expr_closed_sets",
+          "scopeId": "scope_root",
+          "explanation": "Each column specifies a closed comparison set.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "given",
+          "kind": "assumption",
+          "visualElement": "a and b entries",
+          "formalRefId": "expr_endpoints",
+          "scopeId": "scope_root",
+          "explanation": "The hypotheses supply one entry in each column.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "double",
+          "kind": "transformation",
+          "visualElement": "Double entry",
+          "formalRefId": "expr_overlap",
+          "scopeId": "scope_witness",
+          "explanation": "Use the closed-cover characterization to obtain a common input.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "pair",
+          "kind": "composition",
+          "visualElement": "Equality line",
+          "formalRefId": "ev_3_antisymm",
+          "scopeId": "scope_witness",
+          "explanation": "Apply antisymmetry to the comparisons for x and return x with that equality.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "separation",
+          "kind": "branch",
+          "visualElement": "Suppose the columns share no entry",
+          "formalRefId": "ev_2_preconnected_overlap",
+          "scopeId": "scope_root",
+          "explanation": "This hypothetical separation unpacks why the closed-cover lemma works. The recorded tactic invokes the lemma directly.",
+          "provenance": "intuition_analogy"
+        }
+      ],
+      "claims": [
+        {
+          "id": "closed",
+          "statement": "The relation ≤ is closed on α × α. Pulling it back under z ↦ (f z, g z) gives closed U. Swapping the maps gives closed V.",
+          "formalRefIds": [
+            "expr_codomain_alpha",
+            "expr_fg",
+            "hyp_ordclosed",
+            "hyp_hf",
+            "hyp_hg",
+            "ev_1_closed_cover"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cover",
+          "statement": "For every z in X, totality gives f z ≤ g z or g z ≤ f z. Thus U ∪ V = X.",
+          "formalRefIds": [
+            "expr_codomain_alpha",
+            "expr_closed_sets",
+            "ev_1_closed_cover"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "occupied",
+          "statement": "The given a lies in U and the given b lies in V.",
+          "formalRefIds": [
+            "expr_endpoints",
+            "hyp_ha",
+            "hyp_hb"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "overlap",
+          "statement": "A preconnected space covered by two closed sets that it meets must meet their intersection.",
+          "formalRefIds": [
+            "hyp_preconn",
+            "expr_closed_sets",
+            "expr_endpoints",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "equality",
+          "statement": "For the obtained x, hfg and hgf imply f x = g x by antisymmetry. This x witnesses the existential goal.",
+          "formalRefIds": [
+            "hyp_x",
+            "hyp_hfg",
+            "hyp_hgf",
+            "expr_thm",
+            "ev_3_antisymm"
+          ],
+          "scopeId": "scope_witness",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "image",
+          "statement": "Entering a name twice represents one point satisfying both predicates.",
+          "formalRefIds": [
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "example",
+          "statement": "On [0,1] with f(t)=t and g(t)=1−t, the input 1/2 qualifies for both entries.",
+          "formalRefIds": [
+            "expr_fg",
+            "expr_overlap",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": false
+        },
+        {
+          "id": "sup",
+          "statement": "In the real interval example one could instead take the supremum of {t ∈ [0,1] | t ≤ 1−t}, obtaining 1/2.",
+          "formalRefIds": [
+            "expr_overlap",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": false
+        },
+        {
+          "id": "complement",
+          "statement": "To explain the lemma, suppose U and V were disjoint. Since they cover X, each would be the complement of the other closed set and hence open. The supplied entries would then exhibit a separation into two nonempty open sets.",
+          "formalRefIds": [
+            "expr_closed_sets",
+            "expr_endpoints",
+            "hyp_preconn",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "A column specifies membership for every point, including points that are never named. The register suggests no ordering or enumeration of X.",
+        "The witness may equal a or b, and several points may satisfy both comparisons.",
+        "The interval example and its supremum calculation specialize the setting. The cited Lean proof uses the closed-cover lemma."
+      ],
+      "alternatives": [
+        {
+          "world": "Two elevation profiles along a park walk",
+          "whenBetter": "For recognizing the familiar real-interval crossing.",
+          "tradeoff": "A walk parameter and height axis give extra structure."
+        },
+        {
+          "world": "A pullback diagram over the closed order relation",
+          "whenBetter": "For explaining the two applications of isClosed_le.",
+          "tradeoff": "The diagram needs a separate account of how preconnectedness supplies a point."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "Draft 1 labels each column closed and then announces the double entry. A student could infer that any two inhabited closed sets intersect. Its last line also hides the two inequalities required by le_antisymm.",
+        "revisionChanges": [
+          "Added a hypothetical disjoint-cover page showing where coverage, closedness and inhabitation each enter the separation argument.",
+          "Gave the obtained x its own page, displaying hfg and hgf in parallel above the existential conclusion.",
+          "Added a probe that contrasts the supplied entries with the shared entry, and distinguished the lemma explanation from Lean's direct invocation."
+        ],
+        "targetMisconception": "Two inhabited closed sets must intersect simply because they are closed."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__plan2",
+      "proposalId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__2",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_fg",
+          "x": 32,
+          "y": 44,
+          "content": "Comparison register",
+          "size": 28,
+          "color": "#25343D"
+        },
+        {
+          "id": "domain",
+          "tool": "text",
+          "proofRef": "expr_space_X",
+          "x": 443,
+          "y": 44,
+          "content": "Domain X   ·   preconnected",
+          "size": 19,
+          "color": "#3D6273"
+        },
+        {
+          "id": "left",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 72,
+          "w": 354,
+          "h": 124,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "right",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 414,
+          "y": 72,
+          "w": 354,
+          "h": 124,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "left-rule",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 52,
+          "y": 109,
+          "content": "U     f(z) ≤ g(z)",
+          "size": 21,
+          "color": "#25343D"
+        },
+        {
+          "id": "right-rule",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 434,
+          "y": 109,
+          "content": "V     g(z) ≤ f(z)",
+          "size": 21,
+          "color": "#25343D"
+        },
+        {
+          "id": "closed-u",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 52,
+          "y": 161,
+          "content": "Closed via isClosed_le hf hg",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "closed-v",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 434,
+          "y": 161,
+          "content": "Closed via isClosed_le hg hf",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "given-a",
+          "tool": "text",
+          "proofRef": "hyp_ha",
+          "x": 52,
+          "y": 161,
+          "content": "Given entry    a ∈ U",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "given-b",
+          "tool": "text",
+          "proofRef": "hyp_hb",
+          "x": 434,
+          "y": 161,
+          "content": "Given entry    b ∈ V",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "forward",
+          "tool": "text",
+          "proofRef": "hyp_hfg",
+          "x": 52,
+          "y": 161,
+          "content": "hfg     f(x) ≤ g(x)",
+          "size": 20,
+          "color": "#25343D"
+        },
+        {
+          "id": "reverse",
+          "tool": "text",
+          "proofRef": "hyp_hgf",
+          "x": 434,
+          "y": 161,
+          "content": "hgf     g(x) ≤ f(x)",
+          "size": 20,
+          "color": "#25343D"
+        },
+        {
+          "id": "cover-paper",
+          "tool": "region",
+          "proofRef": "ev_1_closed_cover",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 218,
+          "w": 736,
+          "h": 192,
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "cover-title",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 54,
+          "y": 258,
+          "content": "Where does an arbitrary z go?",
+          "size": 22,
+          "color": "#25343D"
+        },
+        {
+          "id": "order",
+          "tool": "text",
+          "proofRef": "ev_1_closed_cover",
+          "x": 54,
+          "y": 312,
+          "content": "le_total gives f(z) ≤ g(z) or g(z) ≤ f(z).",
+          "size": 20,
+          "color": "#25343D"
+        },
+        {
+          "id": "union",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 54,
+          "y": 368,
+          "content": "Every z is accounted for: U ∪ V = X.",
+          "size": 20,
+          "color": "#25343D"
+        },
+        {
+          "id": "test-paper",
+          "tool": "region",
+          "proofRef": "expr_overlap",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 218,
+          "w": 736,
+          "h": 192,
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "suppose",
+          "tool": "text",
+          "proofRef": "expr_overlap",
+          "x": 54,
+          "y": 254,
+          "content": "Why the lemma works: suppose U ∩ V were empty.",
+          "size": 20,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "complement",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 54,
+          "y": 297,
+          "content": "Cover + disjointness: U = X ∖ V and V = X ∖ U.",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "both-open",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 54,
+          "y": 339,
+          "content": "Both sets would be open, since their complements are closed.",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "separation",
+          "tool": "text",
+          "proofRef": "hyp_preconn",
+          "x": 54,
+          "y": 384,
+          "content": "With a and b, this would separate X. Hence U ∩ V is inhabited.",
+          "size": 18,
+          "color": "#25343D"
+        },
+        {
+          "id": "witness-paper",
+          "tool": "region",
+          "proofRef": "expr_overlap",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 218,
+          "w": 736,
+          "h": 192,
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "shared",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 54,
+          "y": 256,
+          "content": "Open the shared entry: x ∈ U ∩ V",
+          "size": 22,
+          "color": "#25343D"
+        },
+        {
+          "id": "anti",
+          "tool": "text",
+          "proofRef": "ev_3_antisymm",
+          "x": 54,
+          "y": 312,
+          "content": "le_antisymm hfg hgf   gives   f(x) = g(x).",
+          "size": 21,
+          "color": "#25343D"
+        },
+        {
+          "id": "exist",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 54,
+          "y": 372,
+          "content": "Returning this x proves ∃ x ∈ X, f(x) = g(x).",
+          "size": 19,
+          "color": "#25343D"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "compare",
+          "title": "Fill the columns",
+          "caption": "The map z ↦ (f z, g z) is continuous and ≤ is a closed relation on α. Its preimage U is closed. Reverse the pair for V. Totality supplies the cover.",
+          "eventRef": "ev_1_closed_cover",
+          "highlightIds": [
+            "order",
+            "union"
+          ],
+          "visibleIds": [
+            "title",
+            "domain",
+            "left",
+            "right",
+            "left-rule",
+            "right-rule",
+            "closed-u",
+            "closed-v",
+            "cover-paper",
+            "cover-title",
+            "order",
+            "union"
+          ]
+        },
+        {
+          "stepId": "meet",
+          "title": "Test disjointness",
+          "caption": "Lean applies isPreconnected_closed_iff to the closed cover and its two entries. The hypothetical separation on this page explains that lemma.",
+          "eventRef": "ev_2_preconnected_overlap",
+          "highlightIds": [
+            "given-a",
+            "given-b",
+            "separation"
+          ],
+          "visibleIds": [
+            "title",
+            "domain",
+            "left",
+            "right",
+            "left-rule",
+            "right-rule",
+            "given-a",
+            "given-b",
+            "test-paper",
+            "suppose",
+            "complement",
+            "both-open",
+            "separation"
+          ]
+        },
+        {
+          "stepId": "finish",
+          "title": "Use the same input twice",
+          "caption": "obtain introduces x with both membership proofs. Read each comparison at x, apply antisymmetry, and package the equality with its witness.",
+          "eventRef": "ev_3_antisymm",
+          "highlightIds": [
+            "forward",
+            "reverse",
+            "anti"
+          ],
+          "visibleIds": [
+            "title",
+            "domain",
+            "left",
+            "right",
+            "left-rule",
+            "right-rule",
+            "forward",
+            "reverse",
+            "witness-paper",
+            "shared",
+            "anti",
+            "exist"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "entries",
+          "kind": "choice",
+          "label": "What do the names certify?",
+          "options": [
+            {
+              "id": "given",
+              "label": "Given a and b",
+              "description": "Each set has a member. These two hypotheses alone do not identify a common member.",
+              "proofRefs": [
+                "expr_endpoints"
+              ],
+              "highlightIds": [
+                "given-a",
+                "given-b"
+              ],
+              "visibleIds": [
+                "title",
+                "domain",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "given-a",
+                "given-b",
+                "test-paper",
+                "suppose",
+                "complement",
+                "both-open",
+                "separation"
+              ],
+              "proofRef": "expr_endpoints"
+            },
+            {
+              "id": "obtained",
+              "label": "Obtained x",
+              "description": "One input now has both membership certificates.",
+              "proofRefs": [
+                "expr_overlap"
+              ],
+              "highlightIds": [
+                "forward",
+                "reverse",
+                "shared"
+              ],
+              "visibleIds": [
+                "title",
+                "domain",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "forward",
+                "reverse",
+                "witness-paper",
+                "shared",
+                "anti",
+                "exist"
+              ],
+              "proofRef": "expr_overlap"
+            }
+          ],
+          "proofRef": "expr_endpoints"
+        },
+        {
+          "probeId": "lemma",
+          "kind": "choice",
+          "label": "How would disjointness separate X?",
+          "options": [
+            {
+              "id": "cover",
+              "label": "Use the cover",
+              "description": "With disjointness, coverage makes the sets exact complements.",
+              "proofRefs": [
+                "ev_1_closed_cover",
+                "expr_overlap"
+              ],
+              "highlightIds": [
+                "suppose",
+                "complement"
+              ],
+              "visibleIds": [
+                "title",
+                "domain",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "given-a",
+                "given-b",
+                "test-paper",
+                "suppose",
+                "complement",
+                "both-open",
+                "separation"
+              ],
+              "proofRef": "ev_1_closed_cover"
+            },
+            {
+              "id": "closed",
+              "label": "Use closedness",
+              "description": "Complementing the opposite closed set would make each set open.",
+              "proofRefs": [
+                "expr_closed_sets"
+              ],
+              "highlightIds": [
+                "both-open"
+              ],
+              "visibleIds": [
+                "title",
+                "domain",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "given-a",
+                "given-b",
+                "test-paper",
+                "suppose",
+                "complement",
+                "both-open",
+                "separation"
+              ],
+              "proofRef": "expr_closed_sets"
+            },
+            {
+              "id": "inhabited",
+              "label": "Use the entries",
+              "description": "a and b make both sides inhabited, contradicting preconnectedness.",
+              "proofRefs": [
+                "expr_endpoints",
+                "hyp_preconn"
+              ],
+              "highlightIds": [
+                "given-a",
+                "given-b",
+                "separation"
+              ],
+              "visibleIds": [
+                "title",
+                "domain",
+                "left",
+                "right",
+                "left-rule",
+                "right-rule",
+                "given-a",
+                "given-b",
+                "test-paper",
+                "suppose",
+                "complement",
+                "both-open",
+                "separation"
+              ],
+              "proofRef": "expr_endpoints"
+            }
+          ],
+          "proofRef": "ev_1_closed_cover"
+        }
+      ]
+    },
+    "toolRequests": []
+  }
+}

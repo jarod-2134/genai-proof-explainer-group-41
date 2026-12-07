@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "tier3_tychonoff_ultrafilter__gpt-6.1-terra-medium",
+  "proofId": "tier3_tychonoff_ultrafilter",
+  "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+  "modelId": "gpt-6.1-terra",
+  "reasoningEffort": "medium",
+  "generatedAt": "2026-12-05T16:42:46.949392Z",
+  "initialDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "proposalId": "tych-proposal-1",
+      "draftNumber": 1,
+      "learnerBrief": "Faculty mathematician familiar with compactness, new to filter machinery; ten-minute proof walkthrough.",
+      "world": "Coordinate projection and assembly workbench",
+      "medium": "Annotated proof flow with interactive checks",
+      "narrativeSummary": "Rewrite compactness, project one arbitrary ultrafilter, obtain coordinate witnesses, choose a function and assemble convergence.",
+      "coreInsight": "The same arbitrary ultrafilter is viewed through every coordinate; choice assembles the resulting witnesses.",
+      "correspondence": [
+        {
+          "id": "c1",
+          "kind": "assumption",
+          "visualElement": "compact factor premise",
+          "formalRefId": "expr_compact_factors",
+          "scopeId": "scope_root",
+          "explanation": "Every factor subset is compact.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c2",
+          "kind": "object",
+          "visualElement": "product and ultrafilter",
+          "formalRefId": "expr_ultrafilter_f",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "An arbitrary product ultrafilter contains the product set.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c3",
+          "kind": "transformation",
+          "visualElement": "projection arrow",
+          "formalRefId": "expr_pushforward",
+          "scopeId": "scope_coord_i",
+          "explanation": "Map the ultrafilter along evaluation at an arbitrary i.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c4",
+          "kind": "construction",
+          "visualElement": "coordinate witness",
+          "formalRefId": "expr_coord_limits",
+          "scopeId": "scope_coord_i",
+          "explanation": "Compactness supplies a limit in s i for each i.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c5",
+          "kind": "composition",
+          "visualElement": "assembled point",
+          "formalRefId": "expr_choice_point",
+          "scopeId": "scope_chosen",
+          "explanation": "Choice assembles the coordinate witnesses into one function.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c6",
+          "kind": "object",
+          "visualElement": "schematic coordinate boxes",
+          "formalRefId": "expr_index_spaces",
+          "scopeId": "scope_root",
+          "explanation": "A few boxes suggest an arbitrary family; they are not an enumeration.",
+          "provenance": "intuition_analogy"
+        }
+      ],
+      "claims": [
+        {
+          "id": "q1",
+          "statement": "For every i, s i is compact; for every product ultrafilter f containing the product set, a product limit in that set must be found.",
+          "formalRefIds": [
+            "expr_compact_factors",
+            "expr_ultrafilter_f"
+          ],
+          "scopeId": "scope_ultrafilter",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q2",
+          "statement": "For arbitrary i, the inverse image of s i under evaluation contains the product set, so s i belongs to the mapped ultrafilter.",
+          "formalRefIds": [
+            "expr_ultrafilter_f",
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q3",
+          "statement": "The image of an ultrafilter under any function is an ultrafilter: for each target subset, either its preimage or its complement belongs to the original ultrafilter.",
+          "formalRefIds": [
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q4",
+          "statement": "For every i there exists a point in s i to which the i-th projection of f tends.",
+          "formalRefIds": [
+            "expr_coord_limits"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q5",
+          "statement": "Choice turns the family of existential witnesses into one function x; for every i, x i belongs to s i and the projected ultrafilter tends to x i.",
+          "formalRefIds": [
+            "expr_coord_limits",
+            "expr_choice_point"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q6",
+          "statement": "The product neighbourhood and filter-order identities turn convergence in the product topology into convergence at every coordinate.",
+          "formalRefIds": [
+            "expr_choice_point",
+            "expr_thm"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q7",
+          "statement": "The boxes stand for coordinate views of one filter, not independent samples or trajectories.",
+          "formalRefIds": [
+            "expr_index_spaces",
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "The displayed coordinate panels are schematic: the index set can be empty, infinite, or uncountable.",
+        "Arrows indicate filter mapping and logical dependency, not paths of points or uniqueness of limits.",
+        "The alternative preimage argument explains preservation of ultrafilterhood; it is not an extra Lean proof step."
+      ],
+      "alternatives": [
+        {
+          "world": "A quantified dependency ledger",
+          "whenBetter": "For tracking binders and hypothesis scopes line by line.",
+          "tradeoff": "Less spatial intuition for projection."
+        },
+        {
+          "world": "Finite product of two compact intervals",
+          "whenBetter": "For a first concrete illustration of projections.",
+          "tradeoff": "A finite example cannot establish arbitrary products or explain the full role of choice."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The flow compresses the opening rewrite and leaves the set-containment justification and choice dependence too implicit.",
+        "revisionChanges": [],
+        "targetMisconception": "Coordinate witnesses automatically form a product point without a choice step."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tych-plan-1",
+      "proposalId": "tych-proposal-1",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "heading",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 24,
+          "y": 28,
+          "content": "Tychonoff: one ultrafilter, all coordinates",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "rewrite",
+          "tool": "region",
+          "proofRef": "expr_thm",
+          "shape": "rounded_rect",
+          "x": 20,
+          "y": 46,
+          "w": 760,
+          "h": 75,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "r1",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 32,
+          "y": 69,
+          "content": "Compactness: every ultrafilter containing the set has a limit in it",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "fbox",
+          "tool": "frame",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 20,
+          "y": 145,
+          "w": 210,
+          "h": 130,
+          "label": "Product ultrafilter f",
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "ftext",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 32,
+          "y": 196,
+          "content": "Product set belongs to f",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "arr1",
+          "tool": "arrow",
+          "proofRef": "expr_pushforward",
+          "x1": 235,
+          "y1": 205,
+          "x2": 285,
+          "y2": 205,
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "mapbox",
+          "tool": "frame",
+          "proofRef": "expr_pushforward",
+          "x": 290,
+          "y": 145,
+          "w": 210,
+          "h": 130,
+          "label": "At an arbitrary index i",
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "maptext",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 302,
+          "y": 192,
+          "content": "eval i maps f to X i",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "arr2",
+          "tool": "arrow",
+          "proofRef": "expr_coord_limits",
+          "x1": 505,
+          "y1": 205,
+          "x2": 555,
+          "y2": 205,
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "wbox",
+          "tool": "frame",
+          "proofRef": "expr_coord_limits",
+          "x": 560,
+          "y": 145,
+          "w": 220,
+          "h": 130,
+          "label": "Compactness of s i",
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "wtext",
+          "tool": "text",
+          "proofRef": "expr_coord_limits",
+          "x": 572,
+          "y": 192,
+          "content": "For every i, some limit lies in s i",
+          "size": 12,
+          "color": "#25343D"
+        },
+        {
+          "id": "choice",
+          "tool": "region",
+          "proofRef": "expr_choice_point",
+          "shape": "rounded_rect",
+          "x": 20,
+          "y": 305,
+          "w": 760,
+          "h": 95,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "ctext",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 32,
+          "y": 330,
+          "content": "choose: select x i for every i (Classical choice)",
+          "size": 14,
+          "color": "#25343D"
+        },
+        {
+          "id": "finish",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 32,
+          "y": 358,
+          "content": "x belongs to the product; all projections converge, hence f converges to x",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "note",
+          "tool": "text",
+          "proofRef": "expr_index_spaces",
+          "x": 24,
+          "y": 425,
+          "content": "One arbitrary i is shown; the index family may be infinite or empty.",
+          "size": 12,
+          "color": "#3D6273"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Translate",
+          "caption": "Compactness becomes an ultrafilter criterion; product convergence is coordinatewise.",
+          "eventRef": "ev_1_simp_rewrite",
+          "highlightIds": [
+            "rewrite",
+            "r1"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Fix f",
+          "caption": "Take an arbitrary ultrafilter containing the product set.",
+          "eventRef": "ev_2_intro",
+          "highlightIds": [
+            "fbox",
+            "ftext"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Project",
+          "caption": "For each i, the preimage of s i contains the product; compactness gives a coordinate limit.",
+          "eventRef": "ev_3_pushforward",
+          "highlightIds": [
+            "mapbox",
+            "wbox"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s4",
+          "title": "Choose",
+          "caption": "Select the coordinate witnesses simultaneously using choice.",
+          "eventRef": "ev_4_choose",
+          "highlightIds": [
+            "choice",
+            "ctext"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s5",
+          "title": "Assemble",
+          "caption": "The chosen function belongs to the product and converges coordinatewise, hence in the product topology.",
+          "eventRef": "ev_5_exact",
+          "highlightIds": [
+            "finish"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "p-containment",
+          "label": "Why does s i belong to the mapped ultrafilter?",
+          "kind": "choice",
+          "proofRef": "expr_pushforward",
+          "options": [
+            {
+              "label": "Its preimage contains the product set, which belongs to f.",
+              "proofRef": "expr_pushforward",
+              "operationIds": [
+                "mapbox"
+              ],
+              "feedback": "Correct: upward closure and the definition of map."
+            },
+            {
+              "label": "Every subset of X i belongs to the mapped ultrafilter.",
+              "proofRef": "expr_pushforward",
+              "operationIds": [
+                "mapbox"
+              ],
+              "feedback": "No: a proper ultrafilter does not contain every subset."
+            }
+          ]
+        },
+        {
+          "probeId": "p-choice",
+          "label": "What does choose add?",
+          "kind": "choice",
+          "proofRef": "expr_choice_point",
+          "options": [
+            {
+              "label": "A function selecting one witness for each index.",
+              "proofRef": "expr_choice_point",
+              "operationIds": [
+                "choice",
+                "ctext"
+              ],
+              "feedback": "Yes; the witnesses also carry their membership and convergence properties."
+            },
+            {
+              "label": "A proof that each s i has a unique limit.",
+              "proofRef": "expr_choice_point",
+              "operationIds": [
+                "wbox"
+              ],
+              "feedback": "No uniqueness is asserted or needed."
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "tych-request-1",
+        "proposalId": "tych-proposal-1",
+        "proofId": "tier3_tychonoff_ultrafilter",
+        "capabilityName": "quantifier_dependency_explorer",
+        "intendedOperation": "Interactively bind an arbitrary index and reveal the dependencies of its witness before assembling a choice function.",
+        "whyNeeded": "A scoped dependency interaction would make the change from per-index existence to simultaneous selection more explicit than fixed v1 annotations.",
+        "requiredMathChecks": [
+          "Maintain the order for every i there exists x.",
+          "Keep the arbitrary ultrafilter and compactness assumptions in scope.",
+          "Do not assert unique witnesses or a canonical selection."
+        ],
+        "fallbackUsed": "Static annotations, ordered steps and choice probe."
+      }
+    ]
+  },
+  "revisedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "proposalId": "tych-proposal-2",
+      "draftNumber": 2,
+      "learnerBrief": "Faculty mathematician familiar with compactness, new to filter machinery; ten-minute proof walkthrough.",
+      "world": "Coordinate projection and assembly workbench",
+      "medium": "Annotated proof flow with interactive checks",
+      "narrativeSummary": "Expand the opening translation, show the containment behind projection, and separate coordinate existence from choice and product convergence.",
+      "coreInsight": "The same arbitrary ultrafilter is viewed through every coordinate; choice assembles the resulting witnesses.",
+      "correspondence": [
+        {
+          "id": "c1",
+          "kind": "assumption",
+          "visualElement": "compact factor premise",
+          "formalRefId": "expr_compact_factors",
+          "scopeId": "scope_root",
+          "explanation": "Every factor subset is compact.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c2",
+          "kind": "object",
+          "visualElement": "product and ultrafilter",
+          "formalRefId": "expr_ultrafilter_f",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "An arbitrary product ultrafilter contains the product set.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c3",
+          "kind": "transformation",
+          "visualElement": "projection arrow",
+          "formalRefId": "expr_pushforward",
+          "scopeId": "scope_coord_i",
+          "explanation": "Map the ultrafilter along evaluation at an arbitrary i.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c4",
+          "kind": "construction",
+          "visualElement": "coordinate witness",
+          "formalRefId": "expr_coord_limits",
+          "scopeId": "scope_coord_i",
+          "explanation": "Compactness supplies a limit in s i for each i.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c5",
+          "kind": "composition",
+          "visualElement": "assembled point",
+          "formalRefId": "expr_choice_point",
+          "scopeId": "scope_chosen",
+          "explanation": "Choice assembles the coordinate witnesses into one function.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c6",
+          "kind": "object",
+          "visualElement": "schematic coordinate boxes",
+          "formalRefId": "expr_index_spaces",
+          "scopeId": "scope_root",
+          "explanation": "A few boxes suggest an arbitrary family; they are not an enumeration.",
+          "provenance": "intuition_analogy"
+        }
+      ],
+      "claims": [
+        {
+          "id": "q1",
+          "statement": "For every i, s i is compact; for every product ultrafilter f containing the product set, a product limit in that set must be found.",
+          "formalRefIds": [
+            "expr_compact_factors",
+            "expr_ultrafilter_f"
+          ],
+          "scopeId": "scope_ultrafilter",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q2",
+          "statement": "For arbitrary i, the inverse image of s i under evaluation contains the product set, so s i belongs to the mapped ultrafilter.",
+          "formalRefIds": [
+            "expr_ultrafilter_f",
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q3",
+          "statement": "The image of an ultrafilter under any function is an ultrafilter: for each target subset, either its preimage or its complement belongs to the original ultrafilter.",
+          "formalRefIds": [
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q4",
+          "statement": "For every i there exists a point in s i to which the i-th projection of f tends.",
+          "formalRefIds": [
+            "expr_coord_limits"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q5",
+          "statement": "Choice turns the family of existential witnesses into one function x; for every i, x i belongs to s i and the projected ultrafilter tends to x i.",
+          "formalRefIds": [
+            "expr_coord_limits",
+            "expr_choice_point"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q6",
+          "statement": "The product neighbourhood and filter-order identities turn convergence in the product topology into convergence at every coordinate.",
+          "formalRefIds": [
+            "expr_choice_point",
+            "expr_thm"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "q7",
+          "statement": "The boxes stand for coordinate views of one filter, not independent samples or trajectories.",
+          "formalRefIds": [
+            "expr_index_spaces",
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "The displayed coordinate panels are schematic: the index set can be empty, infinite, or uncountable.",
+        "Arrows indicate filter mapping and logical dependency, not paths of points or uniqueness of limits.",
+        "The alternative preimage argument explains preservation of ultrafilterhood; it is not an extra Lean proof step."
+      ],
+      "alternatives": [
+        {
+          "world": "A quantified dependency ledger",
+          "whenBetter": "For tracking binders and hypothesis scopes line by line.",
+          "tradeoff": "Less spatial intuition for projection."
+        },
+        {
+          "world": "Finite product of two compact intervals",
+          "whenBetter": "For a first concrete illustration of projections.",
+          "tradeoff": "A finite example cannot establish arbitrary products or explain the full role of choice."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The initial draft shows the proof order but hides why the mapped filter contains s i and does not spell out the three parts of simp or the source of the global selection.",
+        "revisionChanges": [
+          "Added an explicit translation strip for ultrafilter compactness, product neighbourhoods and coordinatewise order.",
+          "Added the preimage containment and a separate choice label; probes distinguish existence from simultaneous selection and test the containment."
+        ],
+        "targetMisconception": "For every i there exists a witness already means a chosen function without any choice principle."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tych-plan-2",
+      "proposalId": "tych-proposal-2",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "heading",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 24,
+          "y": 28,
+          "content": "Tychonoff: one ultrafilter, all coordinates",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "rewrite",
+          "tool": "region",
+          "proofRef": "expr_thm",
+          "shape": "rounded_rect",
+          "x": 20,
+          "y": 46,
+          "w": 760,
+          "h": 75,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "r1",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 32,
+          "y": 69,
+          "content": "Compactness: every ultrafilter containing the set has a limit in it",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "r2",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 32,
+          "y": 91,
+          "content": "Product neighbourhoods + filter order: convergence at every coordinate",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "fbox",
+          "tool": "frame",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 20,
+          "y": 145,
+          "w": 210,
+          "h": 130,
+          "label": "Product ultrafilter f",
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "ftext",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 32,
+          "y": 196,
+          "content": "Product set belongs to f",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "arr1",
+          "tool": "arrow",
+          "proofRef": "expr_pushforward",
+          "x1": 235,
+          "y1": 205,
+          "x2": 285,
+          "y2": 205,
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "mapbox",
+          "tool": "frame",
+          "proofRef": "expr_pushforward",
+          "x": 290,
+          "y": 145,
+          "w": 210,
+          "h": 130,
+          "label": "At an arbitrary index i",
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "maptext",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 302,
+          "y": 192,
+          "content": "eval i maps f to X i",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "contain",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 302,
+          "y": 218,
+          "content": "Product subset of eval i??(s i)",
+          "size": 12,
+          "color": "#25343D"
+        },
+        {
+          "id": "arr2",
+          "tool": "arrow",
+          "proofRef": "expr_coord_limits",
+          "x1": 505,
+          "y1": 205,
+          "x2": 555,
+          "y2": 205,
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "wbox",
+          "tool": "frame",
+          "proofRef": "expr_coord_limits",
+          "x": 560,
+          "y": 145,
+          "w": 220,
+          "h": 130,
+          "label": "Compactness of s i",
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "wtext",
+          "tool": "text",
+          "proofRef": "expr_coord_limits",
+          "x": 572,
+          "y": 192,
+          "content": "For every i, some limit lies in s i",
+          "size": 12,
+          "color": "#25343D"
+        },
+        {
+          "id": "choice",
+          "tool": "region",
+          "proofRef": "expr_choice_point",
+          "shape": "rounded_rect",
+          "x": 20,
+          "y": 305,
+          "w": 760,
+          "h": 95,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "ctext",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 32,
+          "y": 330,
+          "content": "choose: select x i for every i (Classical choice)",
+          "size": 14,
+          "color": "#25343D"
+        },
+        {
+          "id": "finish",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 32,
+          "y": 358,
+          "content": "x belongs to the product; all projections converge, hence f converges to x",
+          "size": 13,
+          "color": "#25343D"
+        },
+        {
+          "id": "note",
+          "tool": "text",
+          "proofRef": "expr_index_spaces",
+          "x": 24,
+          "y": 425,
+          "content": "One arbitrary i is shown; the index family may be infinite or empty.",
+          "size": 12,
+          "color": "#3D6273"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Translate",
+          "caption": "Compactness becomes an ultrafilter criterion; product convergence is coordinatewise.",
+          "eventRef": "ev_1_simp_rewrite",
+          "highlightIds": [
+            "rewrite",
+            "r1",
+            "r2"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "r2",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "contain",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Fix f",
+          "caption": "Take an arbitrary ultrafilter containing the product set.",
+          "eventRef": "ev_2_intro",
+          "highlightIds": [
+            "fbox",
+            "ftext"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "r2",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "contain",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Project",
+          "caption": "For each i, the preimage of s i contains the product; compactness gives a coordinate limit.",
+          "eventRef": "ev_3_pushforward",
+          "highlightIds": [
+            "mapbox",
+            "wbox",
+            "contain"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "r2",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "contain",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s4",
+          "title": "Choose",
+          "caption": "Select the coordinate witnesses simultaneously using choice.",
+          "eventRef": "ev_4_choose",
+          "highlightIds": [
+            "choice",
+            "ctext"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "r2",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "contain",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s5",
+          "title": "Assemble",
+          "caption": "The chosen function belongs to the product and converges coordinatewise, hence in the product topology.",
+          "eventRef": "ev_5_exact",
+          "highlightIds": [
+            "finish"
+          ],
+          "visibleIds": [
+            "heading",
+            "rewrite",
+            "r1",
+            "r2",
+            "fbox",
+            "ftext",
+            "arr1",
+            "mapbox",
+            "maptext",
+            "contain",
+            "arr2",
+            "wbox",
+            "wtext",
+            "choice",
+            "ctext",
+            "finish",
+            "note"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "p-containment",
+          "label": "Why does s i belong to the mapped ultrafilter?",
+          "kind": "choice",
+          "proofRef": "expr_pushforward",
+          "options": [
+            {
+              "label": "Its preimage contains the product set, which belongs to f.",
+              "proofRef": "expr_pushforward",
+              "operationIds": [
+                "mapbox",
+                "contain"
+              ],
+              "feedback": "Correct: upward closure and the definition of map."
+            },
+            {
+              "label": "Every subset of X i belongs to the mapped ultrafilter.",
+              "proofRef": "expr_pushforward",
+              "operationIds": [
+                "mapbox"
+              ],
+              "feedback": "No: a proper ultrafilter does not contain every subset."
+            }
+          ]
+        },
+        {
+          "probeId": "p-choice",
+          "label": "What does choose add?",
+          "kind": "choice",
+          "proofRef": "expr_choice_point",
+          "options": [
+            {
+              "label": "A function selecting one witness for each index.",
+              "proofRef": "expr_choice_point",
+              "operationIds": [
+                "choice",
+                "ctext"
+              ],
+              "feedback": "Yes; the witnesses also carry their membership and convergence properties."
+            },
+            {
+              "label": "A proof that each s i has a unique limit.",
+              "proofRef": "expr_choice_point",
+              "operationIds": [
+                "wbox"
+              ],
+              "feedback": "No uniqueness is asserted or needed."
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "tych-request-2",
+        "proposalId": "tych-proposal-2",
+        "proofId": "tier3_tychonoff_ultrafilter",
+        "capabilityName": "quantifier_dependency_explorer",
+        "intendedOperation": "Interactively bind an arbitrary index and reveal the dependencies of its witness before assembling a choice function.",
+        "whyNeeded": "A scoped dependency interaction would make the change from per-index existence to simultaneous selection more explicit than fixed v1 annotations.",
+        "requiredMathChecks": [
+          "Maintain the order for every i there exists x.",
+          "Keep the arbitrary ultrafilter and compactness assumptions in scope.",
+          "Do not assert unique witnesses or a canonical selection."
+        ],
+        "fallbackUsed": "Static annotations, ordered steps and choice probe."
+      }
+    ]
+  }
+}

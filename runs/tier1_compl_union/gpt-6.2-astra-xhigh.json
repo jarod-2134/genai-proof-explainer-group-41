@@ -1,0 +1,1210 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "tier1_compl_union__gpt-6.2-astra-xhigh",
+  "proofId": "tier1_compl_union",
+  "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+  "modelId": "gpt-6.2-astra",
+  "reasoningEffort": "xhigh",
+  "generatedAt": "2026-12-05T16:43:34Z",
+  "initialDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "draftNumber": 1,
+      "proposalId": "tier1_compl_union_catalog_1",
+      "learnerBrief": "A first-year student has five minutes, knows Venn diagrams and AND/OR/NOT, and wants to read the one-word Lean proof.",
+      "world": "Two subject indexes in one library catalogue",
+      "medium": "Stepped catalogue worksheet with selectable membership examples",
+      "correspondence": [
+        {
+          "id": "collection",
+          "kind": "object",
+          "visualElement": "Catalogue boundary",
+          "formalRefId": "expr_alpha",
+          "scopeId": "scope_root",
+          "explanation": "The catalogue stands for the ambient type. Every complement is taken within that same collection.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "first_index",
+          "kind": "object",
+          "visualElement": "Index s",
+          "formalRefId": "expr_s",
+          "scopeId": "scope_root",
+          "explanation": "Books listed under the first subject represent members of the arbitrary set s.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "second_index",
+          "kind": "object",
+          "visualElement": "Index t",
+          "formalRefId": "expr_t",
+          "scopeId": "scope_root",
+          "explanation": "The second subject has its own list; the lists may overlap or be empty.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "entry",
+          "kind": "assumption",
+          "visualElement": "A catalogue entry x",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "In the elementwise reading, consider an arbitrary x of type α.",
+          "provenance": "alternative_argument"
+        },
+        {
+          "id": "query_a",
+          "kind": "transformation",
+          "visualElement": "Exclude either listing",
+          "formalRefId": "expr_lhs",
+          "scopeId": "scope_elem",
+          "explanation": "A record passes the first query exactly when neither index lists it.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "query_b",
+          "kind": "composition",
+          "visualElement": "Combine two exclusions",
+          "formalRefId": "expr_rhs",
+          "scopeId": "scope_elem",
+          "explanation": "A record passes the second query when it is absent from s and absent from t.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "source",
+          "kind": "transformation",
+          "visualElement": "Lean proof line",
+          "formalRefId": "ev_2_compl_sup",
+          "scopeId": "scope_elem",
+          "explanation": "The body invokes compl_sup for the Boolean algebra of sets.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "sample",
+          "kind": "branch",
+          "visualElement": "An unlisted book",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "Suppose this entry appears in neither index. It passes both queries.",
+          "provenance": "illustrative_instance"
+        }
+      ],
+      "claims": [
+        {
+          "id": "law",
+          "statement": "For any type α and all s, t : Set α, (s ∪ t)ᶜ = sᶜ ∩ tᶜ.",
+          "formalRefIds": [
+            "expr_alpha",
+            "expr_s",
+            "expr_t",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "catalogue",
+          "statement": "Think of complement as looking only among entries in the current catalogue.",
+          "formalRefIds": [
+            "expr_alpha",
+            "expr_lhs",
+            "expr_rhs"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "membership",
+          "statement": "For each x : α, ruling out membership in the union rules out each membership separately. Conversely, if each is ruled out, either way of belonging to the union gives a contradiction.",
+          "formalRefIds": [
+            "hyp_x",
+            "expr_lhs",
+            "expr_rhs",
+            "ev_2_compl_sup"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "ext",
+          "statement": "Since membership agrees for every x : α, set extensionality gives the claimed equality.",
+          "formalRefIds": [
+            "expr_lhs",
+            "expr_rhs",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "library",
+          "statement": "The source applies compl_sup directly: supremum is union and infimum is intersection in the Boolean algebra of sets.",
+          "formalRefIds": [
+            "ev_2_compl_sup",
+            "expr_lhs",
+            "expr_rhs"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "sample",
+          "statement": "If an entry is absent from each index, both queries keep it.",
+          "formalRefIds": [
+            "hyp_x",
+            "expr_lhs",
+            "expr_rhs"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "An actual library is finite and searchable. The theorem assumes neither finiteness nor a decision procedure for membership.",
+        "The two indexes may have any relationship. No sample catalogue establishes the equality for all sets.",
+        "The elementwise argument explains the compressed step. The pinned source contains only compl_sup as its proof body; the record supplies no live tactic trace."
+      ],
+      "alternatives": [
+        {
+          "world": "Overlapping circles inside a rectangle",
+          "whenBetter": "When the first question is where the complement lives.",
+          "tradeoff": "A fixed drawing may suggest both sets and their overlap must be inhabited."
+        },
+        {
+          "world": "Boolean algebra rewrite on a blackboard",
+          "whenBetter": "When the learner knows joins and meets and wants to recognize the library lemma.",
+          "tradeoff": "The notation hides what the equality says about an individual element."
+        }
+      ],
+      "narrativeSummary": "Start with two indexes on one collection. Run two catalogue queries on a book listed in neither index, then read the Boolean algebra lemma that Lean uses.",
+      "coreInsight": "Rejecting every book listed under either subject keeps exactly the books missing from both lists.",
+      "selfAssessment": {
+        "critique": "The worked entry shows agreement on an accepted book. A learner could still think that missing from just one index suffices.",
+        "revisionChanges": [],
+        "targetMisconception": "Reading “outside both” as “outside at least one”."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "planId": "tier1_compl_union_catalog_1_plan",
+      "proposalId": "tier1_compl_union_catalog_1",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "catalog",
+          "tool": "frame",
+          "proofRef": "expr_alpha",
+          "x": 20,
+          "y": 16,
+          "w": 760,
+          "h": 308,
+          "label": "Catalogue α",
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "heading",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 46,
+          "y": 87,
+          "content": "Which entries survive each query?",
+          "size": 24,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "left",
+          "tool": "frame",
+          "proofRef": "expr_lhs",
+          "x": 44,
+          "y": 110,
+          "w": 342,
+          "h": 132,
+          "label": "Query A",
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "right",
+          "tool": "frame",
+          "proofRef": "expr_rhs",
+          "x": 414,
+          "y": 110,
+          "w": 342,
+          "h": 132,
+          "label": "Query B",
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "a",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 63,
+          "y": 175,
+          "content": "Exclude the union of the indexes.",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "af",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 63,
+          "y": 214,
+          "content": "(s ∪ t)ᶜ",
+          "size": 20,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "b",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 433,
+          "y": 175,
+          "content": "Require absence from each index.",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "bf",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 433,
+          "y": 214,
+          "content": "sᶜ ∩ tᶜ",
+          "size": 20,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "sample",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 47,
+          "y": 286,
+          "content": "Example: a book listed in neither index survives A and B.",
+          "size": 18,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "source",
+          "tool": "frame",
+          "proofRef": "ev_2_compl_sup",
+          "x": 20,
+          "y": 342,
+          "w": 760,
+          "h": 80,
+          "label": "Lean source",
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "lemma",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 46,
+          "y": 401,
+          "content": "compl_sup     ·     complement of a join = meet of the complements",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "declare",
+          "title": "Fix one catalogue",
+          "caption": "Both indexes are subsets of the same α. The theorem compares two subsets of that catalogue.",
+          "eventRef": "ev_1_decl",
+          "highlightIds": [
+            "catalog",
+            "af",
+            "bf"
+          ],
+          "visibleIds": [
+            "catalog",
+            "heading",
+            "left",
+            "right",
+            "a",
+            "af",
+            "b",
+            "bf"
+          ]
+        },
+        {
+          "stepId": "example",
+          "title": "Try an unlisted entry",
+          "caption": "In this example neither index lists the entry, so both queries keep it.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "sample"
+          ],
+          "visibleIds": [
+            "catalog",
+            "heading",
+            "left",
+            "right",
+            "a",
+            "af",
+            "b",
+            "bf",
+            "sample"
+          ]
+        },
+        {
+          "stepId": "delegate",
+          "title": "Read the Lean body",
+          "caption": "Sets form a Boolean algebra. In this instance join is union, meet is intersection, and compl_sup supplies the equality.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "lemma"
+          ],
+          "visibleIds": [
+            "catalog",
+            "heading",
+            "left",
+            "right",
+            "a",
+            "af",
+            "b",
+            "bf",
+            "sample",
+            "source",
+            "lemma"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "inspect",
+          "label": "Inspect a query",
+          "kind": "choice",
+          "proofRef": "expr_thm",
+          "proofRefs": [
+            "expr_thm"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "optionId": "a",
+              "label": "Exclude the union",
+              "caption": "A single listing suffices to exclude a book.",
+              "feedback": "A single listing suffices to exclude a book.",
+              "proofRef": "expr_lhs",
+              "proofRefs": [
+                "expr_lhs"
+              ],
+              "highlightIds": [
+                "a",
+                "af"
+              ]
+            },
+            {
+              "id": "b",
+              "optionId": "b",
+              "label": "Intersect complements",
+              "caption": "Each absence condition must hold.",
+              "feedback": "Each absence condition must hold.",
+              "proofRef": "expr_rhs",
+              "proofRefs": [
+                "expr_rhs"
+              ],
+              "highlightIds": [
+                "b",
+                "bf"
+              ]
+            }
+          ]
+        },
+        {
+          "probeId": "reading",
+          "label": "Inspect the evidence",
+          "kind": "choice",
+          "proofRef": "ev_2_compl_sup",
+          "proofRefs": [
+            "ev_2_compl_sup"
+          ],
+          "options": [
+            {
+              "id": "sample",
+              "optionId": "sample",
+              "label": "Worked entry",
+              "caption": "This is one possible membership pattern.",
+              "feedback": "This is one possible membership pattern.",
+              "proofRef": "hyp_x",
+              "proofRefs": [
+                "hyp_x"
+              ],
+              "highlightIds": [
+                "sample"
+              ]
+            },
+            {
+              "id": "lemma",
+              "optionId": "lemma",
+              "label": "Source",
+              "caption": "The body uses the general lemma compl_sup.",
+              "feedback": "The body uses the general lemma compl_sup.",
+              "proofRef": "ev_2_compl_sup",
+              "proofRefs": [
+                "ev_2_compl_sup"
+              ],
+              "highlightIds": [
+                "lemma"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": []
+  },
+  "revisedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "draftNumber": 2,
+      "proposalId": "tier1_compl_union_catalog_2",
+      "learnerBrief": "A first-year student has five minutes, knows Venn diagrams and AND/OR/NOT, and wants to read the one-word Lean proof.",
+      "world": "Two subject indexes in one library catalogue",
+      "medium": "Catalogue worksheet with two aligned query results for each membership pattern",
+      "correspondence": [
+        {
+          "id": "collection",
+          "kind": "object",
+          "visualElement": "Catalogue boundary",
+          "formalRefId": "expr_alpha",
+          "scopeId": "scope_root",
+          "explanation": "The catalogue stands for the ambient type. Every complement is taken within that same collection.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "first_index",
+          "kind": "object",
+          "visualElement": "Index s",
+          "formalRefId": "expr_s",
+          "scopeId": "scope_root",
+          "explanation": "Books listed under the first subject represent members of the arbitrary set s.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "second_index",
+          "kind": "object",
+          "visualElement": "Index t",
+          "formalRefId": "expr_t",
+          "scopeId": "scope_root",
+          "explanation": "The second subject has its own list; the lists may overlap or be empty.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "entry",
+          "kind": "assumption",
+          "visualElement": "A catalogue entry x",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "In the elementwise reading, consider an arbitrary x of type α.",
+          "provenance": "alternative_argument"
+        },
+        {
+          "id": "query_a",
+          "kind": "transformation",
+          "visualElement": "Exclude either listing",
+          "formalRefId": "expr_lhs",
+          "scopeId": "scope_elem",
+          "explanation": "A record passes the first query exactly when neither index lists it.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "query_b",
+          "kind": "composition",
+          "visualElement": "Combine two exclusions",
+          "formalRefId": "expr_rhs",
+          "scopeId": "scope_elem",
+          "explanation": "A record passes the second query when it is absent from s and absent from t.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "source",
+          "kind": "transformation",
+          "visualElement": "Lean proof line",
+          "formalRefId": "ev_2_compl_sup",
+          "scopeId": "scope_elem",
+          "explanation": "The body invokes compl_sup for the Boolean algebra of sets.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "rows",
+          "kind": "branch",
+          "visualElement": "Four possible index records",
+          "formalRefId": "hyp_x",
+          "scopeId": "scope_elem",
+          "explanation": "Each row is a conditional membership pattern for the same arbitrary x. A given catalogue need not realize every row.",
+          "provenance": "illustrative_instance"
+        }
+      ],
+      "claims": [
+        {
+          "id": "law",
+          "statement": "For any type α and all s, t : Set α, (s ∪ t)ᶜ = sᶜ ∩ tᶜ.",
+          "formalRefIds": [
+            "expr_alpha",
+            "expr_s",
+            "expr_t",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "catalogue",
+          "statement": "Think of complement as looking only among entries in the current catalogue.",
+          "formalRefIds": [
+            "expr_alpha",
+            "expr_lhs",
+            "expr_rhs"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "membership",
+          "statement": "For each x : α, ruling out membership in the union rules out each membership separately. Conversely, if each is ruled out, either way of belonging to the union gives a contradiction.",
+          "formalRefIds": [
+            "hyp_x",
+            "expr_lhs",
+            "expr_rhs",
+            "ev_2_compl_sup"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "ext",
+          "statement": "Since membership agrees for every x : α, set extensionality gives the claimed equality.",
+          "formalRefIds": [
+            "expr_lhs",
+            "expr_rhs",
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "library",
+          "statement": "The source applies compl_sup directly: supremum is union and infimum is intersection in the Boolean algebra of sets.",
+          "formalRefIds": [
+            "ev_2_compl_sup",
+            "expr_lhs",
+            "expr_rhs"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "one_sided",
+          "statement": "If x is listed in s alone, its absence from t passes only one of the two absence tests. Both queries reject it.",
+          "formalRefIds": [
+            "hyp_x",
+            "expr_s",
+            "expr_t",
+            "expr_lhs",
+            "expr_rhs"
+          ],
+          "scopeId": "scope_elem",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "An actual library is finite and searchable. The theorem assumes neither finiteness nor a decision procedure for membership.",
+        "The two indexes may have any relationship. No sample catalogue establishes the equality for all sets.",
+        "The elementwise argument explains the compressed step. The pinned source contains only compl_sup as its proof body; the record supplies no live tactic trace."
+      ],
+      "alternatives": [
+        {
+          "world": "Overlapping circles inside a rectangle",
+          "whenBetter": "When the first question is where the complement lives.",
+          "tradeoff": "A fixed drawing may suggest both sets and their overlap must be inhabited."
+        },
+        {
+          "world": "Boolean algebra rewrite on a blackboard",
+          "whenBetter": "When the learner knows joins and meets and wants to recognize the library lemma.",
+          "tradeoff": "The notation hides what the equality says about an individual element."
+        }
+      ],
+      "narrativeSummary": "Ask whether a book listed only in s survives. It is missing from t, yet the union contains it, so both queries reject it. Compare all four possible listing patterns for the same entry. Then return to the source line and identify the set operations in compl_sup.",
+      "coreInsight": "One listing is enough to put x in the union. To stay outside that union, x must be missing from each index. This is exactly the membership test for the intersection of the complements.",
+      "selfAssessment": {
+        "critique": "The first draft worked through only the entry both queries keep. That example also passes the incorrect rule “missing from at least one index”, so it cannot distinguish the two readings. The revised worksheet illustrates four patterns; the general justification still comes from the membership equivalence or the cited lemma.",
+        "revisionChanges": [
+          "Replace the single positive example with aligned outcomes for neither, s only, t only and both.",
+          "Use the s-only row to distinguish AND from OR, and the both row to show that union is inclusive.",
+          "Give the pointwise argument and the one-word source proof separate walkthrough steps."
+        ],
+        "targetMisconception": "Confusing absence from at least one index with absence from each index."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "proofId": "tier1_compl_union",
+      "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+      "planId": "tier1_compl_union_catalog_2_plan",
+      "proposalId": "tier1_compl_union_catalog_2",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "catalog",
+          "tool": "frame",
+          "proofRef": "expr_alpha",
+          "x": 16,
+          "y": 12,
+          "w": 768,
+          "h": 317,
+          "label": "One catalogue α   ·   both indexes refer to this collection",
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "law",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 76,
+          "content": "(s ∪ t)ᶜ  =  sᶜ ∩ tᶜ",
+          "size": 24,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "cases",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 40,
+          "y": 122,
+          "content": "Listings of x",
+          "size": 17,
+          "color": "#25343D",
+          "weight": "bold"
+        },
+        {
+          "id": "a",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 282,
+          "y": 122,
+          "content": "Outside the union?",
+          "size": 17,
+          "color": "#25343D",
+          "weight": "bold"
+        },
+        {
+          "id": "b",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 520,
+          "y": 122,
+          "content": "Absent from each?",
+          "size": 17,
+          "color": "#25343D",
+          "weight": "bold"
+        },
+        {
+          "id": "neither",
+          "tool": "region",
+          "proofRef": "hyp_x",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 139,
+          "w": 736,
+          "h": 35,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "neither_name",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 43,
+          "y": 162,
+          "content": "Neither index",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "neither_a",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 282,
+          "y": 162,
+          "content": "Yes",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "neither_b",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 520,
+          "y": 162,
+          "content": "Yes",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "s_only",
+          "tool": "region",
+          "proofRef": "hyp_x",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 181,
+          "w": 736,
+          "h": 35,
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "s_only_name",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 43,
+          "y": 204,
+          "content": "s only",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "s_only_a",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 282,
+          "y": 204,
+          "content": "No  ·  listed in s",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "s_only_b",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 520,
+          "y": 204,
+          "content": "No  ·  fails s test",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "t_only",
+          "tool": "region",
+          "proofRef": "hyp_x",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 223,
+          "w": 736,
+          "h": 35,
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "t_only_name",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 43,
+          "y": 246,
+          "content": "t only",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "t_only_a",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 282,
+          "y": 246,
+          "content": "No  ·  listed in t",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "t_only_b",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 520,
+          "y": 246,
+          "content": "No  ·  fails t test",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "both",
+          "tool": "region",
+          "proofRef": "hyp_x",
+          "shape": "rounded_rect",
+          "x": 32,
+          "y": 265,
+          "w": 736,
+          "h": 35,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "both_name",
+          "tool": "text",
+          "proofRef": "hyp_x",
+          "x": 43,
+          "y": 288,
+          "content": "Both indexes",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "both_a",
+          "tool": "text",
+          "proofRef": "expr_lhs",
+          "x": 282,
+          "y": 288,
+          "content": "No  ·  listed in both",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "both_b",
+          "tool": "text",
+          "proofRef": "expr_rhs",
+          "x": 520,
+          "y": 288,
+          "content": "No  ·  fails both tests",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        },
+        {
+          "id": "source",
+          "tool": "frame",
+          "proofRef": "ev_2_compl_sup",
+          "x": 16,
+          "y": 342,
+          "w": 768,
+          "h": 83,
+          "label": "Lean source   ·   the entire proof body",
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "lemma",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 40,
+          "y": 405,
+          "content": "compl_sup",
+          "size": 21,
+          "color": "#B85A3A",
+          "weight": "bold"
+        },
+        {
+          "id": "dictionary",
+          "tool": "text",
+          "proofRef": "ev_2_compl_sup",
+          "x": 224,
+          "y": 403,
+          "content": "On sets, join means union and meet means intersection.",
+          "size": 16,
+          "color": "#25343D",
+          "weight": "normal"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "declare",
+          "title": "Fix the universe",
+          "caption": "Choose any type α and two sets s and t of its elements. Both complements range over α. The displayed equality compares whole sets.",
+          "eventRef": "ev_1_decl",
+          "highlightIds": [
+            "catalog",
+            "law"
+          ],
+          "visibleIds": [
+            "catalog",
+            "law"
+          ]
+        },
+        {
+          "stepId": "test",
+          "title": "What if only s lists x?",
+          "caption": "In this illustrative row, missing from t is insufficient. Membership in s puts x in the union and makes the first of the two absence tests fail.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "s_only",
+            "s_only_name",
+            "s_only_a",
+            "s_only_b"
+          ],
+          "visibleIds": [
+            "catalog",
+            "law",
+            "cases",
+            "a",
+            "b",
+            "neither",
+            "neither_name",
+            "neither_a",
+            "neither_b",
+            "s_only",
+            "s_only_name",
+            "s_only_a",
+            "s_only_b",
+            "t_only",
+            "t_only_name",
+            "t_only_a",
+            "t_only_b",
+            "both",
+            "both_name",
+            "both_a",
+            "both_b"
+          ]
+        },
+        {
+          "stepId": "reason",
+          "title": "Read the equality pointwise",
+          "caption": "For arbitrary x : α, ruling out the union rules out s and rules out t, since either membership would put x in the union. Conversely, these two exclusions rule out either way into the union. Membership therefore agrees for every x, giving equality by extensionality. This is an explanatory argument.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "a",
+            "b",
+            "neither_a",
+            "neither_b"
+          ],
+          "visibleIds": [
+            "catalog",
+            "law",
+            "cases",
+            "a",
+            "b",
+            "neither",
+            "neither_name",
+            "neither_a",
+            "neither_b",
+            "s_only",
+            "s_only_name",
+            "s_only_a",
+            "s_only_b",
+            "t_only",
+            "t_only_name",
+            "t_only_a",
+            "t_only_b",
+            "both",
+            "both_name",
+            "both_a",
+            "both_b"
+          ]
+        },
+        {
+          "stepId": "delegate",
+          "title": "Why one word suffices",
+          "caption": "The actual body is compl_sup. Lean uses the Boolean algebra instance on Set α, so the lemma already has the required equality. The rows illustrate its meaning.",
+          "eventRef": "ev_2_compl_sup",
+          "highlightIds": [
+            "lemma",
+            "dictionary"
+          ],
+          "visibleIds": [
+            "catalog",
+            "law",
+            "cases",
+            "a",
+            "b",
+            "neither",
+            "neither_name",
+            "neither_a",
+            "neither_b",
+            "s_only",
+            "s_only_name",
+            "s_only_a",
+            "s_only_b",
+            "t_only",
+            "t_only_name",
+            "t_only_a",
+            "t_only_b",
+            "both",
+            "both_name",
+            "both_a",
+            "both_b",
+            "source",
+            "lemma",
+            "dictionary"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "pattern",
+          "label": "Which indexes list the entry?",
+          "kind": "choice",
+          "proofRef": "ev_2_compl_sup",
+          "proofRefs": [
+            "ev_2_compl_sup"
+          ],
+          "options": [
+            {
+              "id": "neither",
+              "optionId": "neither",
+              "label": "Neither",
+              "caption": "Both queries keep this entry because both memberships are absent.",
+              "feedback": "Both queries keep this entry because both memberships are absent.",
+              "proofRef": "hyp_x",
+              "proofRefs": [
+                "hyp_x"
+              ],
+              "highlightIds": [
+                "neither",
+                "neither_name",
+                "neither_a",
+                "neither_b"
+              ]
+            },
+            {
+              "id": "s_only",
+              "optionId": "s_only",
+              "label": "Only s",
+              "caption": "Missing from t alone leaves x inside the union.",
+              "feedback": "Missing from t alone leaves x inside the union.",
+              "proofRef": "expr_lhs",
+              "proofRefs": [
+                "expr_lhs"
+              ],
+              "highlightIds": [
+                "s_only",
+                "s_only_name",
+                "s_only_a",
+                "s_only_b"
+              ]
+            },
+            {
+              "id": "t_only",
+              "optionId": "t_only",
+              "label": "Only t",
+              "caption": "Missing from s alone leaves x inside the union.",
+              "feedback": "Missing from s alone leaves x inside the union.",
+              "proofRef": "expr_rhs",
+              "proofRefs": [
+                "expr_rhs"
+              ],
+              "highlightIds": [
+                "t_only",
+                "t_only_name",
+                "t_only_a",
+                "t_only_b"
+              ]
+            },
+            {
+              "id": "both",
+              "optionId": "both",
+              "label": "Both",
+              "caption": "Union uses inclusive OR: an entry in both indexes is in the union.",
+              "feedback": "Union uses inclusive OR: an entry in both indexes is in the union.",
+              "proofRef": "expr_lhs",
+              "proofRefs": [
+                "expr_lhs"
+              ],
+              "highlightIds": [
+                "both",
+                "both_name",
+                "both_a",
+                "both_b"
+              ]
+            }
+          ]
+        },
+        {
+          "probeId": "evidence",
+          "label": "Where does the equality come from?",
+          "kind": "choice",
+          "proofRef": "expr_thm",
+          "proofRefs": [
+            "expr_thm"
+          ],
+          "options": [
+            {
+              "id": "pointwise",
+              "optionId": "pointwise",
+              "label": "Explain membership",
+              "caption": "One can compare membership for arbitrary x. Each result column answers the same question.",
+              "feedback": "One can compare membership for arbitrary x. Each result column answers the same question.",
+              "proofRef": "hyp_x",
+              "proofRefs": [
+                "hyp_x"
+              ],
+              "highlightIds": [
+                "a",
+                "b",
+                "s_only_a",
+                "s_only_b"
+              ]
+            },
+            {
+              "id": "source",
+              "optionId": "source",
+              "label": "Read the Lean proof",
+              "caption": "The pinned theorem applies compl_sup directly to the set operations.",
+              "feedback": "The pinned theorem applies compl_sup directly to the set operations.",
+              "proofRef": "ev_2_compl_sup",
+              "proofRefs": [
+                "ev_2_compl_sup"
+              ],
+              "highlightIds": [
+                "source",
+                "lemma",
+                "dictionary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": []
+  }
+}

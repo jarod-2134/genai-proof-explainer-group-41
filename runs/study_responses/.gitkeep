@@ -1,0 +1,1 @@
+# Keeps study_responses/ in Git while anonymized participant *.json files remain gitignored.

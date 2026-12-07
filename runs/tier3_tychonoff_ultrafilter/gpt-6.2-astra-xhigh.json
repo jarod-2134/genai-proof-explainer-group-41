@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh",
+  "proofId": "tier3_tychonoff_ultrafilter",
+  "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+  "modelId": "gpt-6.2-astra",
+  "reasoningEffort": "xhigh",
+  "generatedAt": "2026-12-05T16:44:00.022Z",
+  "initialDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "proposalId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft1",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "draftNumber": 1,
+      "learnerBrief": "A researcher who knows open-cover compactness has ten minutes to read the nine Lean lines and identify the map, the containment argument, and the use of choice.",
+      "world": "A two-sided query ledger",
+      "medium": "An annotated ledger of set-membership questions with a five-step walkthrough and paired inspection prompts.",
+      "narrativeSummary": "Write P for the set of tuples satisfying every coordinate constraint. Start with an arbitrary ultrafilter f containing P. Each coordinate has a ledger of questions “Does A belong to the projected ultrafilter?” The answer comes from asking f about the preimage of A. Factor compactness then supplies a possible limit at each index. Choice binds these witnesses into a function whose two recorded properties close the rewritten goal.",
+      "coreInsight": "Every coordinate consults the same f. This makes the selected coordinate limits compatible with convergence in the product topology, even when individual limits are nonunique.",
+      "correspondence": [
+        {
+          "id": "ambient",
+          "kind": "object",
+          "visualElement": "Index on a ledger entry",
+          "formalRefId": "expr_index_spaces",
+          "scopeId": "scope_root",
+          "explanation": "An entry stands for any i : ι, with its own space X i.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "query",
+          "kind": "object",
+          "visualElement": "A ledger answering yes or no",
+          "formalRefId": "expr_ultrafilter_f",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "A yes represents membership in f. The record is a metaphor for a mathematical predicate, not a way to compute arbitrary membership.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "input",
+          "kind": "assumption",
+          "visualElement": "Product entry P ∈ f",
+          "formalRefId": "expr_ultrafilter_f",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "The ultrafilter on the ambient product contains the constrained product P.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "project",
+          "kind": "transformation",
+          "visualElement": "Read a coordinate entry through its preimage",
+          "formalRefId": "expr_pushforward",
+          "scopeId": "scope_coord_i",
+          "explanation": "A belongs to map (eval i) f exactly when its evaluation preimage belongs to f.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "local",
+          "kind": "construction",
+          "visualElement": "Possible witness in the coordinate entry",
+          "formalRefId": "expr_coord_limits",
+          "scopeId": "scope_coord_i",
+          "explanation": "Use compactness of s i on this particular projected ultrafilter to obtain a member and convergence to it.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "select",
+          "kind": "construction",
+          "visualElement": "Chosen column x",
+          "formalRefId": "expr_choice_point",
+          "scopeId": "scope_chosen",
+          "explanation": "Classical choice selects a function i ↦ x i with both properties at every index.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "finish",
+          "kind": "composition",
+          "visualElement": "Two readings of hx",
+          "formalRefId": "expr_choice_point",
+          "scopeId": "scope_chosen",
+          "explanation": "Read the left conjunct for membership in P and the right conjunct for every projected convergence test.",
+          "provenance": "source_derived"
+        }
+      ],
+      "claims": [
+        {
+          "id": "rewrite",
+          "statement": "The compactness criterion asks for a limit in the set for each ultrafilter containing it. le_principal_iff turns the principal-filter bound into set membership. nhds_pi expresses product neighborhoods via coordinate filters and le_pi splits the convergence bound into one Tendsto goal for every i.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_compact_factors",
+            "expr_product_set"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "intro",
+          "statement": "Fix h, then an arbitrary product ultrafilter f and a proof that P ∈ f. The required limit may depend on f.",
+          "formalRefIds": [
+            "expr_compact_factors",
+            "expr_ultrafilter_f"
+          ],
+          "scopeId": "scope_ultrafilter",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "maximal",
+          "statement": "For every A ⊆ X i, inverse image commutes with complement. Since f contains exactly one of the preimages of A and its complement, its map contains exactly one of A and its complement. This explains the ultrafilter type of f.map; Lean uses the existing operation.",
+          "formalRefIds": [
+            "expr_pushforward",
+            "expr_ultrafilter_f"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "contain",
+          "statement": "For fixed arbitrary i, P ⊆ evalᵢ⁻¹(s i) since a tuple satisfying every constraint satisfies the ith. Upward closure from hfs and mem_map therefore give s i ∈ f.map (eval i). Applying h i yields a limit in s i.",
+          "formalRefIds": [
+            "expr_product_set",
+            "expr_ultrafilter_f",
+            "expr_pushforward",
+            "expr_coord_limits"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "select",
+          "statement": "For the fixed f, choose takes (∀ i, ∃ a, a ∈ s i ∧ Tendsto (eval i) f (𝓝 a)) to a single dependent function x and a certificate hx for every i.",
+          "formalRefIds": [
+            "expr_coord_limits",
+            "expr_choice_point"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "close",
+          "statement": "The same x works in both fields. The left halves of hx prove x ∈ P; the right halves prove product convergence by the coordinate criterion already exposed by simp.",
+          "formalRefIds": [
+            "expr_product_set",
+            "expr_choice_point",
+            "expr_thm"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "sample",
+          "statement": "For example, ask the coordinate ledger about A = X i. Its preimage is the full product space, which belongs to f. This example works for any index in scope.",
+          "formalRefIds": [
+            "expr_ultrafilter_f",
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "basis",
+          "statement": "One can justify the coordinate criterion directly: a basic neighborhood restricts finitely many coordinates, so intersect the finitely many preimages belonging to f and use upward closure. This is a separate argument for the criterion used by simp.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_product_set"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "The ledger has one symbolic coordinate entry. It does not enumerate ι or assume that ι is countable or inhabited.",
+        "Membership decisions and choice are mathematical assertions. No decision procedure, preferred limit, or unique selection is provided.",
+        "The four-lemma simp call is recorded as one compressed event. Its mathematical effects are explained together; no intermediate Lean execution states were recorded."
+      ],
+      "alternatives": [
+        {
+          "world": "Finite-window neighborhood atlas",
+          "whenBetter": "When the sticking point is why coordinate tests suffice for the product topology.",
+          "tradeoff": "Basic cylinders reveal finite intersections but give less space to the membership test for map."
+        },
+        {
+          "world": "Dependent witness table",
+          "whenBetter": "When the sticking point is the quantifier change at choose.",
+          "tradeoff": "A row for each symbolic index shows how hx is used twice but leaves the origin of the witnesses to the caption."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The ledger explains the preimage test in its text, but the overview gives the geometric inclusion and the logical selection step only one line each.",
+        "revisionChanges": [],
+        "targetMisconception": "Reading map as a direct-image test or reading a coordinate witness as a product point."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft1__plan",
+      "proposalId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft1",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 27,
+          "y": 39,
+          "content": "How a product ultrafilter supplies its own limit",
+          "size": 24,
+          "color": "#25343D"
+        },
+        {
+          "id": "band0",
+          "tool": "region",
+          "proofRef": "expr_thm",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 56,
+          "w": 752,
+          "h": 63,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "head0",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 81,
+          "content": "Rewrite compactness",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "body0",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 40,
+          "y": 104,
+          "content": "Test each ultrafilter for convergence to a point of the set.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "band1",
+          "tool": "region",
+          "proofRef": "expr_ultrafilter_f",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 131,
+          "w": 752,
+          "h": 63,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "head1",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 40,
+          "y": 156,
+          "content": "Fix the input",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "body1",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 40,
+          "y": 179,
+          "content": "P ∈ f, where P consists of tuples meeting every constraint.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "band2",
+          "tool": "region",
+          "proofRef": "expr_pushforward",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 206,
+          "w": 752,
+          "h": 63,
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "head2",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 40,
+          "y": 231,
+          "content": "Read coordinate i",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "body2",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 40,
+          "y": 254,
+          "content": "Test membership through evalᵢ⁻¹. Apply compactness of s i.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "band3",
+          "tool": "region",
+          "proofRef": "expr_choice_point",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 281,
+          "w": 752,
+          "h": 63,
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "head3",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 40,
+          "y": 306,
+          "content": "Choose together",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "body3",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 40,
+          "y": 329,
+          "content": "From ∀ i, ∃ aᵢ obtain one function x with a certificate hx.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "band4",
+          "tool": "region",
+          "proofRef": "expr_choice_point",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 356,
+          "w": 752,
+          "h": 63,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "head4",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 40,
+          "y": 381,
+          "content": "Read hx twice",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "body4",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 40,
+          "y": 404,
+          "content": "Membership at every i gives x ∈ P. Convergence at every i gives the limit.",
+          "size": 15,
+          "color": "#25343D"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "step1",
+          "title": "Rewrite compactness",
+          "caption": "The compactness criterion changes both premise and conclusion. nhds_pi and le_pi expose the separate coordinate tests, and le_principal_iff expresses the support condition as membership.",
+          "eventRef": "ev_1_simp_rewrite",
+          "highlightIds": [
+            "head0",
+            "body0"
+          ],
+          "visibleIds": [
+            "title",
+            "band0",
+            "head0",
+            "body0"
+          ]
+        },
+        {
+          "stepId": "step2",
+          "title": "Fix the input",
+          "caption": "The same f will answer every coordinate query. P ∈ f lets us weaken the full constraint to any single constraint.",
+          "eventRef": "ev_2_intro",
+          "highlightIds": [
+            "head1",
+            "body1"
+          ],
+          "visibleIds": [
+            "title",
+            "band0",
+            "head0",
+            "body0",
+            "band1",
+            "head1",
+            "body1"
+          ]
+        },
+        {
+          "stepId": "step3",
+          "title": "Read coordinate i",
+          "caption": "Set gᵢ = f.map (eval i). The preimage of s i contains P and hence belongs to f, so s i belongs to gᵢ. Apply h i to gᵢ and this membership proof.",
+          "eventRef": "ev_3_pushforward",
+          "highlightIds": [
+            "head2",
+            "body2"
+          ],
+          "visibleIds": [
+            "title",
+            "band0",
+            "head0",
+            "body0",
+            "band1",
+            "head1",
+            "body1",
+            "band2",
+            "head2",
+            "body2"
+          ]
+        },
+        {
+          "stepId": "step4",
+          "title": "Choose together",
+          "caption": "Each local witness comes with membership and convergence. Classical.choose selects the family with both facts intact.",
+          "eventRef": "ev_4_choose",
+          "highlightIds": [
+            "head3",
+            "body3"
+          ],
+          "visibleIds": [
+            "title",
+            "band0",
+            "head0",
+            "body0",
+            "band1",
+            "head1",
+            "body1",
+            "band2",
+            "head2",
+            "body2",
+            "band3",
+            "head3",
+            "body3"
+          ]
+        },
+        {
+          "stepId": "step5",
+          "title": "Read hx twice",
+          "caption": "Return x, then fun i => (hx i).left and fun i => (hx i).right. The product-neighborhood rewrite has already reduced convergence to these coordinate limits.",
+          "eventRef": "ev_5_exact",
+          "highlightIds": [
+            "head4",
+            "body4"
+          ],
+          "visibleIds": [
+            "title",
+            "band0",
+            "head0",
+            "body0",
+            "band1",
+            "head1",
+            "body1",
+            "band2",
+            "head2",
+            "body2",
+            "band3",
+            "head3",
+            "body3",
+            "band4",
+            "head4",
+            "body4"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "map",
+          "label": "Which side of the map is being tested?",
+          "kind": "choice",
+          "options": [
+            {
+              "id": "before",
+              "value": "before",
+              "label": "In the product",
+              "proofRefs": [
+                "expr_ultrafilter_f"
+              ],
+              "highlightIds": [
+                "body1"
+              ],
+              "explanation": "Ask whether the inverse image belongs to f.",
+              "proofRef": "expr_ultrafilter_f",
+              "caption": "Ask whether the inverse image belongs to f."
+            },
+            {
+              "id": "after",
+              "value": "after",
+              "label": "In the factor",
+              "proofRefs": [
+                "expr_pushforward"
+              ],
+              "highlightIds": [
+                "body2"
+              ],
+              "explanation": "Ask whether the coordinate set belongs to the mapped ultrafilter. The two answers agree.",
+              "proofRef": "expr_pushforward",
+              "caption": "Ask whether the coordinate set belongs to the mapped ultrafilter. The two answers agree."
+            }
+          ],
+          "proofRefs": [
+            "expr_ultrafilter_f",
+            "expr_pushforward"
+          ]
+        },
+        {
+          "probeId": "choice",
+          "label": "What has been obtained?",
+          "kind": "choice",
+          "options": [
+            {
+              "id": "local",
+              "value": "local",
+              "label": "Before choose",
+              "proofRefs": [
+                "expr_coord_limits"
+              ],
+              "highlightIds": [
+                "body2"
+              ],
+              "explanation": "Each i has some witness satisfying both requirements.",
+              "proofRef": "expr_coord_limits",
+              "caption": "Each i has some witness satisfying both requirements."
+            },
+            {
+              "id": "global",
+              "value": "global",
+              "label": "After choose",
+              "proofRefs": [
+                "expr_choice_point"
+              ],
+              "highlightIds": [
+                "body3",
+                "body4"
+              ],
+              "explanation": "One function x carries both requirements at all indices.",
+              "proofRef": "expr_choice_point",
+              "caption": "One function x carries both requirements at all indices."
+            }
+          ],
+          "proofRefs": [
+            "expr_coord_limits",
+            "expr_choice_point"
+          ]
+        }
+      ]
+    },
+    "toolRequests": []
+  },
+  "revisedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "proposalId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft2",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "draftNumber": 2,
+      "learnerBrief": "A researcher who knows open-cover compactness has ten minutes to read the nine Lean lines and identify the map, the containment argument, and the use of choice.",
+      "world": "A two-sided query ledger",
+      "medium": "Facing ledger entries linked by inverse image, with a separate strip for the quantifiers before and after choice.",
+      "narrativeSummary": "Write P for the set of tuples satisfying every coordinate constraint. Start with an arbitrary ultrafilter f containing P. Each coordinate has a ledger of questions “Does A belong to the projected ultrafilter?” The answer comes from asking f about the preimage of A. Factor compactness then supplies a possible limit at each index. Choice binds these witnesses into a function whose two recorded properties close the rewritten goal.",
+      "coreInsight": "The support proof and the maximality explanation use the same test: ask f about a preimage. Containment answers the test for s i; preservation of complements explains why the projected filter is still ultra. Only after compactness answers at every i does choose assemble the product point.",
+      "correspondence": [
+        {
+          "id": "ambient",
+          "kind": "object",
+          "visualElement": "Index on a ledger entry",
+          "formalRefId": "expr_index_spaces",
+          "scopeId": "scope_root",
+          "explanation": "An entry stands for any i : ι, with its own space X i.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "query",
+          "kind": "object",
+          "visualElement": "A ledger answering yes or no",
+          "formalRefId": "expr_ultrafilter_f",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "A yes represents membership in f. The record is a metaphor for a mathematical predicate, not a way to compute arbitrary membership.",
+          "provenance": "intuition_analogy"
+        },
+        {
+          "id": "input",
+          "kind": "assumption",
+          "visualElement": "Product entry P ∈ f",
+          "formalRefId": "expr_ultrafilter_f",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "The ultrafilter on the ambient product contains the constrained product P.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "project",
+          "kind": "transformation",
+          "visualElement": "Read a coordinate entry through its preimage",
+          "formalRefId": "expr_pushforward",
+          "scopeId": "scope_coord_i",
+          "explanation": "A belongs to map (eval i) f exactly when its evaluation preimage belongs to f.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "local",
+          "kind": "construction",
+          "visualElement": "Possible witness in the coordinate entry",
+          "formalRefId": "expr_coord_limits",
+          "scopeId": "scope_coord_i",
+          "explanation": "Use compactness of s i on this particular projected ultrafilter to obtain a member and convergence to it.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "select",
+          "kind": "construction",
+          "visualElement": "Chosen column x",
+          "formalRefId": "expr_choice_point",
+          "scopeId": "scope_chosen",
+          "explanation": "Classical choice selects a function i ↦ x i with both properties at every index.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "finish",
+          "kind": "composition",
+          "visualElement": "Two readings of hx",
+          "formalRefId": "expr_choice_point",
+          "scopeId": "scope_chosen",
+          "explanation": "Read the left conjunct for membership in P and the right conjunct for every projected convergence test.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "cylinder",
+          "kind": "transformation",
+          "visualElement": "Inclusion in the product column",
+          "formalRefId": "expr_product_set",
+          "scopeId": "scope_coord_i",
+          "explanation": "P is contained in the coordinate cylinder Cᵢ = {u | u i ∈ s i}. Upward closure transports membership from P to Cᵢ.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "before",
+          "kind": "construction",
+          "visualElement": "Left side of the choice arrow",
+          "formalRefId": "expr_coord_limits",
+          "scopeId": "scope_ultrafilter",
+          "explanation": "The local binder has been discharged. Before choice the available statement is universally quantified local existence.",
+          "provenance": "source_derived"
+        }
+      ],
+      "claims": [
+        {
+          "id": "rewrite",
+          "statement": "The compactness criterion asks for a limit in the set for each ultrafilter containing it. le_principal_iff turns the principal-filter bound into set membership. nhds_pi expresses product neighborhoods via coordinate filters and le_pi splits the convergence bound into one Tendsto goal for every i.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_compact_factors",
+            "expr_product_set"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "intro",
+          "statement": "Fix h, then an arbitrary product ultrafilter f and a proof that P ∈ f. The required limit may depend on f.",
+          "formalRefIds": [
+            "expr_compact_factors",
+            "expr_ultrafilter_f"
+          ],
+          "scopeId": "scope_ultrafilter",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "maximal",
+          "statement": "For every A ⊆ X i, inverse image commutes with complement. Since f contains exactly one of the preimages of A and its complement, its map contains exactly one of A and its complement. This explains the ultrafilter type of f.map; Lean uses the existing operation.",
+          "formalRefIds": [
+            "expr_pushforward",
+            "expr_ultrafilter_f"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "contain",
+          "statement": "For fixed arbitrary i, P ⊆ evalᵢ⁻¹(s i) since a tuple satisfying every constraint satisfies the ith. Upward closure from hfs and mem_map therefore give s i ∈ f.map (eval i). Applying h i yields a limit in s i.",
+          "formalRefIds": [
+            "expr_product_set",
+            "expr_ultrafilter_f",
+            "expr_pushforward",
+            "expr_coord_limits"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "select",
+          "statement": "For the fixed f, choose takes (∀ i, ∃ a, a ∈ s i ∧ Tendsto (eval i) f (𝓝 a)) to a single dependent function x and a certificate hx for every i.",
+          "formalRefIds": [
+            "expr_coord_limits",
+            "expr_choice_point"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "close",
+          "statement": "The same x works in both fields. The left halves of hx prove x ∈ P; the right halves prove product convergence by the coordinate criterion already exposed by simp.",
+          "formalRefIds": [
+            "expr_product_set",
+            "expr_choice_point",
+            "expr_thm"
+          ],
+          "scopeId": "scope_chosen",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "sample",
+          "statement": "For example, ask the coordinate ledger about A = X i. Its preimage is the full product space, which belongs to f. This example works for any index in scope.",
+          "formalRefIds": [
+            "expr_ultrafilter_f",
+            "expr_pushforward"
+          ],
+          "scopeId": "scope_coord_i",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "basis",
+          "statement": "One can justify the coordinate criterion directly: a basic neighborhood restricts finitely many coordinates, so intersect the finitely many preimages belonging to f and use upward closure. This is a separate argument for the criterion used by simp.",
+          "formalRefIds": [
+            "expr_thm",
+            "expr_product_set"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "The ledger has one symbolic coordinate entry. It does not enumerate ι or assume that ι is countable or inhabited.",
+        "Membership decisions and choice are mathematical assertions. No decision procedure, preferred limit, or unique selection is provided.",
+        "The four-lemma simp call is recorded as one compressed event. Its mathematical effects are explained together; no intermediate Lean execution states were recorded."
+      ],
+      "alternatives": [
+        {
+          "world": "Finite-window neighborhood atlas",
+          "whenBetter": "When the sticking point is why coordinate tests suffice for the product topology.",
+          "tradeoff": "Basic cylinders reveal finite intersections but give less space to the membership test for map."
+        },
+        {
+          "world": "Dependent witness table",
+          "whenBetter": "When the sticking point is the quantifier change at choose.",
+          "tradeoff": "A row for each symbolic index shows how hx is used twice but leaves the origin of the witnesses to the caption."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "In draft 1 the coordinate row jumps from “test membership” to “apply compactness.” It omits the containment from the picture and leaves the reader to infer which filter contains which set. The choice row also jumps straight to x without displaying the certificate shared by its two uses.",
+        "revisionChanges": [
+          "Placed P ⊆ Cᵢ and Cᵢ ∈ f opposite s i ∈ gᵢ so the reader can follow mem_of_superset and mem_map as distinct inferences.",
+          "Added a preimage/complement probe and put the quantified statements on opposite sides of a choice arrow. Defined one certificate Q for membership and convergence and linked its two projections to exact."
+        ],
+        "targetMisconception": "Confusing an inverse-image membership test with taking the direct image of P, or assuming that a separately existing limit at each i is already a selected function."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft2__plan",
+      "proposalId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft2",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 25,
+          "y": 32,
+          "content": "Tychonoff through a coordinate ledger",
+          "size": 24,
+          "color": "#25343D"
+        },
+        {
+          "id": "criterion",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 26,
+          "y": 58,
+          "content": "Compactness asks for a limit in P. Product convergence tests every coordinate.",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "product",
+          "tool": "region",
+          "proofRef": "expr_ultrafilter_f",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 76,
+          "w": 350,
+          "h": 165,
+          "fill": "#DDE8EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "productHead",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 40,
+          "y": 103,
+          "content": "Product space  ·  ultrafilter f",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "support",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 40,
+          "y": 134,
+          "content": "P = {u | ∀ j, u j ∈ s j} belongs to f.",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "cylinder",
+          "tool": "text",
+          "proofRef": "expr_product_set",
+          "x": 40,
+          "y": 162,
+          "content": "Cᵢ = {u | u i ∈ s i}",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "contain",
+          "tool": "text",
+          "proofRef": "expr_product_set",
+          "x": 40,
+          "y": 190,
+          "content": "P ⊆ Cᵢ",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "up",
+          "tool": "text",
+          "proofRef": "expr_ultrafilter_f",
+          "x": 40,
+          "y": 219,
+          "content": "Hence Cᵢ ∈ f by upward closure.",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "factor",
+          "tool": "region",
+          "proofRef": "expr_pushforward",
+          "shape": "rounded_rect",
+          "x": 426,
+          "y": 76,
+          "w": 350,
+          "h": 165,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "factorHead",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 442,
+          "y": 103,
+          "content": "Factor X i  ·  arbitrary i",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "map",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 442,
+          "y": 134,
+          "content": "gᵢ = map (eval i) f",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "pull",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 442,
+          "y": 162,
+          "content": "A ∈ gᵢ   ⇔   evalᵢ⁻¹(A) ∈ f",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "member",
+          "tool": "text",
+          "proofRef": "expr_pushforward",
+          "x": 442,
+          "y": 190,
+          "content": "In particular, s i ∈ gᵢ.",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "limit",
+          "tool": "text",
+          "proofRef": "expr_coord_limits",
+          "x": 442,
+          "y": 219,
+          "content": "Compactness of s i gives ∃ a, Q(i, a).",
+          "size": 15,
+          "color": "#25343D"
+        },
+        {
+          "id": "link",
+          "tool": "arrow",
+          "proofRef": "expr_pushforward",
+          "x1": 380,
+          "y1": 163,
+          "x2": 420,
+          "y2": 163,
+          "stroke": "#B85A3A",
+          "strokeWidth": 2
+        },
+        {
+          "id": "define",
+          "tool": "text",
+          "proofRef": "expr_coord_limits",
+          "x": 26,
+          "y": 270,
+          "content": "Q(i, a) means a ∈ s i and convergence of gᵢ to a.",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "choiceBand",
+          "tool": "region",
+          "proofRef": "expr_coord_limits",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 286,
+          "w": 752,
+          "h": 76,
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "beforeHead",
+          "tool": "text",
+          "proofRef": "expr_coord_limits",
+          "x": 40,
+          "y": 311,
+          "content": "Local existence",
+          "size": 16,
+          "color": "#3D6273"
+        },
+        {
+          "id": "before",
+          "tool": "text",
+          "proofRef": "expr_coord_limits",
+          "x": 40,
+          "y": 341,
+          "content": "∀ i, ∃ a, Q(i, a)",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "choose",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 337,
+          "y": 311,
+          "content": "choose",
+          "size": 15,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "choiceArrow",
+          "tool": "arrow",
+          "proofRef": "expr_choice_point",
+          "x1": 322,
+          "y1": 330,
+          "x2": 410,
+          "y2": 330,
+          "stroke": "#B85A3A",
+          "strokeWidth": 2
+        },
+        {
+          "id": "afterHead",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 435,
+          "y": 311,
+          "content": "One chosen function x",
+          "size": 16,
+          "color": "#3D6273"
+        },
+        {
+          "id": "after",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 435,
+          "y": 341,
+          "content": "hx : ∀ i, Q(i, x i)",
+          "size": 19,
+          "color": "#25343D"
+        },
+        {
+          "id": "resultBand",
+          "tool": "region",
+          "proofRef": "expr_thm",
+          "shape": "rounded_rect",
+          "x": 24,
+          "y": 377,
+          "w": 752,
+          "h": 51,
+          "fill": "#ECE5DC",
+          "stroke": "#3D6273"
+        },
+        {
+          "id": "left",
+          "tool": "text",
+          "proofRef": "expr_product_set",
+          "x": 40,
+          "y": 407,
+          "content": "(hx i).left  →  x belongs to P",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "right",
+          "tool": "text",
+          "proofRef": "expr_choice_point",
+          "x": 435,
+          "y": 407,
+          "content": "(hx i).right  →  f converges to x",
+          "size": 16,
+          "color": "#25343D"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "step1",
+          "title": "Translate the theorem",
+          "caption": "isCompact_iff_ultrafilter_le_nhds translates compactness in the factors and the goal. le_principal_iff expresses the support bound as set membership. nhds_pi and le_pi turn product convergence into a test at every coordinate. These are effects of one simp call.",
+          "visibleIds": [
+            "title",
+            "criterion"
+          ],
+          "highlightIds": [
+            "criterion"
+          ],
+          "eventRef": "ev_1_simp_rewrite"
+        },
+        {
+          "stepId": "step2",
+          "title": "Fix one test ultrafilter",
+          "caption": "Let P be the product of the s j. Introduce factor compactness h, an arbitrary ultrafilter f on the ambient product, and hfs : P ∈ f. The selected limit may depend on f.",
+          "visibleIds": [
+            "title",
+            "criterion",
+            "product",
+            "productHead",
+            "support"
+          ],
+          "highlightIds": [
+            "support"
+          ],
+          "eventRef": "ev_2_intro"
+        },
+        {
+          "stepId": "step3",
+          "title": "Pay the membership premise of h i",
+          "caption": "Fix i. For a tuple u ∈ P, its ith membership proof gives u ∈ Cᵢ. Upward closure gives Cᵢ ∈ f. This is precisely the preimage condition for s i ∈ gᵢ. Now h i applies to this ultrafilter and gives ∃ a, Q(i,a). Abstract over i.",
+          "visibleIds": [
+            "title",
+            "criterion",
+            "product",
+            "productHead",
+            "support",
+            "cylinder",
+            "contain",
+            "up",
+            "factor",
+            "factorHead",
+            "map",
+            "pull",
+            "member",
+            "limit",
+            "link",
+            "define",
+            "choiceBand",
+            "beforeHead",
+            "before"
+          ],
+          "highlightIds": [
+            "contain",
+            "up",
+            "pull",
+            "member",
+            "limit",
+            "before"
+          ],
+          "eventRef": "ev_3_pushforward"
+        },
+        {
+          "stepId": "step4",
+          "title": "Choose once across the indices",
+          "caption": "Each index admits a witness with both properties. Classical choice gives one dependent function x and hx certifying both properties of its selected value at every i. No uniqueness of limits is required.",
+          "visibleIds": [
+            "title",
+            "criterion",
+            "product",
+            "productHead",
+            "support",
+            "cylinder",
+            "contain",
+            "up",
+            "factor",
+            "factorHead",
+            "map",
+            "pull",
+            "member",
+            "limit",
+            "link",
+            "define",
+            "choiceBand",
+            "beforeHead",
+            "before",
+            "choose",
+            "choiceArrow",
+            "afterHead",
+            "after"
+          ],
+          "highlightIds": [
+            "before",
+            "choiceArrow",
+            "after"
+          ],
+          "eventRef": "ev_4_choose"
+        },
+        {
+          "stepId": "step5",
+          "title": "Supply both fields of the goal",
+          "caption": "Return x. Taking the left conjunct for every i proves x ∈ P. Taking the right conjunct for every i proves convergence of f to x by the product-neighborhood criterion from the first line.",
+          "visibleIds": [
+            "title",
+            "criterion",
+            "product",
+            "productHead",
+            "support",
+            "cylinder",
+            "contain",
+            "up",
+            "factor",
+            "factorHead",
+            "map",
+            "pull",
+            "member",
+            "limit",
+            "link",
+            "define",
+            "choiceBand",
+            "beforeHead",
+            "before",
+            "choose",
+            "choiceArrow",
+            "afterHead",
+            "after",
+            "resultBand",
+            "left",
+            "right"
+          ],
+          "highlightIds": [
+            "left",
+            "right"
+          ],
+          "eventRef": "ev_5_exact"
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "query",
+          "label": "Which question does the preimage test settle?",
+          "kind": "choice",
+          "options": [
+            {
+              "id": "support",
+              "value": "support",
+              "label": "Does gᵢ contain s i?",
+              "proofRefs": [
+                "expr_product_set",
+                "expr_ultrafilter_f",
+                "expr_pushforward"
+              ],
+              "highlightIds": [
+                "contain",
+                "up",
+                "member"
+              ],
+              "explanation": "Yes. Its preimage Cᵢ contains P ∈ f, so Cᵢ ∈ f.",
+              "caption": "Yes. Its preimage Cᵢ contains P ∈ f, so Cᵢ ∈ f.",
+              "proofRef": "expr_product_set"
+            },
+            {
+              "id": "complement",
+              "value": "complement",
+              "label": "Why is gᵢ still ultra?",
+              "proofRefs": [
+                "expr_ultrafilter_f",
+                "expr_pushforward"
+              ],
+              "highlightIds": [
+                "map",
+                "pull"
+              ],
+              "explanation": "For any A, pullback takes its complement to the complement of its pullback. Exactly one of these two preimages belongs to f, so exactly one of A and its complement belongs to gᵢ. An ordinary filter need not decide this pair.",
+              "caption": "For any A, pullback takes its complement to the complement of its pullback. Exactly one of these two preimages belongs to f, so exactly one of A and its complement belongs to gᵢ. An ordinary filter need not decide this pair.",
+              "proofRef": "expr_ultrafilter_f"
+            }
+          ],
+          "proofRefs": [
+            "expr_product_set",
+            "expr_ultrafilter_f",
+            "expr_pushforward"
+          ]
+        },
+        {
+          "probeId": "quantifiers",
+          "label": "Which witness can you use here?",
+          "kind": "choice",
+          "options": [
+            {
+              "id": "before",
+              "value": "before",
+              "label": "Before choose",
+              "proofRefs": [
+                "expr_coord_limits"
+              ],
+              "highlightIds": [
+                "before",
+                "limit"
+              ],
+              "explanation": "At any specified i there is some a satisfying Q(i,a). The statement has not supplied a function of all indices.",
+              "caption": "At any specified i there is some a satisfying Q(i,a). The statement has not supplied a function of all indices.",
+              "proofRef": "expr_coord_limits"
+            },
+            {
+              "id": "after",
+              "value": "after",
+              "label": "After choose",
+              "proofRefs": [
+                "expr_coord_limits",
+                "expr_choice_point"
+              ],
+              "highlightIds": [
+                "choiceArrow",
+                "after"
+              ],
+              "explanation": "There is now one function x; hx certifies Q(i, x i) for every i. The same chosen value occurs in both conjuncts.",
+              "caption": "There is now one function x; hx certifies Q(i, x i) for every i. The same chosen value occurs in both conjuncts.",
+              "proofRef": "expr_coord_limits"
+            }
+          ],
+          "proofRefs": [
+            "expr_coord_limits",
+            "expr_choice_point"
+          ]
+        },
+        {
+          "probeId": "fields",
+          "label": "What does each part of hx establish?",
+          "kind": "choice",
+          "options": [
+            {
+              "id": "left",
+              "value": "left",
+              "label": "Membership",
+              "proofRefs": [
+                "expr_choice_point",
+                "expr_product_set"
+              ],
+              "highlightIds": [
+                "after",
+                "left"
+              ],
+              "explanation": "For every i, (hx i).left gives x i ∈ s i. Together these statements are exactly x ∈ P.",
+              "caption": "For every i, (hx i).left gives x i ∈ s i. Together these statements are exactly x ∈ P.",
+              "proofRef": "expr_choice_point"
+            },
+            {
+              "id": "right",
+              "value": "right",
+              "label": "Convergence",
+              "proofRefs": [
+                "expr_choice_point",
+                "expr_thm"
+              ],
+              "highlightIds": [
+                "after",
+                "right"
+              ],
+              "explanation": "For every i, (hx i).right is Tendsto (eval i) f (𝓝 (x i)). The rewritten goal already expresses convergence this way.",
+              "caption": "For every i, (hx i).right is Tendsto (eval i) f (𝓝 (x i)). The rewritten goal already expresses convergence this way.",
+              "proofRef": "expr_choice_point"
+            }
+          ],
+          "proofRefs": [
+            "expr_choice_point",
+            "expr_product_set",
+            "expr_thm"
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "symbolic_preimage",
+        "proposalId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh__draft2",
+        "proofId": "tier3_tychonoff_ultrafilter",
+        "capabilityName": "Symbolic preimage query",
+        "intendedOperation": "Let the learner enter a coordinate-set expression built from complements and finite intersections, then display its preimage under eval i.",
+        "whyNeeded": "Free-form symbolic input would let the learner test the complement argument on their own expression. The v1 choice control supports only prepared questions.",
+        "requiredMathChecks": [
+          "Type the input set in X i and its preimage in the ambient product.",
+          "Preserve inverse-image identities without inferring which side of an arbitrary complementary pair f contains."
+        ],
+        "fallbackUsed": "The preimage-test probe offers two fixed questions, one about s i and one about complements."
+      }
+    ]
+  }
+}

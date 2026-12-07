@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "tier2_ivt_preconnected__gpt-6.1-terra-medium",
+  "proofId": "tier2_ivt_preconnected",
+  "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+  "modelId": "gpt-6.1-terra",
+  "reasoningEffort": "medium",
+  "generatedAt": "2026-12-05T16:42:47.934109Z",
+  "initialDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "proposalId": "tier2_ivt_preconnected__draft1",
+      "draftNumber": 1,
+      "learnerBrief": "Advanced undergraduate: connect the familiar real IVT to closed covers, order topology, totality and antisymmetry in eight minutes.",
+      "world": "A preconnected park covered by two closed comparison territories",
+      "medium": "Annotated closed-cover diagram with step controls and choice probes",
+      "narrativeSummary": "Mark the two comparison territories, use totality for coverage and the hypotheses for occupancy, then use preconnectedness to obtain an overlap witness and antisymmetry to conclude equality.",
+      "coreInsight": "Two nonempty closed sets covering a preconnected space must intersect; at an intersection point the two order comparisons force equality.",
+      "correspondence": [
+        {
+          "id": "c1",
+          "kind": "object",
+          "visualElement": "Outer frame X",
+          "formalRefId": "expr_space_X",
+          "scopeId": "scope_root",
+          "explanation": "The entire domain, assumed preconnected.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c2",
+          "kind": "construction",
+          "visualElement": "U and V panels",
+          "formalRefId": "expr_closed_sets",
+          "scopeId": "scope_root",
+          "explanation": "U = {x | f x ? g x}; V = {x | g x ? f x}.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c3",
+          "kind": "assumption",
+          "visualElement": "Closed and cover labels",
+          "formalRefId": "expr_codomain_alpha",
+          "scopeId": "scope_root",
+          "explanation": "Continuity and the closed order relation make both comparison sets closed; totality gives their cover.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c4",
+          "kind": "assumption",
+          "visualElement": "a and b markers",
+          "formalRefId": "expr_endpoints",
+          "scopeId": "scope_root",
+          "explanation": "a witnesses U is nonempty and b witnesses V is nonempty; neither must be an endpoint.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c5",
+          "kind": "construction",
+          "visualElement": "Overlap witness",
+          "formalRefId": "expr_overlap",
+          "scopeId": "scope_witness",
+          "explanation": "The closed-cover characterization gives a point in both sets.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c6",
+          "kind": "transformation",
+          "visualElement": "Equality conclusion",
+          "formalRefId": "expr_thm",
+          "scopeId": "scope_witness",
+          "explanation": "Antisymmetry turns the two inequalities at the same witness into equality.",
+          "provenance": "source_derived"
+        }
+      ],
+      "claims": [
+        {
+          "id": "cl1",
+          "statement": "For every x in X, linear order totality gives f x ? g x or g x ? f x.",
+          "formalRefIds": [
+            "expr_fg",
+            "expr_closed_sets"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl2",
+          "statement": "Both comparison sets are closed by continuity of f and g and the closed order relation.",
+          "formalRefIds": [
+            "expr_codomain_alpha",
+            "expr_fg",
+            "expr_closed_sets"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl3",
+          "statement": "The two closed sets cover X and each is nonempty, so preconnectedness forces their intersection to be nonempty.",
+          "formalRefIds": [
+            "expr_space_X",
+            "expr_endpoints",
+            "expr_closed_sets",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl4",
+          "statement": "For the obtained witness x, both inequalities hold; antisymmetry yields f x = g x, hence there exists such an x.",
+          "formalRefIds": [
+            "expr_overlap",
+            "expr_thm"
+          ],
+          "scopeId": "scope_witness",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl5",
+          "statement": "For X = [0,1], f(t) = t and g(t) = 1 ? t, the sets meet at t = 1/2.",
+          "formalRefIds": [
+            "expr_fg",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl6",
+          "statement": "For a continuous real function on an interval, a supremum argument can prove the familiar IVT in that special setting.",
+          "formalRefIds": [
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl7",
+          "statement": "Think of U and V as two closed territories covering a park: if both are occupied, preconnectedness prevents them being disjoint.",
+          "formalRefIds": [
+            "expr_space_X",
+            "expr_closed_sets",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "The park and overlapping shapes are schematic: X need not be a plane, an interval, path-connected, or have a geometric boundary.",
+        "a and b are arbitrary witnesses, not necessarily distinct endpoints; the overlap point is existential and need not be unique.",
+        "The real interval example and supremum argument are special cases, not the source proof."
+      ],
+      "alternatives": [
+        {
+          "world": "Two graphs on a real interval",
+          "whenBetter": "For a first encounter with crossing continuous real functions.",
+          "tradeoff": "Suggests a one-dimensional domain and numerical crossing."
+        },
+        {
+          "world": "Logical closed-cover proof cards",
+          "whenBetter": "For tracing each hypothesis and lemma without geometric assumptions.",
+          "tradeoff": "Less immediate spatial intuition."
+        },
+        {
+          "world": "Supremum of a real sublevel set",
+          "whenBetter": "For comparing a classical real IVT proof with the source.",
+          "tradeoff": "Requires completeness and is an alternative argument, not the Mathlib trace."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The initial sketch provides the cover and witness but does not make the nonemptiness-to-overlap inference sufficiently explicit.",
+        "revisionChanges": [],
+        "targetMisconception": "A closed cover alone forces overlap, or the overlap is found by bisection."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier2_ivt_preconnected__plan1",
+      "proposalId": "tier2_ivt_preconnected__draft1",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "space",
+          "tool": "frame",
+          "proofRef": "expr_space_X",
+          "x": 24,
+          "y": 55,
+          "w": 480,
+          "h": 270,
+          "label": "X: preconnected",
+          "fill": "#DDE8EF",
+          "stroke": "#25343D"
+        },
+        {
+          "id": "u",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 45,
+          "y": 105,
+          "w": 270,
+          "h": 170,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273",
+          "opacity": 0.85
+        },
+        {
+          "id": "v",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 235,
+          "y": 105,
+          "w": 245,
+          "h": 170,
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273",
+          "opacity": 0.85
+        },
+        {
+          "id": "ulabel",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 65,
+          "y": 135,
+          "content": "U: f ? g",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "vlabel",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 330,
+          "y": 135,
+          "content": "V: g ? f",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "a",
+          "tool": "point",
+          "proofRef": "expr_endpoints",
+          "x": 110,
+          "y": 215,
+          "label": "a",
+          "r": 5,
+          "fill": "#3D6273"
+        },
+        {
+          "id": "b",
+          "tool": "point",
+          "proofRef": "expr_endpoints",
+          "x": 425,
+          "y": 215,
+          "label": "b",
+          "r": 5,
+          "fill": "#3D6273"
+        },
+        {
+          "id": "x",
+          "tool": "point",
+          "proofRef": "expr_overlap",
+          "x": 275,
+          "y": 215,
+          "label": "x",
+          "r": 6,
+          "fill": "#B85A3A"
+        },
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 24,
+          "y": 30,
+          "content": "A closed cover forces a meeting",
+          "size": 22,
+          "color": "#25343D"
+        },
+        {
+          "id": "cover",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 525,
+          "y": 100,
+          "content": "Totality: U ? V = X",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "closed",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 525,
+          "y": 135,
+          "content": "U and V are closed",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "meet",
+          "tool": "text",
+          "proofRef": "expr_overlap",
+          "x": 525,
+          "y": 225,
+          "content": "x ? U ? V",
+          "size": 18,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "equal",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 525,
+          "y": 270,
+          "content": "f x = g x",
+          "size": 20,
+          "color": "#25343D"
+        },
+        {
+          "id": "note",
+          "tool": "text",
+          "proofRef": "expr_space_X",
+          "x": 24,
+          "y": 365,
+          "content": "Schematic only: X need not be a planar region.",
+          "size": 15,
+          "color": "#3D6273"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Build the closed cover",
+          "caption": "Continuity and closed order give closed comparison sets; totality covers every point.",
+          "eventRef": "ev_1_closed_cover",
+          "highlightIds": [
+            "u",
+            "v",
+            "cover",
+            "closed"
+          ],
+          "visibleIds": [
+            "space",
+            "u",
+            "v",
+            "ulabel",
+            "vlabel",
+            "cover",
+            "closed",
+            "title",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Obtain an overlap",
+          "caption": "a is in U and b is in V. Preconnectedness forces these nonempty closed covering sets to intersect.",
+          "eventRef": "ev_2_preconnected_overlap",
+          "highlightIds": [
+            "a",
+            "b",
+            "x",
+            "meet"
+          ],
+          "visibleIds": [
+            "space",
+            "u",
+            "v",
+            "ulabel",
+            "vlabel",
+            "cover",
+            "closed",
+            "title",
+            "note",
+            "a",
+            "b",
+            "x",
+            "meet"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Conclude equality",
+          "caption": "At the same witness, both inequalities hold. Antisymmetry proves equality.",
+          "eventRef": "ev_3_antisymm",
+          "highlightIds": [
+            "x",
+            "equal"
+          ],
+          "visibleIds": [
+            "space",
+            "u",
+            "v",
+            "ulabel",
+            "vlabel",
+            "cover",
+            "closed",
+            "title",
+            "note",
+            "a",
+            "b",
+            "x",
+            "meet",
+            "equal"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "p1",
+          "label": "Why does the cover contain every x?",
+          "kind": "choice",
+          "proofRef": "expr_closed_sets",
+          "options": [
+            {
+              "id": "p1a",
+              "label": "Linear order totality compares f x and g x.",
+              "proofRef": "expr_closed_sets",
+              "highlightIds": [
+                "u",
+                "v",
+                "cover"
+              ],
+              "feedback": "Correct: one inequality holds at each x."
+            },
+            {
+              "id": "p1b",
+              "label": "Continuity alone compares f x and g x.",
+              "proofRef": "expr_fg",
+              "highlightIds": [
+                "closed"
+              ],
+              "feedback": "Continuity supports closedness; totality supplies the comparison."
+            }
+          ]
+        },
+        {
+          "probeId": "p2",
+          "label": "What forces overlap?",
+          "kind": "choice",
+          "proofRef": "expr_overlap",
+          "options": [
+            {
+              "id": "p2a",
+              "label": "A closed cover, with both sets nonempty, of preconnected X.",
+              "proofRef": "expr_overlap",
+              "highlightIds": [
+                "a",
+                "b",
+                "x"
+              ],
+              "feedback": "Correct: all these conditions enter the closed-cover characterization."
+            },
+            {
+              "id": "p2b",
+              "label": "Any two closed sets covering any space.",
+              "proofRef": "expr_space_X",
+              "highlightIds": [
+                "space",
+                "u",
+                "v"
+              ],
+              "feedback": "No: disjoint nonempty closed sets can cover a disconnected space."
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "contrast1",
+        "proposalId": "tier2_ivt_preconnected__draft1",
+        "proofId": "tier2_ivt_preconnected",
+        "capabilityName": "Validated counterexample explorer",
+        "intendedOperation": "Show a disconnected two-point space with two disjoint nonempty closed covering sets.",
+        "whyNeeded": "An interactive comparison would expose why preconnectedness is needed.",
+        "requiredMathChecks": [
+          "Verify the displayed topology, closedness, cover, nonemptiness and disjointness.",
+          "Label this as an illustrative counterexample, not part of the source proof."
+        ],
+        "fallbackUsed": "A choice probe explains the counterexample without adding an unsupported renderer tool."
+      }
+    ]
+  },
+  "revisedDraft": {
+    "proposal": {
+      "schemaVersion": "1.0.0",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "proposalId": "tier2_ivt_preconnected__draft2",
+      "draftNumber": 2,
+      "learnerBrief": "Advanced undergraduate: connect the familiar real IVT to closed covers, order topology, totality and antisymmetry in eight minutes.",
+      "world": "A preconnected park covered by two closed comparison territories",
+      "medium": "Annotated closed-cover diagram with step controls and choice probes",
+      "narrativeSummary": "Mark the two comparison territories, use totality for coverage and the hypotheses for occupancy, then use preconnectedness to obtain an overlap witness and antisymmetry to conclude equality.",
+      "coreInsight": "Two nonempty closed sets covering a preconnected space must intersect; at an intersection point the two order comparisons force equality.",
+      "correspondence": [
+        {
+          "id": "c1",
+          "kind": "object",
+          "visualElement": "Outer frame X",
+          "formalRefId": "expr_space_X",
+          "scopeId": "scope_root",
+          "explanation": "The entire domain, assumed preconnected.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c2",
+          "kind": "construction",
+          "visualElement": "U and V panels",
+          "formalRefId": "expr_closed_sets",
+          "scopeId": "scope_root",
+          "explanation": "U = {x | f x ? g x}; V = {x | g x ? f x}.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c3",
+          "kind": "assumption",
+          "visualElement": "Closed and cover labels",
+          "formalRefId": "expr_codomain_alpha",
+          "scopeId": "scope_root",
+          "explanation": "Continuity and the closed order relation make both comparison sets closed; totality gives their cover.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c4",
+          "kind": "assumption",
+          "visualElement": "a and b markers",
+          "formalRefId": "expr_endpoints",
+          "scopeId": "scope_root",
+          "explanation": "a witnesses U is nonempty and b witnesses V is nonempty; neither must be an endpoint.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c5",
+          "kind": "construction",
+          "visualElement": "Overlap witness",
+          "formalRefId": "expr_overlap",
+          "scopeId": "scope_witness",
+          "explanation": "The closed-cover characterization gives a point in both sets.",
+          "provenance": "source_derived"
+        },
+        {
+          "id": "c6",
+          "kind": "transformation",
+          "visualElement": "Equality conclusion",
+          "formalRefId": "expr_thm",
+          "scopeId": "scope_witness",
+          "explanation": "Antisymmetry turns the two inequalities at the same witness into equality.",
+          "provenance": "source_derived"
+        }
+      ],
+      "claims": [
+        {
+          "id": "cl1",
+          "statement": "For every x in X, linear order totality gives f x ? g x or g x ? f x.",
+          "formalRefIds": [
+            "expr_fg",
+            "expr_closed_sets"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl2",
+          "statement": "Both comparison sets are closed by continuity of f and g and the closed order relation.",
+          "formalRefIds": [
+            "expr_codomain_alpha",
+            "expr_fg",
+            "expr_closed_sets"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl3",
+          "statement": "The two closed sets cover X and each is nonempty, so preconnectedness forces their intersection to be nonempty.",
+          "formalRefIds": [
+            "expr_space_X",
+            "expr_endpoints",
+            "expr_closed_sets",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl4",
+          "statement": "For the obtained witness x, both inequalities hold; antisymmetry yields f x = g x, hence there exists such an x.",
+          "formalRefIds": [
+            "expr_overlap",
+            "expr_thm"
+          ],
+          "scopeId": "scope_witness",
+          "provenance": "source_derived",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl5",
+          "statement": "For X = [0,1], f(t) = t and g(t) = 1 ? t, the sets meet at t = 1/2.",
+          "formalRefIds": [
+            "expr_fg",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "illustrative_instance",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl6",
+          "statement": "For a continuous real function on an interval, a supremum argument can prove the familiar IVT in that special setting.",
+          "formalRefIds": [
+            "expr_thm"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "alternative_argument",
+          "preservesQuantifiers": true
+        },
+        {
+          "id": "cl7",
+          "statement": "Think of U and V as two closed territories covering a park: if both are occupied, preconnectedness prevents them being disjoint.",
+          "formalRefIds": [
+            "expr_space_X",
+            "expr_closed_sets",
+            "expr_overlap"
+          ],
+          "scopeId": "scope_root",
+          "provenance": "intuition_analogy",
+          "preservesQuantifiers": true
+        }
+      ],
+      "limits": [
+        "The park and overlapping shapes are schematic: X need not be a plane, an interval, path-connected, or have a geometric boundary.",
+        "a and b are arbitrary witnesses, not necessarily distinct endpoints; the overlap point is existential and need not be unique.",
+        "The real interval example and supremum argument are special cases, not the source proof."
+      ],
+      "alternatives": [
+        {
+          "world": "Two graphs on a real interval",
+          "whenBetter": "For a first encounter with crossing continuous real functions.",
+          "tradeoff": "Suggests a one-dimensional domain and numerical crossing."
+        },
+        {
+          "world": "Logical closed-cover proof cards",
+          "whenBetter": "For tracing each hypothesis and lemma without geometric assumptions.",
+          "tradeoff": "Less immediate spatial intuition."
+        },
+        {
+          "world": "Supremum of a real sublevel set",
+          "whenBetter": "For comparing a classical real IVT proof with the source.",
+          "tradeoff": "Requires completeness and is an alternative argument, not the Mathlib trace."
+        }
+      ],
+      "selfAssessment": {
+        "critique": "The first sketch left the role of both nonempty sets implicit, risking the false claim that any two closed covering sets overlap.",
+        "revisionChanges": [
+          "Added separate a ? U and b ? V labels and an explicit nonempty closed-cover inference.",
+          "Added a misconception probe distinguishing a cover from a nonempty closed cover."
+        ],
+        "targetMisconception": "A closed cover alone forces overlap, or the overlap is found by bisection."
+      }
+    },
+    "renderPlan": {
+      "schemaVersion": "1.0.0",
+      "toolsetVersion": "1.0.0",
+      "planId": "tier2_ivt_preconnected__plan2",
+      "proposalId": "tier2_ivt_preconnected__draft2",
+      "proofId": "tier2_ivt_preconnected",
+      "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+      "canvas": {
+        "width": 800,
+        "height": 440
+      },
+      "operations": [
+        {
+          "id": "space",
+          "tool": "frame",
+          "proofRef": "expr_space_X",
+          "x": 24,
+          "y": 55,
+          "w": 480,
+          "h": 270,
+          "label": "X: preconnected",
+          "fill": "#DDE8EF",
+          "stroke": "#25343D"
+        },
+        {
+          "id": "u",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 45,
+          "y": 105,
+          "w": 270,
+          "h": 170,
+          "fill": "#E3ECDF",
+          "stroke": "#3D6273",
+          "opacity": 0.85
+        },
+        {
+          "id": "v",
+          "tool": "region",
+          "proofRef": "expr_closed_sets",
+          "shape": "rounded_rect",
+          "x": 235,
+          "y": 105,
+          "w": 245,
+          "h": 170,
+          "fill": "#E9E6EF",
+          "stroke": "#3D6273",
+          "opacity": 0.85
+        },
+        {
+          "id": "ulabel",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 65,
+          "y": 135,
+          "content": "U: f ? g",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "vlabel",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 330,
+          "y": 135,
+          "content": "V: g ? f",
+          "size": 17,
+          "color": "#25343D"
+        },
+        {
+          "id": "a",
+          "tool": "point",
+          "proofRef": "expr_endpoints",
+          "x": 110,
+          "y": 215,
+          "label": "a",
+          "r": 5,
+          "fill": "#3D6273"
+        },
+        {
+          "id": "b",
+          "tool": "point",
+          "proofRef": "expr_endpoints",
+          "x": 425,
+          "y": 215,
+          "label": "b",
+          "r": 5,
+          "fill": "#3D6273"
+        },
+        {
+          "id": "x",
+          "tool": "point",
+          "proofRef": "expr_overlap",
+          "x": 275,
+          "y": 215,
+          "label": "x",
+          "r": 6,
+          "fill": "#B85A3A"
+        },
+        {
+          "id": "title",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 24,
+          "y": 30,
+          "content": "A closed cover forces a meeting",
+          "size": 22,
+          "color": "#25343D"
+        },
+        {
+          "id": "cover",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 525,
+          "y": 100,
+          "content": "Totality: U ? V = X",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "closed",
+          "tool": "text",
+          "proofRef": "expr_closed_sets",
+          "x": 525,
+          "y": 135,
+          "content": "U and V are closed",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "meet",
+          "tool": "text",
+          "proofRef": "expr_overlap",
+          "x": 525,
+          "y": 225,
+          "content": "x ? U ? V",
+          "size": 18,
+          "color": "#B85A3A"
+        },
+        {
+          "id": "equal",
+          "tool": "text",
+          "proofRef": "expr_thm",
+          "x": 525,
+          "y": 270,
+          "content": "f x = g x",
+          "size": 20,
+          "color": "#25343D"
+        },
+        {
+          "id": "note",
+          "tool": "text",
+          "proofRef": "expr_space_X",
+          "x": 24,
+          "y": 365,
+          "content": "Schematic only: X need not be a planar region.",
+          "size": 15,
+          "color": "#3D6273"
+        },
+        {
+          "id": "occupy",
+          "tool": "text",
+          "proofRef": "expr_endpoints",
+          "x": 525,
+          "y": 175,
+          "content": "a ? U; b ? V",
+          "size": 16,
+          "color": "#25343D"
+        },
+        {
+          "id": "inference",
+          "tool": "text",
+          "proofRef": "expr_overlap",
+          "x": 24,
+          "y": 400,
+          "content": "Nonempty closed cover + preconnected X ? overlap",
+          "size": 16,
+          "color": "#25343D"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "title": "Build the closed cover",
+          "caption": "Continuity and closed order give closed comparison sets; totality covers every point.",
+          "eventRef": "ev_1_closed_cover",
+          "highlightIds": [
+            "u",
+            "v",
+            "cover",
+            "closed"
+          ],
+          "visibleIds": [
+            "space",
+            "u",
+            "v",
+            "ulabel",
+            "vlabel",
+            "cover",
+            "closed",
+            "title",
+            "note"
+          ]
+        },
+        {
+          "stepId": "s2",
+          "title": "Obtain an overlap",
+          "caption": "a is in U and b is in V. Preconnectedness forces these nonempty closed covering sets to intersect.",
+          "eventRef": "ev_2_preconnected_overlap",
+          "highlightIds": [
+            "a",
+            "b",
+            "x",
+            "meet"
+          ],
+          "visibleIds": [
+            "space",
+            "u",
+            "v",
+            "ulabel",
+            "vlabel",
+            "cover",
+            "closed",
+            "title",
+            "note",
+            "a",
+            "b",
+            "x",
+            "meet",
+            "occupy",
+            "inference"
+          ]
+        },
+        {
+          "stepId": "s3",
+          "title": "Conclude equality",
+          "caption": "At the same witness, both inequalities hold. Antisymmetry proves equality.",
+          "eventRef": "ev_3_antisymm",
+          "highlightIds": [
+            "x",
+            "equal"
+          ],
+          "visibleIds": [
+            "space",
+            "u",
+            "v",
+            "ulabel",
+            "vlabel",
+            "cover",
+            "closed",
+            "title",
+            "note",
+            "a",
+            "b",
+            "x",
+            "meet",
+            "occupy",
+            "inference",
+            "equal"
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "probeId": "p1",
+          "label": "Why does the cover contain every x?",
+          "kind": "choice",
+          "proofRef": "expr_closed_sets",
+          "options": [
+            {
+              "id": "p1a",
+              "label": "Linear order totality compares f x and g x.",
+              "proofRef": "expr_closed_sets",
+              "highlightIds": [
+                "u",
+                "v",
+                "cover"
+              ],
+              "feedback": "Correct: one inequality holds at each x."
+            },
+            {
+              "id": "p1b",
+              "label": "Continuity alone compares f x and g x.",
+              "proofRef": "expr_fg",
+              "highlightIds": [
+                "closed"
+              ],
+              "feedback": "Continuity supports closedness; totality supplies the comparison."
+            }
+          ]
+        },
+        {
+          "probeId": "p2",
+          "label": "What forces overlap?",
+          "kind": "choice",
+          "proofRef": "expr_overlap",
+          "options": [
+            {
+              "id": "p2a",
+              "label": "A closed cover, with both sets nonempty, of preconnected X.",
+              "proofRef": "expr_overlap",
+              "highlightIds": [
+                "a",
+                "b",
+                "x"
+              ],
+              "feedback": "Correct: all these conditions enter the closed-cover characterization."
+            },
+            {
+              "id": "p2b",
+              "label": "Any two closed sets covering any space.",
+              "proofRef": "expr_space_X",
+              "highlightIds": [
+                "space",
+                "u",
+                "v"
+              ],
+              "feedback": "No: disjoint nonempty closed sets can cover a disconnected space."
+            }
+          ]
+        }
+      ]
+    },
+    "toolRequests": [
+      {
+        "schemaVersion": "1.0.0",
+        "requestId": "contrast2",
+        "proposalId": "tier2_ivt_preconnected__draft2",
+        "proofId": "tier2_ivt_preconnected",
+        "capabilityName": "Validated counterexample explorer",
+        "intendedOperation": "Show a disconnected two-point space with two disjoint nonempty closed covering sets.",
+        "whyNeeded": "An interactive comparison would expose why preconnectedness is needed.",
+        "requiredMathChecks": [
+          "Verify the displayed topology, closedness, cover, nonemptiness and disjointness.",
+          "Label this as an illustrative counterexample, not part of the source proof."
+        ],
+        "fallbackUsed": "A choice probe explains the counterexample without adding an unsupported renderer tool."
+      }
+    ]
+  }
+}
