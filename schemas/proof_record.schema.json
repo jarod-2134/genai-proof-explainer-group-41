@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "proof_record.schema.json",
+  "title": "ProofRecord",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "proofId",
+    "proofHash",
+    "tier",
+    "difficultyLabel",
+    "title",
+    "source",
+    "verification",
+    "leanCode",
+    "theoremExprId",
+    "expressions",
+    "scopes",
+    "events",
+    "learnerBrief",
+    "unsupportedMetadata"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "proofId": { "type": "string" },
+    "proofHash": { "type": "string" },
+    "tier": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "difficultyLabel": { "type": "string" },
+    "title": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["repository", "commitSha", "filePath", "lineStart", "lineEnd", "declarationName", "license", "url", "exportMode"]
+    },
+    "verification": {
+      "type": "object",
+      "required": ["kernelCheckedLocally", "status", "axioms", "notes"]
+    },
+    "leanCode": { "type": "string" },
+    "theoremExprId": { "type": "string" },
+    "expressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "leanType", "binders", "domain", "display", "role"]
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "parentScopeId", "label", "hypotheses"]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "lineNumber", "tactic", "scopeId", "goalBefore", "goalAfter", "referencedExprIds", "referencedDecls", "opaqueCompression"]
+      }
+    },
+    "learnerBrief": {
+      "type": "object",
+      "required": ["persona", "background", "goal", "timeBudgetMinutes", "examFocus"]
+    },
+    "unsupportedMetadata": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

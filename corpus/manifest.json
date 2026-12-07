@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "corpusName": "Proof Explanation Studio — 3-Tier Compact Mathlib4 Ladder",
+  "mathlibCommit": "c2eaf807294d861704d89fbb9b72dba704741f0a",
+  "license": "Apache-2.0 (Mathlib4 declarations); MIT/course project annotations",
+  "designPrinciple": "Three compact Lean 4 proofs (<= 9 lines each) spanning Trivial -> College-Hard -> Professor-Hard so participants examine conceptual difficulty without reading fatigue.",
+  "proofs": [
+    {
+      "proofId": "tier1_compl_union",
+      "tier": 1,
+      "shortLabel": "Tier 1 · Trivial",
+      "file": "tier1_compl_union.proof.json"
+    },
+    {
+      "proofId": "tier2_ivt_preconnected",
+      "tier": 2,
+      "shortLabel": "Tier 2 · College-Hard",
+      "file": "tier2_ivt_preconnected.proof.json"
+    },
+    {
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "tier": 3,
+      "shortLabel": "Tier 3 · Professor-Hard",
+      "file": "tier3_tychonoff_ultrafilter.proof.json"
+    }
+  ]
+}

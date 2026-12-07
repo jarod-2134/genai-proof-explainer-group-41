@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "render_plan.schema.json",
+  "title": "RenderPlan",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "toolsetVersion",
+    "planId",
+    "proposalId",
+    "proofId",
+    "proofHash",
+    "canvas",
+    "operations",
+    "steps",
+    "probes"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "toolsetVersion": { "const": "1.0.0" },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"]
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tool", "proofRef"]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stepId", "title", "caption", "eventRef", "highlightIds", "visibleIds"]
+      }
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["probeId", "label", "kind", "options"]
+      }
+    }
+  }
+}

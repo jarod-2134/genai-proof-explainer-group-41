@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tool_request.schema.json",
+  "title": "ToolRequest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "proposalId",
+    "proofId",
+    "capabilityName",
+    "intendedOperation",
+    "whyNeeded",
+    "requiredMathChecks",
+    "fallbackUsed"
+  ]
+}

@@ -25,3 +25,5 @@ node_modules/
 /data/private/
 /outputs/
 /models/
+/hw/
+/runs/study_responses/*.json

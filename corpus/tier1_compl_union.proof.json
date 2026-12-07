@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "proofId": "tier1_compl_union",
+  "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+  "tier": 1,
+  "difficultyLabel": "Tier 1 · Trivial (Introductory Set Theory)",
+  "title": "De Morgan's Law for Set Union (Set.compl_union)",
+  "source": {
+    "repository": "leanprover-community/mathlib4",
+    "commitSha": "c2eaf807294d861704d89fbb9b72dba704741f0a",
+    "filePath": "Mathlib/Order/BooleanAlgebra/Set.lean",
+    "lineStart": 118,
+    "lineEnd": 119,
+    "declarationName": "Set.compl_union",
+    "license": "Apache-2.0",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/c2eaf807294d861704d89fbb9b72dba704741f0a/Mathlib/Order/BooleanAlgebra/Set.lean#L118-L119",
+    "exportMode": "pinned_mathlib4_cached_record_with_disclosed_annotations"
+  },
+  "verification": {
+    "kernelCheckedLocally": false,
+    "status": "pinned_mathlib4_source_disclosed_cache",
+    "axioms": [
+      "propext"
+    ],
+    "notes": "Verbatim Mathlib4 theorem from pinned commit c2eaf807294d861704d89fbb9b72dba704741f0a. Mathlib delegates directly to BooleanAlgebra.compl_sup; the elementwise ext/not_or unfolding is listed explicitly as a disclosed opaque-compression annotation rather than a live Lean InfoTree trace."
+  },
+  "leanCode": "theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=\n  compl_sup",
+  "leanLineCount": 2,
+  "theoremExprId": "expr_thm",
+  "expressions": [
+    {
+      "id": "expr_alpha",
+      "leanType": "Type u",
+      "binders": [
+        "{α : Type u}"
+      ],
+      "domain": "Ambient universe α",
+      "display": "α : Type u",
+      "role": "universe"
+    },
+    {
+      "id": "expr_s",
+      "leanType": "Set α",
+      "binders": [
+        "(s : Set α)"
+      ],
+      "domain": "Subset of ambient universe α",
+      "display": "s : Set α",
+      "role": "object"
+    },
+    {
+      "id": "expr_t",
+      "leanType": "Set α",
+      "binders": [
+        "(t : Set α)"
+      ],
+      "domain": "Subset of ambient universe α",
+      "display": "t : Set α",
+      "role": "object"
+    },
+    {
+      "id": "expr_lhs",
+      "leanType": "Set α",
+      "binders": [],
+      "domain": "Elements of α outside s ∪ t",
+      "display": "(s ∪ t)ᶜ",
+      "role": "expression"
+    },
+    {
+      "id": "expr_rhs",
+      "leanType": "Set α",
+      "binders": [],
+      "domain": "Elements of α outside s AND outside t",
+      "display": "sᶜ ∩ tᶜ",
+      "role": "expression"
+    },
+    {
+      "id": "expr_thm",
+      "leanType": "∀ (s t : Set α), (s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+      "binders": [
+        "{α : Type u}",
+        "(s t : Set α)"
+      ],
+      "domain": "Equality of sets in fixed universe α",
+      "display": "(s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+      "role": "theorem"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "scope_root",
+      "parentScopeId": null,
+      "label": "Theorem root scope",
+      "hypotheses": [
+        {
+          "id": "hyp_alpha",
+          "name": "α",
+          "type": "Type u"
+        },
+        {
+          "id": "hyp_s",
+          "name": "s",
+          "type": "Set α"
+        },
+        {
+          "id": "hyp_t",
+          "name": "t",
+          "type": "Set α"
+        }
+      ]
+    },
+    {
+      "id": "scope_elem",
+      "parentScopeId": "scope_root",
+      "label": "Pointwise extensionality view (inside compl_sup / Set.ext)",
+      "hypotheses": [
+        {
+          "id": "hyp_x",
+          "name": "x",
+          "type": "α"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_1_decl",
+      "lineNumber": 118,
+      "tactic": "theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+      "scopeId": "scope_root",
+      "goalBefore": "(s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+      "goalAfter": "(s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+      "referencedExprIds": [
+        "expr_alpha",
+        "expr_s",
+        "expr_t",
+        "expr_lhs",
+        "expr_rhs",
+        "expr_thm"
+      ],
+      "referencedDecls": [
+        "Set.compl_union"
+      ],
+      "opaqueCompression": false
+    },
+    {
+      "id": "ev_2_compl_sup",
+      "lineNumber": 119,
+      "tactic": "compl_sup",
+      "scopeId": "scope_elem",
+      "goalBefore": "(s ∪ t)ᶜ = sᶜ ∩ tᶜ",
+      "goalAfter": "Goals accomplished (via BooleanAlgebra instance on Set α; pointwise ¬(x ∈ s ∨ x ∈ t) ↔ ¬(x ∈ s) ∧ ¬(x ∈ t))",
+      "referencedExprIds": [
+        "expr_lhs",
+        "expr_rhs",
+        "expr_thm"
+      ],
+      "referencedDecls": [
+        "compl_sup",
+        "Set.instBooleanAlgebra",
+        "not_or"
+      ],
+      "opaqueCompression": true
+    }
+  ],
+  "learnerBrief": {
+    "persona": "First-year undergraduate encountering formal Lean 4 set proofs",
+    "background": "Knows basic Venn diagrams and logical AND/OR/NOT, new to Lean 4 BooleanAlgebra abstractions.",
+    "goal": "Understand why being outside the union equals being outside both sets, why the ambient universe α matters, and why Mathlib proves it in one word (compl_sup).",
+    "timeBudgetMinutes": 5,
+    "examFocus": [
+      "ambient universe α",
+      "inclusive union vs intersection",
+      "universal quantification over all x : α",
+      "opaque BooleanAlgebra delegation (compl_sup)"
+    ]
+  },
+  "unsupportedMetadata": [
+    "Live Lean 4 InfoTree tactic state snapshots not extracted locally (Lean toolchain absent); ev_2_compl_sup marks BooleanAlgebra/not_or compression explicitly."
+  ]
+}

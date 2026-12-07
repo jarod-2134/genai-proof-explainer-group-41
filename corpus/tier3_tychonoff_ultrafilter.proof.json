@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.0.0",
+  "proofId": "tier3_tychonoff_ultrafilter",
+  "proofHash": "sha256:3ad48ebb34c132f96a0f39f791a1a8c339d9959758419b687751e4b4657947cd",
+  "tier": 3,
+  "difficultyLabel": "Tier 3 · Hard for a Professor (Infinite Products, Ultrafilters & Choice)",
+  "title": "Tychonoff's Theorem via Ultrafilters (isCompact_pi_infinite)",
+  "source": {
+    "repository": "leanprover-community/mathlib4",
+    "commitSha": "c2eaf807294d861704d89fbb9b72dba704741f0a",
+    "filePath": "Mathlib/Topology/Compactness/Compact.lean",
+    "lineStart": 1163,
+    "lineEnd": 1171,
+    "declarationName": "isCompact_pi_infinite",
+    "license": "Apache-2.0",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/c2eaf807294d861704d89fbb9b72dba704741f0a/Mathlib/Topology/Compactness/Compact.lean#L1163-L1171",
+    "exportMode": "pinned_mathlib4_cached_record_with_disclosed_annotations"
+  },
+  "verification": {
+    "kernelCheckedLocally": false,
+    "status": "pinned_mathlib4_source_disclosed_cache",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "notes": "Verbatim Mathlib4 proof of Tychonoff's theorem from pinned commit c2eaf807294d861704d89fbb9b72dba704741f0a. Uses Classical.choice via the `choose` tactic (and ultrafilter existence/characterization), reflecting the mathematical equivalence of Tychonoff's theorem with the Axiom of Choice."
+  },
+  "leanCode": "theorem isCompact_pi_infinite {s : ∀ i, Set (X i)} :\n    (∀ i, IsCompact (s i)) → IsCompact { x : ∀ i, X i | ∀ i, x i ∈ s i } := by\n  simp only [isCompact_iff_ultrafilter_le_nhds, nhds_pi, le_pi, le_principal_iff]\n  intro h f hfs\n  have : ∀ i : ι, ∃ x, x ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 x) := by\n    refine fun i => h i (f.map _) (mem_map.2 ?_)\n    exact mem_of_superset hfs fun x hx => hx i\n  choose x hx using this\n  exact ⟨x, fun i => (hx i).left, fun i => (hx i).right⟩",
+  "leanLineCount": 9,
+  "theoremExprId": "expr_thm",
+  "expressions": [
+    {
+      "id": "expr_index_spaces",
+      "leanType": "{ι : Type u_1} {X : ι → Type u_2} [∀ i, TopologicalSpace (X i)]",
+      "binders": [
+        "{ι : Type u_1}",
+        "{X : ι → Type u_2}"
+      ],
+      "domain": "Arbitrary (possibly infinite/uncountable) family of topological spaces",
+      "display": "Family of spaces X i over arbitrary index ι",
+      "role": "universe"
+    },
+    {
+      "id": "expr_compact_factors",
+      "leanType": "(s : ∀ i, Set (X i)) (h : ∀ i, IsCompact (s i))",
+      "binders": [
+        "{s : ∀ i, Set (X i)}"
+      ],
+      "domain": "Compact subset s i inside each coordinate space X i",
+      "display": "∀ i, IsCompact (s i)",
+      "role": "assumption"
+    },
+    {
+      "id": "expr_product_set",
+      "leanType": "Set (∀ i, X i)",
+      "binders": [],
+      "domain": "Product set Πᵢ sᵢ in the product topology",
+      "display": "{ x : ∀ i, X i | ∀ i, x i ∈ s i }",
+      "role": "object"
+    },
+    {
+      "id": "expr_ultrafilter_f",
+      "leanType": "(f : Ultrafilter (∀ i, X i)) (hfs : {x | ∀ i, x i ∈ s i} ∈ f)",
+      "binders": [
+        "(f : Ultrafilter (∀ i, X i))"
+      ],
+      "domain": "Arbitrary ultrafilter living on the product set Πᵢ sᵢ",
+      "display": "f : Ultrafilter (∀ i, X i), Πᵢ sᵢ ∈ f",
+      "role": "assumption"
+    },
+    {
+      "id": "expr_pushforward",
+      "leanType": "Ultrafilter.map (Function.eval i) f",
+      "binders": [
+        "(i : ι)"
+      ],
+      "domain": "Coordinatewise pushforward ultrafilter on X i (remains an ultrafilter!)",
+      "display": "f.map (Function.eval i) : Ultrafilter (X i)",
+      "role": "transformation"
+    },
+    {
+      "id": "expr_coord_limits",
+      "leanType": "∀ i : ι, ∃ x, x ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 x)",
+      "binders": [
+        "(i : ι)"
+      ],
+      "domain": "Per-coordinate limit existence from compactness of s i",
+      "display": "∀ i, ∃ xᵢ ∈ s i, evalᵢ(f) → 𝓝 xᵢ",
+      "role": "construction"
+    },
+    {
+      "id": "expr_choice_point",
+      "leanType": "x : ∀ i, X i  with  ∀ i, x i ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 (x i))",
+      "binders": [],
+      "domain": "Global product point assembled simultaneously across all i : ι via Axiom of Choice",
+      "display": "choose x hx : ∀ i, X i",
+      "role": "construction"
+    },
+    {
+      "id": "expr_thm",
+      "leanType": "(∀ i, IsCompact (s i)) → IsCompact { x : ∀ i, X i | ∀ i, x i ∈ s i }",
+      "binders": [],
+      "domain": "Tychonoff's theorem for arbitrary products of compact sets",
+      "display": "(∀ i, IsCompact (s i)) → IsCompact (Πᵢ sᵢ)",
+      "role": "theorem"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "scope_root",
+      "parentScopeId": null,
+      "label": "Theorem root scope",
+      "hypotheses": [
+        {
+          "id": "hyp_spaces",
+          "name": "X",
+          "type": "ι → Type u_2 with ∀ i, TopologicalSpace (X i)"
+        },
+        {
+          "id": "hyp_s",
+          "name": "s",
+          "type": "∀ i, Set (X i)"
+        }
+      ]
+    },
+    {
+      "id": "scope_ultrafilter",
+      "parentScopeId": "scope_root",
+      "label": "After simp only & intro h f hfs",
+      "hypotheses": [
+        {
+          "id": "hyp_h",
+          "name": "h",
+          "type": "∀ i (g : Ultrafilter (X i)), s i ∈ g → ∃ x ∈ s i, ↑g ≤ 𝓝 x"
+        },
+        {
+          "id": "hyp_f",
+          "name": "f",
+          "type": "Ultrafilter (∀ i, X i)"
+        },
+        {
+          "id": "hyp_hfs",
+          "name": "hfs",
+          "type": "{x | ∀ i, x i ∈ s i} ∈ f"
+        }
+      ]
+    },
+    {
+      "id": "scope_coord_i",
+      "parentScopeId": "scope_ultrafilter",
+      "label": "Inside have : ∀ i : ι, ...",
+      "hypotheses": [
+        {
+          "id": "hyp_i",
+          "name": "i",
+          "type": "ι"
+        }
+      ]
+    },
+    {
+      "id": "scope_chosen",
+      "parentScopeId": "scope_ultrafilter",
+      "label": "After choose x hx using this",
+      "hypotheses": [
+        {
+          "id": "hyp_x",
+          "name": "x",
+          "type": "∀ i, X i"
+        },
+        {
+          "id": "hyp_hx",
+          "name": "hx",
+          "type": "∀ i, x i ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 (x i))"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_1_simp_rewrite",
+      "lineNumber": 1165,
+      "tactic": "simp only [isCompact_iff_ultrafilter_le_nhds, nhds_pi, le_pi, le_principal_iff]",
+      "scopeId": "scope_root",
+      "goalBefore": "(∀ i, IsCompact (s i)) → IsCompact {x | ∀ i, x i ∈ s i}",
+      "goalAfter": "(∀ i (g : Ultrafilter (X i)), s i ∈ g → ∃ x ∈ s i, ↑g ≤ 𝓝 x) → ∀ (f : Ultrafilter (∀ i, X i)), {x | ∀ i, x i ∈ s i} ∈ f → ∃ x, (∀ i, x i ∈ s i) ∧ ∀ i, Tendsto (eval i) f (𝓝 (x i))",
+      "referencedExprIds": [
+        "expr_compact_factors",
+        "expr_product_set",
+        "expr_thm"
+      ],
+      "referencedDecls": [
+        "isCompact_iff_ultrafilter_le_nhds",
+        "nhds_pi",
+        "le_pi",
+        "le_principal_iff"
+      ],
+      "opaqueCompression": true
+    },
+    {
+      "id": "ev_2_intro",
+      "lineNumber": 1166,
+      "tactic": "intro h f hfs",
+      "scopeId": "scope_ultrafilter",
+      "goalBefore": "(∀ i, ...) → ∀ f, {x | ∀ i, x i ∈ s i} ∈ f → ∃ x, ...",
+      "goalAfter": "h, f, hfs ⊢ ∃ x, (∀ i, x i ∈ s i) ∧ ∀ i, Tendsto (Function.eval i) f (𝓝 (x i))",
+      "referencedExprIds": [
+        "expr_compact_factors",
+        "expr_ultrafilter_f"
+      ],
+      "referencedDecls": [],
+      "opaqueCompression": false
+    },
+    {
+      "id": "ev_3_pushforward",
+      "lineNumber": 1168,
+      "tactic": "refine fun i => h i (f.map _) (mem_map.2 ?_); exact mem_of_superset hfs fun x hx => hx i",
+      "scopeId": "scope_coord_i",
+      "goalBefore": "∀ i : ι, ∃ x, x ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 x)",
+      "goalAfter": "this : ∀ i : ι, ∃ x, x ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 x)",
+      "referencedExprIds": [
+        "expr_ultrafilter_f",
+        "expr_pushforward",
+        "expr_coord_limits"
+      ],
+      "referencedDecls": [
+        "Ultrafilter.map",
+        "Function.eval",
+        "mem_map",
+        "mem_of_superset"
+      ],
+      "opaqueCompression": false
+    },
+    {
+      "id": "ev_4_choose",
+      "lineNumber": 1170,
+      "tactic": "choose x hx using this",
+      "scopeId": "scope_chosen",
+      "goalBefore": "this : ∀ i : ι, ∃ x, x ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 x)",
+      "goalAfter": "x : ∀ i, X i, hx : ∀ i, x i ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 (x i))",
+      "referencedExprIds": [
+        "expr_coord_limits",
+        "expr_choice_point"
+      ],
+      "referencedDecls": [
+        "Classical.choose",
+        "Classical.choose_spec"
+      ],
+      "opaqueCompression": false
+    },
+    {
+      "id": "ev_5_exact",
+      "lineNumber": 1171,
+      "tactic": "exact ⟨x, fun i => (hx i).left, fun i => (hx i).right⟩",
+      "scopeId": "scope_chosen",
+      "goalBefore": "∃ x, (∀ i, x i ∈ s i) ∧ ∀ i, Tendsto (Function.eval i) f (𝓝 (x i))",
+      "goalAfter": "Goals accomplished",
+      "referencedExprIds": [
+        "expr_choice_point",
+        "expr_product_set",
+        "expr_thm"
+      ],
+      "referencedDecls": [],
+      "opaqueCompression": false
+    }
+  ],
+  "learnerBrief": {
+    "persona": "Mathematics faculty member / PhD researcher outside Bourbaki filter topology (e.g., algebra, PDEs, or applied math) reviewing a 9-line Lean 4 proof",
+    "background": "Knows open-cover compactness and Tychonoff's theorem conceptually, but not Lean's filter/ultrafilter machinery (`Ultrafilter.map`, `nhds_pi`, `le_pi`).",
+    "goal": "Quickly unpack without mental fatigue how these 9 lines work: what `simp only` silently rewrites, why pushing forward an ultrafilter along each projection preserves ultramaximality (unlike ordinary filters/nets), where Axiom of Choice (`choose`) enters, and why coordinatewise convergence yields product-topology convergence.",
+    "timeBudgetMinutes": 10,
+    "examFocus": [
+      "simp only three-part translation (compactness↔ultrafilters, nhds_pi, le_pi)",
+      "pushforward of ultrafilter stays an ultrafilter",
+      "mem_of_superset containment",
+      "simultaneous Axiom of Choice via choose"
+    ]
+  },
+  "unsupportedMetadata": [
+    "Live Lean 4 InfoTree snapshots not extracted locally; ev_1_simp_rewrite marks the 4-lemma simp rewrite as opaqueCompression=true so explanations must unpack it faithfully."
+  ]
+}

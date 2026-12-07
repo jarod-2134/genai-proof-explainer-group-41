@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "baselineId": "qwen3.5-0.8b-failed-baseline",
+  "modelName": "Qwen3.5-0.8B",
+  "parameterCount": "0.8B",
+  "status": "disqualified_failed_baseline",
+  "courseContext": "Suggested on page 3 of the course Research Project Description as an everyday-hardware proof-of-concept small model.",
+  "whyEvaluated": "Initially considered as the small-model baseline for local laptop execution across the 3-tier Lean 4 proof ladder.",
+  "failureSummary": "Qualitatively unusable on Tier 2 (Order Topology IVT) and Tier 3 (Ultrafilter Tychonoff): failed to preserve Lean 4 type/scope bindings, hallucinated textbook calculus/open-cover steps disconnected from the actual Lean proof terms, and frequently broke structured JSON/correspondence contracts.",
+  "whyDisqualifiedForStudy": "Including a 0.8B model that collapses structurally on college- and professor-tier Lean 4 proofs would make the comparative evaluation unfair to our primary research question ('Can an LLM find an optimal mathematically faithful explanation?'). Instead of testing explanation quality, it only measured sub-billion capacity collapse.",
+  "tierObservations": [
+    {
+      "tier": 1,
+      "proofId": "tier1_compl_union",
+      "outcome": "fragile_partial",
+      "observation": "Could paraphrase De Morgan's Law informally in prose, but struggled to bind formal Lean IDs, ambient universe α, and structured SVG coordinates reliably."
+    },
+    {
+      "tier": 2,
+      "proofId": "tier2_ivt_preconnected",
+      "outcome": "failed_unfaithful",
+      "observation": "Ignored Mathlib's PreconnectedSpace closed-set covering (isClosed_le, le_total, le_antisymm) and hallucinated generic calculus bisection prose while dropping required proof references."
+    },
+    {
+      "tier": 3,
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "outcome": "failed_collapse",
+      "observation": "Unable to unpack `isCompact_iff_ultrafilter_le_nhds`, `nhds_pi`, `Ultrafilter.map`, or `choose`; produced incoherent or malformed outputs unusable for mathematical examination."
+    }
+  ],
+  "replacementDesign": {
+    "rationale": "Replaced with a fair, capable paired comparison: GPT-6.1 Terra (medium reasoning) vs GPT-6.2 Astra (xhigh reasoning), testing how model scale and reasoning effort affect fidelity, representation choice, and higher-proof unpacking.",
+    "models": [
+      { "modelId": "gpt-6.1-terra", "reasoningEffort": "medium", "role": "Lighter/faster model on medium reasoning" },
+      { "modelId": "gpt-6.2-astra", "reasoningEffort": "xhigh", "role": "Frontier large model on extra-high reasoning" }
+    ]
+  },
+  "disclosureNote": "Documented as an exploratory qualitative baseline rejection; no fabricated numeric benchmark scores are reported for Qwen3.5-0.8B."
+}

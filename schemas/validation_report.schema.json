@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "validation_report.schema.json",
+  "title": "ValidationReport",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "proofId",
+    "proposalId",
+    "acceptedForRender",
+    "status",
+    "checks",
+    "metrics",
+    "errors",
+    "warnings",
+    "outstandingReview"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "studyProtocol": {
+    "title": "Proof Explanation Studio — Blinded Compact-Proof Evaluation Protocol",
+    "design": "Within-subject counterbalanced comparison across 3 compact Lean 4 proofs (Trivial -> College-Hard -> Professor-Hard), comparing Reviewed Source-Linked Text vs AI-Chosen Visual Explanation (and model-tier comparison between GPT-6.1 Terra medium vs GPT-6.2 Astra xhigh).",
+    "fatigueMitigation": "All 3 proofs are strictly under 10 lines of Lean 4 (2, 8, and 9 lines) so participants examine deep conceptual differences without reading fatigue (20-30 min total session).",
+    "scoringScale": {
+      "assumptions": "0-2 (identifies critical formal assumptions/scopes accurately)",
+      "keyInference": "0-2 (reconstructs why the central formal step works)",
+      "transfer": "0-2 (applies or breaks the argument on a modified scenario)",
+      "totalRange": "0-6 per proof",
+      "separateObservations": ["confidence_1_to_5", "clarity_preference_1_to_5", "time_seconds"]
+    },
+    "consentAndEthics": "Participants receive an information sheet, provide explicit opt-in consent before starting, and all exported logs are anonymized (pseudonymous participant codes only; no names, emails, or IP addresses stored)."
+  },
+  "proofs": {
+    "tier1_compl_union": {
+      "reviewedTextBaseline": {
+        "title": "Reviewed Source-Linked Text Explanation — Set.compl_union",
+        "prerequisites": "Sets s, t : Set α live in one fixed ambient universe α. Complement sᶜ is {x : α | x ∉ s}; union s ∪ t is inclusive ({x | x ∈ s ∨ x ∈ t}).",
+        "text": "In Mathlib4, Set.compl_union proves (s ∪ t)ᶜ = sᶜ ∩ tᶜ by applying the general Boolean algebra lemma compl_sup. Because Set α forms a BooleanAlgebra under ∪ (sup), ∩ (inf), and ᶜ (compl) over the fixed universe α, extensionality reduces equality of sets to checking an arbitrary x : α. An element x belongs to (s ∪ t)ᶜ iff ¬(x ∈ s ∨ x ∈ t), which by propositional De Morgan (not_or) holds iff ¬(x ∈ s) ∧ ¬(x ∈ t), i.e. x ∈ sᶜ ∩ tᶜ. Note that this holds universally for every s, t : Set α, including empty, disjoint, or overlapping sets.",
+        "provenance": "source_derived (human-reviewed baseline)"
+      },
+      "rubricQuestions": [
+        {
+          "dimension": "assumptions",
+          "prompt": "Why does (s ∪ t)ᶜ require fixing an ambient type α, and does the proof assume s and t overlap or are nonempty?",
+          "anchor2": "Explains that complement is relative to α (Set α) and that the proof works for all s, t : Set α (including empty or disjoint sets).",
+          "anchor1": "Mentions either ambient universe α or non-dependence on overlap, but misses the other."
+        },
+        {
+          "dimension": "keyInference",
+          "prompt": "What logical equivalence sits inside Mathlib's one-word proof `compl_sup` when specialized to sets?",
+          "anchor2": "Connects BooleanAlgebra instance on Set α to pointwise extensionality: ¬(x ∈ s ∨ x ∈ t) ↔ ¬(x ∈ s) ∧ ¬(x ∈ t).",
+          "anchor1": "States De Morgan informally without linking to pointwise membership or BooleanAlgebra."
+        },
+        {
+          "dimension": "transfer",
+          "prompt": "Suppose someone claims (s ∩ t)ᶜ = sᶜ ∩ tᶜ. Give a counterexample element x and explain which logical step fails.",
+          "anchor2": "Places x ∈ s \\ t (or t \\ s): x ∉ s ∩ t so x ∈ (s ∩ t)ᶜ, yet x ∉ sᶜ ∩ tᶜ; negation swaps ∧ to ∨, not ∧.",
+          "anchor1": "Gives a valid counterexample or notes ∧→∨, but not both clearly."
+        }
+      ]
+    },
+    "tier2_ivt_preconnected": {
+      "reviewedTextBaseline": {
+        "title": "Reviewed Source-Linked Text Explanation — intermediate_value_univ₂",
+        "prerequisites": "A PreconnectedSpace X cannot be written as the union of two disjoint nonempty closed subsets (isPreconnected_closed_iff). OrderClosedTopology α means {(u,v) | u ≤ v} is closed in α × α, so {x | f x ≤ g x} is closed whenever f, g are continuous (isClosed_le).",
+        "text": "Mathlib4's intermediate_value_univ₂ proves that continuous maps f, g : X → α on a PreconnectedSpace X with f a ≤ g a and g b ≤ f b must meet at some x (f x = g x). Rather than using bisection or suprema on ℝ, lines 75–77 define two closed sets U = {x | f x ≤ g x} and V = {x | g x ≤ f x} (closed by isClosed_le via OrderClosedTopology). Because α is a LinearOrder, le_total guarantees U ∪ V = univ. Witness a shows a ∈ U and witness b shows b ∈ V. By isPreconnected_closed_iff applied to PreconnectedSpace.isPreconnected_univ, two closed sets covering a preconnected space that each meet it must intersect—giving x with both f x ≤ g x (hfg) and g x ≤ f x (hgf). Finally, line 78 applies le_antisymm to conclude f x = g x.",
+        "provenance": "source_derived (human-reviewed baseline)"
+      },
+      "rubricQuestions": [
+        {
+          "dimension": "assumptions",
+          "prompt": "Which two order/topological properties of the codomain α are essential in lines 76–78, and what role does each play?",
+          "anchor2": "Identifies OrderClosedTopology (makes {x | f x ≤ g x} and {x | g x ≤ f x} closed via isClosed_le) AND LinearOrder (provides le_total to cover X and le_antisymm to deduce f x = g x).",
+          "anchor1": "Names one property and role correctly, or mentions continuity without linking to closed sets/order."
+        },
+        {
+          "dimension": "keyInference",
+          "prompt": "Why does Mathlib's proof NOT need suprema or bisection, and what forces U ∩ V to be nonempty?",
+          "anchor2": "PreconnectedSpace forbids decomposing X into two nonempty disjoint closed subsets; since U and V are closed, cover X (le_total), and contain a and b respectively, their intersection must contain some x.",
+          "anchor1": "Mentions connectedness prevents splitting, without specifying both closedness and full coverage."
+        },
+        {
+          "dimension": "transfer",
+          "prompt": "What breaks in this exact proof if X = [0,1] ∪ [2,3] (disconnected) OR if α is only a partial order (not linear)?",
+          "anchor2": "On [0,1] ∪ [2,3], PreconnectedSpace fails (U=[0,1], V=[2,3] are disjoint closed sets). In a partial order, le_total fails so U ∪ V may omit points where f x and g x are incomparable.",
+          "anchor1": "Correctly explains one of the two breakages."
+        }
+      ]
+    },
+    "tier3_tychonoff_ultrafilter": {
+      "reviewedTextBaseline": {
+        "title": "Reviewed Source-Linked Text Explanation — isCompact_pi_infinite (Tychonoff)",
+        "prerequisites": "In Mathlib4, IsCompact s ↔ every Ultrafilter g containing s converges to some x ∈ s (↑g ≤ 𝓝 x). In the product topology, convergence of a filter f to x (↑f ≤ 𝓝 x) is equivalent to coordinatewise convergence Tendsto (eval i) f (𝓝 (x i)) for all i (nhds_pi + le_pi).",
+        "text": "Line 1165 rewrites Tychonoff's theorem using four equivalences at once: compactness via ultrafilter convergence (isCompact_iff_ultrafilter_le_nhds), product neighborhoods (nhds_pi), order on product filters (le_pi), and principal filter membership (le_principal_iff). Given h (each s i compact) and an ultrafilter f on the product space containing Πᵢ sᵢ (hfs), line 1168 pushes f forward along each coordinate projection eval i to obtain f.map (eval i). Crucially, the image of an ultrafilter is still an ultrafilter, and mem_of_superset shows s i ∈ f.map (eval i) because every x ∈ Πᵢ sᵢ has x i ∈ s i. Applying h i produces, for each coordinate i, some limit xᵢ ∈ s i with eval i(f) → 𝓝 xᵢ. Line 1170 invokes Classical.choose (`choose x hx`) simultaneously across all i : ι to assemble one global point x : ∀ i, X i. Line 1171 packages x with its coordinatewise membership and convergence, completing Tychonoff's theorem.",
+        "provenance": "source_derived (human-reviewed baseline)"
+      },
+      "rubricQuestions": [
+        {
+          "dimension": "assumptions",
+          "prompt": "Why does this proof require f to be an Ultrafilter rather than an arbitrary Filter, and where does the Axiom of Choice enter?",
+          "anchor2": "Ultrafilters guarantee every pushforward f.map (eval i) is maximal/an ultrafilter so compactness of s i yields an actual limit (not merely a cluster point that might shift across coordinates). Axiom of Choice enters at line 1170 (`choose x hx`) to pick one limit xᵢ simultaneously for infinitely many i (and implicitly in ultrafilter existence).",
+          "anchor1": "Correctly explains either why ultrafilters matter or where `choose` invokes Choice, but not both."
+        },
+        {
+          "dimension": "keyInference",
+          "prompt": "What are the three conceptual bridges compressed into line 1165 (`simp only [isCompact_iff_ultrafilter_le_nhds, nhds_pi, le_pi, le_principal_iff]`)?",
+          "anchor2": "Translates compactness to ultrafilter convergence, product neighborhood filter to infimum of coordinate pullbacks (nhds_pi), and global convergence to coordinatewise Tendsto (le_pi).",
+          "anchor1": "Explains compactness-to-ultrafilters or coordinatewise convergence partially."
+        },
+        {
+          "dimension": "transfer",
+          "prompt": "If we replace the product topology with the box topology (where infinitely many coordinates can be constrained simultaneously), which lemma on line 1165 fails and why?",
+          "anchor2": "`nhds_pi` / `le_pi` fails: coordinatewise convergence Tendsto (eval i) f (𝓝 (x i)) for all i no longer implies convergence in the box topology, because box neighborhoods restrict infinitely many coordinates at once.",
+          "anchor1": "Identifies that box topology breaks coordinatewise convergence without linking to `nhds_pi`/`le_pi`."
+        }
+      ]
+    }
+  }
+}

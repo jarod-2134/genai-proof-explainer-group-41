@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "representation_proposal.schema.json",
+  "title": "RepresentationProposal",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "proposalId",
+    "proofId",
+    "proofHash",
+    "modelId",
+    "reasoningEffort",
+    "draftNumber",
+    "learnerBrief",
+    "world",
+    "medium",
+    "narrativeSummary",
+    "coreInsight",
+    "correspondence",
+    "claims",
+    "limits",
+    "alternatives",
+    "selfAssessment"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "proposalId": { "type": "string" },
+    "proofId": { "type": "string" },
+    "proofHash": { "type": "string" },
+    "modelId": { "type": "string" },
+    "reasoningEffort": { "type": "string" },
+    "draftNumber": { "type": "integer", "minimum": 1 },
+    "learnerBrief": { "type": "string" },
+    "world": { "type": "string" },
+    "medium": { "type": "string" },
+    "narrativeSummary": { "type": "string" },
+    "coreInsight": { "type": "string" },
+    "correspondence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "visualElement", "formalRefId", "scopeId", "explanation", "provenance"],
+        "properties": {
+          "kind": { "enum": ["object", "assumption", "transformation", "branch", "construction", "composition"] },
+          "provenance": { "enum": ["source_derived", "illustrative_instance", "alternative_argument", "intuition_analogy"] }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "formalRefIds", "scopeId", "provenance", "preservesQuantifiers"]
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["world", "whenBetter", "tradeoff"]
+      }
+    },
+    "selfAssessment": {
+      "type": "object",
+      "required": ["critique", "revisionChanges", "targetMisconception"]
+    }
+  }
+}

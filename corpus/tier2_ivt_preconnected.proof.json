@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "proofId": "tier2_ivt_preconnected",
+  "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+  "tier": 2,
+  "difficultyLabel": "Tier 2 · Hard for a College Student (Order Topology & Preconnectedness)",
+  "title": "Intermediate Value Theorem via Preconnected Closed Sets (intermediate_value_univ₂)",
+  "source": {
+    "repository": "leanprover-community/mathlib4",
+    "commitSha": "c2eaf807294d861704d89fbb9b72dba704741f0a",
+    "filePath": "Mathlib/Topology/Order/IntermediateValue.lean",
+    "lineStart": 73,
+    "lineEnd": 78,
+    "declarationName": "intermediate_value_univ₂",
+    "license": "Apache-2.0",
+    "url": "https://github.com/leanprover-community/mathlib4/blob/c2eaf807294d861704d89fbb9b72dba704741f0a/Mathlib/Topology/Order/IntermediateValue.lean#L73-L78",
+    "exportMode": "pinned_mathlib4_cached_record_with_disclosed_annotations"
+  },
+  "verification": {
+    "kernelCheckedLocally": false,
+    "status": "pinned_mathlib4_source_disclosed_cache",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "notes": "Verbatim Mathlib4 theorem from pinned commit c2eaf807294d861704d89fbb9b72dba704741f0a. This 6-line theorem is the topological engine underneath intermediate_value_Icc (line 583, taking X = Icc a b and constant g = t)."
+  },
+  "leanCode": "theorem intermediate_value_univ₂ [PreconnectedSpace X] {a b : X} {f g : X → α}\n    (hf : Continuous f) (hg : Continuous g) (ha : f a ≤ g a) (hb : g b ≤ f b) :\n    ∃ x, f x = g x := by\n  obtain ⟨x, _, hfg, hgf⟩ : (univ ∩ { x | f x ≤ g x ∧ g x ≤ f x }).Nonempty :=\n    isPreconnected_closed_iff.1 PreconnectedSpace.isPreconnected_univ _ _\n      (isClosed_le hf hg) (isClosed_le hg hf) (fun _ _ => le_total _ _)\n      ⟨a, trivial, ha⟩ ⟨b, trivial, hb⟩\n  exact ⟨x, le_antisymm hfg hgf⟩",
+  "leanLineCount": 8,
+  "theoremExprId": "expr_thm",
+  "expressions": [
+    {
+      "id": "expr_space_X",
+      "leanType": "[TopologicalSpace X] [PreconnectedSpace X]",
+      "binders": [
+        "{X : Type u}"
+      ],
+      "domain": "Preconnected topological domain space X",
+      "display": "X with PreconnectedSpace X",
+      "role": "assumption"
+    },
+    {
+      "id": "expr_codomain_alpha",
+      "leanType": "[LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]",
+      "binders": [
+        "{α : Type v}"
+      ],
+      "domain": "Linearly ordered space where {(u,v) | u ≤ v} is closed",
+      "display": "α with LinearOrder & OrderClosedTopology",
+      "role": "assumption"
+    },
+    {
+      "id": "expr_fg",
+      "leanType": "(f g : X → α) (hf : Continuous f) (hg : Continuous g)",
+      "binders": [
+        "{f g : X → α}"
+      ],
+      "domain": "Two continuous maps from X to α",
+      "display": "f, g : X → α continuous",
+      "role": "object"
+    },
+    {
+      "id": "expr_endpoints",
+      "leanType": "(ha : f a ≤ g a) (hb : g b ≤ f b)",
+      "binders": [
+        "{a b : X}"
+      ],
+      "domain": "Witness points where f ≤ g at a and g ≤ f at b",
+      "display": "f a ≤ g a and g b ≤ f b",
+      "role": "assumption"
+    },
+    {
+      "id": "expr_closed_sets",
+      "leanType": "IsClosed {x | f x ≤ g x} ∧ IsClosed {x | g x ≤ f x}",
+      "binders": [],
+      "domain": "Two closed subsets covering X by le_total",
+      "display": "U = {x | f x ≤ g x}, V = {x | g x ≤ f x} closed",
+      "role": "construction"
+    },
+    {
+      "id": "expr_overlap",
+      "leanType": "(univ ∩ { x | f x ≤ g x ∧ g x ≤ f x }).Nonempty",
+      "binders": [],
+      "domain": "Nonempty overlap of U and V forced by preconnectedness",
+      "display": "∃ x, f x ≤ g x ∧ g x ≤ f x",
+      "role": "construction"
+    },
+    {
+      "id": "expr_thm",
+      "leanType": "∃ x : X, f x = g x",
+      "binders": [],
+      "domain": "Existence of a crossing point in X",
+      "display": "∃ x, f x = g x",
+      "role": "theorem"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "scope_root",
+      "parentScopeId": null,
+      "label": "Theorem hypotheses scope",
+      "hypotheses": [
+        {
+          "id": "hyp_preconn",
+          "name": "PreconnectedSpace X",
+          "type": "PreconnectedSpace X"
+        },
+        {
+          "id": "hyp_ordclosed",
+          "name": "OrderClosedTopology α",
+          "type": "OrderClosedTopology α"
+        },
+        {
+          "id": "hyp_hf",
+          "name": "hf",
+          "type": "Continuous f"
+        },
+        {
+          "id": "hyp_hg",
+          "name": "hg",
+          "type": "Continuous g"
+        },
+        {
+          "id": "hyp_ha",
+          "name": "ha",
+          "type": "f a ≤ g a"
+        },
+        {
+          "id": "hyp_hb",
+          "name": "hb",
+          "type": "g b ≤ f b"
+        }
+      ]
+    },
+    {
+      "id": "scope_witness",
+      "parentScopeId": "scope_root",
+      "label": "After obtain ⟨x, _, hfg, hgf⟩",
+      "hypotheses": [
+        {
+          "id": "hyp_x",
+          "name": "x",
+          "type": "X"
+        },
+        {
+          "id": "hyp_hfg",
+          "name": "hfg",
+          "type": "f x ≤ g x"
+        },
+        {
+          "id": "hyp_hgf",
+          "name": "hgf",
+          "type": "g x ≤ f x"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev_1_closed_cover",
+      "lineNumber": 76,
+      "tactic": "isClosed_le hf hg, isClosed_le hg hf, (fun _ _ => le_total _ _)",
+      "scopeId": "scope_root",
+      "goalBefore": "∃ x, f x = g x",
+      "goalAfter": "U = {x | f x ≤ g x} and V = {x | g x ≤ f x} are closed and cover univ",
+      "referencedExprIds": [
+        "expr_codomain_alpha",
+        "expr_fg",
+        "expr_closed_sets"
+      ],
+      "referencedDecls": [
+        "isClosed_le",
+        "le_total"
+      ],
+      "opaqueCompression": false
+    },
+    {
+      "id": "ev_2_preconnected_overlap",
+      "lineNumber": 75,
+      "tactic": "obtain ⟨x, _, hfg, hgf⟩ := isPreconnected_closed_iff.1 PreconnectedSpace.isPreconnected_univ ... ⟨a, trivial, ha⟩ ⟨b, trivial, hb⟩",
+      "scopeId": "scope_witness",
+      "goalBefore": "∃ x, f x = g x",
+      "goalAfter": "x : X, hfg : f x ≤ g x, hgf : g x ≤ f x ⊢ ∃ x, f x = g x",
+      "referencedExprIds": [
+        "expr_space_X",
+        "expr_endpoints",
+        "expr_closed_sets",
+        "expr_overlap"
+      ],
+      "referencedDecls": [
+        "isPreconnected_closed_iff",
+        "PreconnectedSpace.isPreconnected_univ"
+      ],
+      "opaqueCompression": false
+    },
+    {
+      "id": "ev_3_antisymm",
+      "lineNumber": 78,
+      "tactic": "exact ⟨x, le_antisymm hfg hgf⟩",
+      "scopeId": "scope_witness",
+      "goalBefore": "x : X, hfg : f x ≤ g x, hgf : g x ≤ f x ⊢ ∃ x, f x = g x",
+      "goalAfter": "Goals accomplished",
+      "referencedExprIds": [
+        "expr_overlap",
+        "expr_thm"
+      ],
+      "referencedDecls": [
+        "le_antisymm"
+      ],
+      "opaqueCompression": false
+    }
+  ],
+  "learnerBrief": {
+    "persona": "Advanced undergraduate / college mathematics student who knows Calculus IVT by bisection or supremum, but not Mathlib's topological proof",
+    "background": "Comfortable with continuous real functions and basic closed sets, unfamiliar with PreconnectedSpace and OrderClosedTopology.",
+    "goal": "Understand how Mathlib proves IVT in 6 lines WITHOUT bisection or suprema—specifically why two closed sets covering a preconnected space must overlap, where linear order totality and antisymmetry enter, and how this generalizes the 1D park-walk crossing.",
+    "timeBudgetMinutes": 8,
+    "examFocus": [
+      "PreconnectedSpace closed-cover characterization",
+      "OrderClosedTopology -> isClosed_le",
+      "le_total covering + le_antisymm equality",
+      "distinguishing source trace from classical supremum alternative"
+    ]
+  },
+  "unsupportedMetadata": [
+    "Live Lean 4 InfoTree snapshots not extracted locally; typeclass synthesis chain for OrderClosedTopology and PreconnectedSpace is summarized in scopes/expressions."
+  ]
+}

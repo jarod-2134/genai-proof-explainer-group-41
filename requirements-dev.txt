@@ -1,0 +1,3 @@
+# Core prototype server (backend/server.py), validator, and analyzer require Python 3.10+ stdlib ONLY.
+# Optional dev/build dependency for compiling & verifying <=2-page PDF papers (requires Edge or Chrome):
+pymupdf>=1.24.0
