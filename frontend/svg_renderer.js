@@ -7,13 +7,69 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const BADGE_STYLE = {
-  axiom: { fill: "#F6EBE3", stroke: "#A45B2A", text: "#854318" },
-  assumption: { fill: "#DDE8EF", stroke: "#265D70", text: "#1F4B5B" },
-  derived: { fill: "#E3ECDF", stroke: "#2C6745", text: "#205035" },
-  contradiction: { fill: "#FBEAEA", stroke: "#9F2D2D", text: "#7F2020" },
-  instance: { fill: "#EEEBF4", stroke: "#5B527A", text: "#433B5E" },
-  warning: { fill: "#F6EBE3", stroke: "#B85A3A", text: "#853D22" },
+  axiom: { fill: "#FFFFFF", stroke: "#8C161B", text: "#8C161B" },
+  assumption: { fill: "#F2F1EE", stroke: "#242226", text: "#141215" },
+  derived: { fill: "#FFFFFF", stroke: "#5A565B", text: "#141215" },
+  contradiction: { fill: "#8C161B", stroke: "#5B0D11", text: "#FFFFFF" },
+  instance: { fill: "#FFFFFF", stroke: "#8C161B", text: "#8C161B" },
+  warning: { fill: "#FFFFFF", stroke: "#9E181E", text: "#8C161B" },
 };
+
+// Cohesive Alabaster / Obsidian / Lacquer-Crimson palette mapper:
+// Normalizes legacy pastel blue/pink/lavender/sage/peach fills from saved runs
+// without ever altering the immutable runs/*.json files.
+const LEGACY_FOCAL_FILLS = new Set(["#eeebf4", "#e9e6ef", "#f3eef8", "#fbeaea", "#f8e8ec", "#f2edf7"]);
+
+function normalizeHex(raw) {
+  return String(raw || "").trim().toLowerCase();
+}
+
+function isFocalFill(raw) {
+  return LEGACY_FOCAL_FILLS.has(normalizeHex(raw));
+}
+
+function mapSurfaceFill(raw, fallback = "#FFFFFF") {
+  const c = normalizeHex(raw);
+  if (!c) return fallback;
+  if (c === "none" || c === "transparent") return c;
+  // Legacy pastel blues -> crisp pure architectural white
+  if (["#dde8ef", "#eef2f4", "#dcebf2", "#e8eff4", "#dbe8f0", "#e6eef5", "#f0f4f8"].includes(c)) return "#FFFFFF";
+  // Legacy pastel sage/greens -> quiet warm alabaster stone
+  if (["#e3ecdf", "#e8f0e6", "#edf4ea", "#e6efe2", "#f7f8f5", "#f6f7f4"].includes(c)) return "#F3F2EE";
+  // Legacy pastel pinks/lavenders/plums -> crisp pure white (paired with crimson frame & left bar)
+  if (LEGACY_FOCAL_FILLS.has(c)) return "#FFFFFF";
+  // Legacy pastel peach/ochre/tan -> clean architectural warm stone
+  if (["#f6ebe3", "#ece5dc", "#f7efe6", "#f5ece2", "#f2f1ed"].includes(c)) return "#EFECE8";
+  // Pure/near-white stays crisp white
+  if (["#ffffff", "#fff", "#fcfcfa", "#fafaf8", "#f9faf8"].includes(c)) return "#FFFFFF";
+  // Dark fills -> obsidian or lacquer crimson
+  if (["#265d70", "#3d6273", "#1f2d36", "#25343d"].includes(c)) return "#141215";
+  if (["#5b527a", "#a45b2a", "#b85a3a", "#9f2d2d", "#854318"].includes(c)) return "#8C161B";
+  return raw;
+}
+
+function mapStrokeColor(raw, isAccent = false) {
+  const c = normalizeHex(raw);
+  if (!c) return isAccent ? "#8C161B" : "#1E1C20";
+  // Legacy accent tones (ochre, terracotta, plum, danger) -> deep lacquer crimson
+  if (["#b85a3a", "#a45b2a", "#9f2d2d", "#854318", "#5b527a", "#853d22", "#7f2020"].includes(c)) return "#8C161B";
+  // Legacy teal/slate structural borders -> crisp dark obsidian/charcoal
+  if (["#265d70", "#3d6273", "#1f4b5b", "#25343d", "#1f2d36", "#2c6745", "#205035"].includes(c)) {
+    return isAccent ? "#8C161B" : "#1E1C20";
+  }
+  if (["#9fb2be", "#cfd9df", "#6b8191", "#a8bac6", "#52636d"].includes(c)) return "#6E6A70";
+  return raw;
+}
+
+function mapTextColor(raw) {
+  const c = normalizeHex(raw);
+  if (!c) return "#141215";
+  if (["#b85a3a", "#a45b2a", "#9f2d2d", "#854318", "#5b527a", "#7f2020"].includes(c)) return "#8C161B";
+  if (["#265d70", "#3d6273", "#1f4b5b", "#2c6745", "#205035"].includes(c)) return "#141215";
+  if (["#52636d", "#545b5e", "#6b8191"].includes(c)) return "#5C585D";
+  if (["#25343d", "#1f2d36"].includes(c)) return "#141215";
+  return raw;
+}
 
 function el(tag, attrs = {}) {
   const node = document.createElementNS(SVG_NS, tag);
@@ -54,9 +110,9 @@ function addMultilineText(group, x, y, content, attrs = {}) {
     y,
     "font-size": size,
     "font-weight": attrs.weight || "400",
-    fill: attrs.color || "#25343D",
+    fill: mapTextColor(attrs.color || "#141215"),
     "text-anchor": attrs.align || "start",
-    "font-family": "Libron, Segoe UI, sans-serif",
+    "font-family": "Bahnschrift, Segoe UI, Libron, sans-serif",
   });
   lines.forEach((line, idx) => {
     const tspan = el("tspan", {
@@ -111,8 +167,8 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
   defs.appendChild(marker);
   svg.appendChild(defs);
 
-  // Subtle vellum grid
-  const bg = el("rect", { x: 0, y: 0, width, height, fill: "#FCFCFA" });
+  // Crisp alabaster architectural stage
+  const bg = el("rect", { x: 0, y: 0, width, height, fill: "#FAFAF8" });
   svg.appendChild(bg);
 
   // Determine visibility and highlights from step + probes
@@ -189,42 +245,56 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
     }
 
     if (op.tool === "frame") {
+      const focal = isFocalFill(op.fill);
+      const frameStroke = focal ? "#8C161B" : mapStrokeColor(op.stroke || "#6E6A70", false);
       g.appendChild(el("rect", {
         x: op.x,
         y: op.y,
         width: op.w,
         height: op.h,
-        rx: 6,
-        fill: op.fill || "#F7F8F5",
-        stroke: op.stroke || "#9FB2BE",
-        "stroke-width": matchesActiveRef || matchesHighlight ? 2.4 : 1.4,
+        rx: 2,
+        fill: mapSurfaceFill(op.fill, "#F4F3F0"),
+        stroke: frameStroke,
+        "stroke-width": matchesActiveRef || matchesHighlight ? 2.4 : focal ? 1.85 : 1.35,
         "stroke-dasharray": op.dashed ? "6 4" : undefined,
       }));
+      if (focal) {
+        g.appendChild(el("rect", {
+          x: op.x,
+          y: op.y,
+          width: 4.5,
+          height: op.h,
+          fill: "#8C161B",
+        }));
+      }
       if (op.label) {
-        addMultilineText(g, op.x + 12, op.y + 21, op.label, {
+        addMultilineText(g, op.x + (focal ? 15 : 12), op.y + 21, op.label, {
           size: 13,
           weight: "700",
-          color: op.stroke || "#25343D",
+          color: focal ? "#8C161B" : mapStrokeColor(op.stroke, false),
         });
       }
       if (op.subtitle) {
-        addMultilineText(g, op.x + 12, op.y + 37, op.subtitle, {
+        addMultilineText(g, op.x + (focal ? 15 : 12), op.y + 37, op.subtitle, {
           size: 11,
-          color: "#52636D",
+          color: "#5C585D",
         });
       }
     } else if (op.tool === "region") {
-      const opacity = op.opacity !== undefined ? op.opacity : 0.72;
-      const strokeW = matchesActiveRef || matchesHighlight ? 2.8 : 1.6;
+      const opacity = op.opacity !== undefined ? Math.max(op.opacity, 0.90) : 0.96;
+      const focal = isFocalFill(op.fill);
+      const strokeW = matchesActiveRef || matchesHighlight ? 2.8 : focal ? 1.95 : 1.5;
+      const fillMapped = mapSurfaceFill(op.fill, "#FFFFFF");
+      const strokeMapped = focal ? "#8C161B" : mapStrokeColor(op.stroke, false);
       if (op.shape === "ellipse") {
         g.appendChild(el("ellipse", {
           cx: op.x + op.w / 2,
           cy: op.y + op.h / 2,
           rx: op.w / 2,
           ry: op.h / 2,
-          fill: op.fill || "#DDE8EF",
+          fill: fillMapped,
           "fill-opacity": opacity,
-          stroke: op.stroke || "#3D6273",
+          stroke: strokeMapped,
           "stroke-width": strokeW,
           "stroke-dasharray": op.dashed ? "6 4" : undefined,
         }));
@@ -234,29 +304,39 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
           y: op.y,
           width: op.w,
           height: op.h,
-          rx: op.shape === "rounded_rect" ? 10 : 2,
-          fill: op.fill || "#E3ECDF",
+          rx: 2,
+          fill: fillMapped,
           "fill-opacity": opacity,
-          stroke: op.stroke || "#3D6273",
+          stroke: strokeMapped,
           "stroke-width": strokeW,
           "stroke-dasharray": op.dashed ? "6 4" : undefined,
         }));
+        if (focal) {
+          g.appendChild(el("rect", {
+            x: op.x,
+            y: op.y,
+            width: 4.5,
+            height: op.h,
+            fill: "#8C161B",
+          }));
+        }
       }
       if (op.label) {
         addMultilineText(g, op.x + op.w / 2, op.y + 20, op.label, {
           size: 13,
           weight: "700",
-          color: "#25343D",
+          color: "#141215",
           align: "middle",
         });
       }
     } else if (op.tool === "curve") {
       const d = op.smooth ? buildSmoothPath(op.points) : buildPolylinePath(op.points);
+      const curveStroke = mapStrokeColor(op.stroke, true);
       g.appendChild(el("path", {
         d,
         fill: "none",
-        stroke: op.stroke || "#265D70",
-        "stroke-width": (op.strokeWidth || 2.5) + (matchesActiveRef || matchesHighlight ? 1.2 : 0),
+        stroke: curveStroke,
+        "stroke-width": (op.strokeWidth || 2.4) + (matchesActiveRef || matchesHighlight ? 1.2 : 0),
         "stroke-linecap": "round",
         "stroke-linejoin": "round",
         "stroke-dasharray": op.dashed ? "7 4" : undefined,
@@ -266,12 +346,12 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
         addMultilineText(g, mid[0] + 6, mid[1] - 10, op.label, {
           size: 12,
           weight: "700",
-          color: op.stroke || "#265D70",
+          color: curveStroke,
         });
       }
     } else if (op.tool === "arrow") {
-      const stroke = op.stroke || "#3D6273";
-      const sw = (op.strokeWidth || 1.9) + (matchesActiveRef || matchesHighlight ? 0.9 : 0);
+      const stroke = mapStrokeColor(op.stroke, true);
+      const sw = (op.strokeWidth || 2.0) + (matchesActiveRef || matchesHighlight ? 0.9 : 0);
       if (op.curved) {
         const mx = (op.x1 + op.x2) / 2;
         const my = (op.y1 + op.y2) / 2 - 26;
@@ -309,15 +389,15 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
         cx: op.x,
         cy: op.y,
         r,
-        fill: op.fill || "#B85A3A",
-        stroke: op.stroke || "#FFFFFF",
+        fill: mapSurfaceFill(op.fill, "#8C161B"),
+        stroke: "#FFFFFF",
         "stroke-width": 2,
       }));
       if (op.label) {
         addMultilineText(g, op.x + r + 6, op.y + 4, op.label, {
           size: 12.5,
           weight: "700",
-          color: "#1F2D36",
+          color: "#141215",
         });
       }
     } else if (op.tool === "badge") {
@@ -330,7 +410,7 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
         y: op.y,
         width: bw,
         height: bh,
-        rx: 4,
+        rx: 2,
         fill: st.fill,
         stroke: st.stroke,
         "stroke-width": matchesActiveRef || matchesHighlight ? 2.2 : 1.2,
@@ -345,7 +425,7 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
       addMultilineText(g, op.x, op.y, op.content, {
         size: op.size || 13,
         weight: op.weight || "400",
-        color: op.color || "#25343D",
+        color: mapTextColor(op.color || "#141215"),
         align: op.align || "start",
       });
     }

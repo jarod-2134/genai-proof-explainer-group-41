@@ -221,13 +221,13 @@ function addSlideShell(opts) {
   if (accentTitle) {
     slide.addText(
       [
-        { text: title, options: { fontFace: 'Bahnschrift', fontSize: 28, bold: true, color: mainCol } },
-        { text: accentTitle, options: { fontFace: 'Bahnschrift', fontSize: 28, bold: true, color: accCol } },
+        { text: title, options: { fontFace: 'Bahnschrift', fontSize: 22.5, bold: true, color: mainCol } },
+        { text: accentTitle, options: { fontFace: 'Bahnschrift', fontSize: 22.5, bold: true, color: accCol } },
       ],
-      { x: 0.65, y: 0.90, w: 12.03, h: 0.56, margin: 0, valign: 'mid' }
+      { x: 0.65, y: 0.80, w: 12.03, h: 0.44, margin: 0, valign: 'mid' }
     );
   } else {
-    txt(slide, title, 0.65, 0.90, 12.03, 0.56, 28, {
+    txt(slide, title, 0.65, 0.80, 12.03, 0.44, 22.5, {
       fontFace: 'Bahnschrift', bold: true, color: mainCol, valign: 'mid',
     });
   }
@@ -235,32 +235,32 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 01 — COVER POSTER (Alabaster + Right Deep Crimson 3D Portal — Reference Hero!)
+// SLIDE 01 — COVER POSTER (Alabaster + Enlarged Deep Crimson 3D Portal!)
 // =========================================================================
 {
   const s = pptx.addSlide();
   s.background = { color: C.alabaster };
 
-  // Right-side dramatic framed crimson 3D hero portal (exact 1600x1400 ratio = 1.1429 -> 6.08" x 5.32")
-  const pX = 6.60, pY = 1.12, pW = 6.08, pH = 5.32;
-  box(s, pX - 0.08, pY - 0.08, pW + 0.16, pH + 0.16, { fill: C.crimsonDark });
-  box(s, pX - 0.08, pY - 0.08, 1.40, 0.08, { fill: C.crimsonBright });
+  // Right-side enlarged framed crimson 3D hero portal (exact 1600x1400 ratio = 1.14286 -> 6.64" x 5.81")
+  const pX = 6.04, pY = 0.94, pW = 6.64, pH = 5.81;
+  box(s, pX - 0.06, pY - 0.06, pW + 0.12, pH + 0.12, { fill: C.crimsonDark });
+  box(s, pX - 0.06, pY - 0.06, 1.50, 0.07, { fill: C.crimsonBright });
   s.addImage({ path: R('three-s01_cover_portal.jpg'), x: pX, y: pY, w: pW, h: pH });
 
-  // Floating obsidian chamfered stat chips over the crimson portal (directly echoes reference 68% / 20+ / 2k+ badges!)
+  // Compact obsidian chamfered stat chips floating over the crimson portal
   const floatChips = [
-    { x: 7.04, y: 1.54, big: '3', lbl: 'TIERS ≤ 9L' },
-    { x: 10.94, y: 2.38, big: '6', lbl: 'MODEL RUNS' },
-    { x: 7.22, y: 5.24, big: '≤2pp', lbl: 'LATEX PDFS' },
+    { x: 6.32, y: 1.24, big: '3', lbl: 'TIERS ≤ 9L' },
+    { x: 11.24, y: 2.02, big: '6', lbl: 'MODEL RUNS' },
+    { x: 6.46, y: 5.86, big: '≤2pp', lbl: 'LATEX PDFS' },
   ];
   floatChips.forEach((fc) => {
-    box(s, fc.x, fc.y, 1.34, 0.72, {
-      fill: C.obsidian, transparency: 14, border: C.crimsonBright, lineWidth: 0.9, chamfer: 'diag',
+    box(s, fc.x, fc.y, 1.18, 0.60, {
+      fill: C.obsidian, transparency: 14, border: C.crimsonBright, lineWidth: 0.85, chamfer: 'diag',
     });
-    txt(s, fc.big, fc.x, fc.y + 0.06, 1.34, 0.38, 18, {
+    txt(s, fc.big, fc.x, fc.y + 0.05, 1.18, 0.32, 15.5, {
       fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center',
     });
-    txt(s, fc.lbl, fc.x, fc.y + 0.44, 1.34, 0.22, 7.5, {
+    txt(s, fc.lbl, fc.x, fc.y + 0.37, 1.18, 0.19, 6.8, {
       fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, align: 'center', charSpacing: 0.7,
     });
   });
@@ -268,30 +268,30 @@ function addSlideShell(opts) {
   // Top chrome (on alabaster)
   addChrome(s, { activeKey: 'COVER', num: 1, statusPill: 'DEC 7 · DEMO & RESULTS', dark: false });
 
-  // Left: Giant bold condensed obsidian hero stack (mirroring DEMON AWAKEN bold black display on alabaster!)
-  txt(s, 'PROOF', 0.65, 1.24, 5.75, 1.02, 58, {
-    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.2,
+  // Left: Crisp condensed obsidian hero stack + minimal single-line subtitle
+  txt(s, 'PROOF', 0.65, 1.30, 5.10, 0.98, 52, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
   });
-  txt(s, 'EXPLANATION', 0.65, 2.16, 5.85, 0.88, 44, {
+  txt(s, 'EXPLANATION', 0.65, 2.22, 5.15, 0.78, 38, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 0.8,
   });
-  txt(s, 'STUDIO', 0.65, 2.94, 5.75, 1.02, 58, {
-    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.2,
+  txt(s, 'STUDIO', 0.65, 2.94, 5.10, 0.98, 52, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
   });
 
-  ruleH(s, 0.65, 4.10, 5.45, C.crimson, 1.5);
-  txt(s, 'Built & benchmarked since October’s proposal:\ndeterministic Lean 4 grounding, controlled model\nruns, and compiled monochrome 2-page papers.', 0.65, 4.28, 5.45, 0.96, 12.2, {
-    color: C.ink, lineSpacingMultiple: 1.34,
+  ruleH(s, 0.65, 4.02, 4.70, C.crimson, 1.4);
+  txt(s, 'Mathlib4 Lean 4 grounding · 6 model runs · 6 ≤ 2 pp PDFs', 0.65, 4.18, 5.00, 0.36, 10.5, {
+    color: C.ink,
   });
 
-  // Twin chamfered buttons (exact DEMON AWAKEN deep-crimson + obsidian CTA rhythm!)
-  box(s, 0.65, 5.48, 2.58, 0.48, { fill: C.crimson, chamfer: 'diag' });
-  txt(s, 'TERRA (MED) vs. ASTRA (XHIGH)', 0.65, 5.48, 2.58, 0.48, 9.2, {
-    fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid', charSpacing: 0.6,
+  // Twin slim chamfered badges
+  box(s, 0.65, 4.82, 2.46, 0.42, { fill: C.crimson, chamfer: 'diag' });
+  txt(s, 'TERRA (MED) vs. ASTRA (XHIGH)', 0.65, 4.82, 2.46, 0.42, 8.4, {
+    fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid', charSpacing: 0.5,
   });
-  box(s, 3.42, 5.48, 2.48, 0.48, { fill: C.obsidian, chamfer: 'diag' });
-  txt(s, '7 / 7 TESTS · 6 / 6 PDFS', 3.42, 5.48, 2.48, 0.48, 9.2, {
-    fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid', charSpacing: 0.6,
+  box(s, 3.24, 4.82, 2.08, 0.42, { fill: C.obsidian, chamfer: 'diag' });
+  txt(s, '7 / 7 TESTS · 6 / 6 PDFS', 3.24, 4.82, 2.08, 0.42, 8.4, {
+    fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid', charSpacing: 0.5,
   });
 
   s.addNotes(
@@ -302,8 +302,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 02 — WHAT WE BUILT (Deep Crimson Lacquer Banner + 2x2 White Chamfered Cards!)
-// Directly channels DEMON AWAKEN's "About Us" deep red banner + white 01-04 cards!
+// SLIDE 02 — WHAT WE BUILT (Massive Redesigned Studio UI + 4 Slim White Spec Cards!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -316,36 +315,27 @@ function addSlideShell(opts) {
     statusPill: '7 / 7 TESTS PASSING',
   });
 
-  // Left: Real unclipped Studio UI capture (1600x940 exact ratio 1.702 -> 7.42" x 4.36")
-  const uiX = 0.65, uiY = 1.78, uiW = 7.42, uiH = 4.36;
-  box(s, uiX - 0.06, uiY - 0.06, uiW + 0.12, uiH + 0.12, { fill: C.obsidian, border: C.crimsonSoft, lineWidth: 0.9 });
+  // Left: Enlarged unedited capture of the redesigned Obsidian/Crimson Studio UI (1600x940 -> 9.02" x 5.30"!)
+  const uiX = 0.65, uiY = 1.38, uiW = 9.02, uiH = 5.30;
+  box(s, uiX - 0.05, uiY - 0.05, uiW + 0.10, uiH + 0.10, { fill: C.obsidian, border: C.crimsonSoft, lineWidth: 0.85 });
   s.addImage({ path: R('studio-ui-main.png'), x: uiX, y: uiY, w: uiW, h: uiH });
 
-  // Crisp white chamfered caption pill underneath (single top-right bevel keeps left square!)
-  box(s, uiX, 6.26, 4.95, 0.34, { fill: C.white, chamfer: 'one' });
-  box(s, uiX, 6.26, 0.08, 0.34, { fill: C.obsidian });
-  txt(s, 'ACTUAL BUILT APP · LEAN SOURCE + GROUNDING + 2-PP PAPER', uiX + 0.18, 6.28, 4.65, 0.30, 8.2, {
-    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid', charSpacing: 0.7,
-  });
-
-  // Right: 2x2 Crisp WHITE chamfered cards (01 / 02 / 03 / 04) floating over deep lacquer crimson!
+  // Right: 4 slim white chamfered spec cards aligned top & bottom with the Studio UI (y = 1.38..6.68)
   const cards = [
-    ['01', 'Pinned Corpus', 'SHA-256 hashed Mathlib4 c2eaf80 expressions, events & scopes'],
-    ['02', 'Validator Gate', 'Blocks bad Lean IDs, scope leaks & SVG bounds · 1-step repair'],
-    ['03', 'LaTeX Compiler', 'Offline KaTeX Computer Modern → strictly ≤ 2 pp A4 PDFs'],
-    ['04', 'Zero-Dep Stack', 'Pure Python stdlib server + declarative SVG · 7/7 tests pass'],
+    ['01', 'Pinned Corpus', 'SHA-256 Mathlib4 c2eaf80\nexpressions, events & scopes'],
+    ['02', 'Validator Gate', 'Blocks bad IDs & scope leaks\nwith bounded 1-step repair'],
+    ['03', 'LaTeX Compiler', 'Offline KaTeX Computer Modern\nverified strictly ≤ 2 pp A4'],
+    ['04', 'Zero-Dep Stack', 'Pure Python stdlib + SVG\n7 / 7 automated tests passing'],
   ];
   cards.forEach(([num, title, body], i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const cx = 8.40 + col * 2.20;
-    const cy = 1.74 + row * 2.38;
-    const cw = 2.06, ch = 2.18;
-    box(s, cx, cy, cw, ch, { fill: C.white, chamfer: 'diag' });
-    box(s, cx, cy, 0.56, 0.06, { fill: C.crimson });
-    txt(s, num, cx + 0.16, cy + 0.16, 0.72, 0.36, 18, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
-    txt(s, title, cx + 0.16, cy + 0.56, cw - 0.32, 0.36, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
-    txt(s, body, cx + 0.16, cy + 0.98, cw - 0.32, 1.06, 10.0, { color: C.ink, lineSpacingMultiple: 1.28 });
+    const cx = 9.94;
+    const cy = 1.38 + i * 1.36;
+    const cw = 2.74, ch = 1.22;
+    box(s, cx, cy, cw, ch, { fill: C.white, chamfer: 'one' });
+    box(s, cx, cy, 0.07, ch, { fill: C.crimson });
+    txt(s, num, cx + 0.17, cy + 0.12, 0.40, 0.28, 12.0, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
+    txt(s, title, cx + 0.56, cy + 0.12, cw - 0.70, 0.28, 11.8, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+    txt(s, body, cx + 0.17, cy + 0.46, cw - 0.30, 0.66, 9.0, { color: C.ink, lineSpacingMultiple: 1.26 });
   });
 
   s.addNotes(
@@ -356,8 +346,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 03 — REDESIGNED CORPUS: 3-TIER COMPACT PROOF LADDER (Alabaster Gallery!)
-// Directly channels DEMON AWAKEN's "Our Collection" light canvas + crimson hero card!
+// SLIDE 03 — REDESIGNED CORPUS: 3-TIER PROOF LADDER (Enlarged Full-Bleed 3D Sculptures!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -398,48 +387,50 @@ function addSlideShell(opts) {
   ];
 
   tiers.forEach((tr, i) => {
-    const x = 0.65 + i * 4.14;
-    const cardW = 3.74;
-    const imgW = 3.50, imgH = 2.30; // exact 1400x920 ratio 1.5217
+    const x = 0.65 + i * 4.055;
+    const cardW = 3.92;
+    const imgW = 3.92, imgH = 2.576; // exact 1400x920 ratio 1.52174, full-bleed!
 
-    // Clean sharp gallery card with crisp crimson/obsidian top accent bar (zero corner clipping on image or bottom text!)
-    box(s, x, 1.62, cardW, 5.06, {
+    box(s, x, 1.38, cardW, 5.34, {
       fill: tr.hero ? C.crimsonDark : C.white,
       border: tr.hero ? C.crimsonDark : C.ruleLight,
       lineWidth: 0.9,
     });
-    box(s, x, 1.62, cardW, 0.06, { fill: tr.hero ? C.crimsonBright : C.obsidian });
+    box(s, x, 1.38, cardW, 0.06, { fill: tr.hero ? C.crimsonBright : C.obsidian });
 
-    // 3D Three.js obsidian-crimson mathematical sculpture
-    s.addImage({ path: tr.img, x: x + 0.12, y: 1.76, w: imgW, h: imgH });
+    // Enlarged full-bleed 3D Three.js obsidian-crimson mathematical sculpture
+    s.addImage({ path: tr.img, x, y: 1.44, w: imgW, h: imgH });
 
-    // Chamfered tier badge overlaid on top-left of sculpture
-    box(s, x + 0.22, 1.86, 1.98, 0.28, { fill: C.obsidian, chamfer: 'one' });
-    txt(s, `${tr.num} · ${tr.lvl}`, x + 0.30, 1.87, 1.84, 0.26, 8.2, {
-      fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.crimsonSoft : C.white, charSpacing: 0.8, valign: 'mid',
+    // Compact chamfered tier badge overlaid on top-left of sculpture
+    box(s, x + 0.14, 1.56, 1.76, 0.25, { fill: C.obsidian, chamfer: 'one' });
+    txt(s, `${tr.num} · ${tr.lvl}`, x + 0.22, 1.57, 1.62, 0.23, 7.6, {
+      fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.crimsonSoft : C.white, charSpacing: 0.7, valign: 'mid',
     });
 
-    // Title & Mathlib declaration
-    txt(s, tr.title, x + 0.16, 4.18, cardW - 0.32, 0.36, 18.5, {
+    // Compact title, line count & declaration
+    txt(s, tr.title, x + 0.16, 4.14, 2.66, 0.32, 16.0, {
       fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.white : C.obsidian,
     });
-    txt(s, `${tr.lines} lines  ·  ${tr.decl}`, x + 0.16, 4.56, cardW - 0.32, 0.24, 9.2, {
-      fontFace: 'Consolas', color: tr.hero ? C.crimsonSoft : C.crimson,
+    txt(s, `${tr.lines} lines`, x + 2.86, 4.19, 0.90, 0.24, 8.8, {
+      fontFace: 'Consolas', bold: true, color: tr.hero ? C.crimsonSoft : C.crimson, align: 'right',
+    });
+    txt(s, tr.decl, x + 0.16, 4.48, cardW - 0.32, 0.22, 8.4, {
+      fontFace: 'Consolas', color: tr.hero ? C.silverDark : C.mutedLight,
     });
 
-    // Verbatim Lean code inset
-    box(s, x + 0.14, 4.88, cardW - 0.28, 0.86, {
+    // Slim verbatim Lean code inset
+    box(s, x + 0.14, 4.78, cardW - 0.28, 0.72, {
       fill: tr.hero ? C.obsidian : C.alabaster, border: tr.hero ? C.darkRule : C.ruleLight, lineWidth: 0.65,
     });
-    txt(s, tr.code, x + 0.24, 4.94, cardW - 0.48, 0.74, 8.0, {
-      fontFace: 'Consolas', color: tr.hero ? C.white : C.obsidian, valign: 'mid', lineSpacingMultiple: 1.24,
+    txt(s, tr.code, x + 0.22, 4.82, cardW - 0.44, 0.64, 7.4, {
+      fontFace: 'Consolas', color: tr.hero ? C.white : C.obsidian, valign: 'mid', lineSpacingMultiple: 1.22,
     });
 
-    // Takeaway & reader tier
-    txt(s, tr.focus, x + 0.16, 5.88, cardW - 0.32, 0.32, 13.0, {
+    // Terse takeaway & reader level
+    txt(s, tr.focus, x + 0.16, 5.68, cardW - 0.32, 0.28, 11.8, {
       fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.white : C.obsidian,
     });
-    txt(s, tr.who, x + 0.16, 6.22, cardW - 0.32, 0.26, 10.2, {
+    txt(s, tr.who, x + 0.16, 6.00, cardW - 0.32, 0.24, 9.2, {
       color: tr.hero ? C.silverDark : C.mutedLight,
     });
   });
@@ -452,7 +443,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 04 — FIRST FINDING: QWEN3.5-0.8B COLLAPSE (Obsidian + Crimson Smoke)
+// SLIDE 04 — FIRST FINDING: QWEN3.5-0.8B COLLAPSE (Open 3D Fractured Monolith)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -465,18 +456,18 @@ function addSlideShell(opts) {
     statusPill: 'QUALITATIVE REJECTION',
   });
 
-  txt(s, '0.8B', 0.65, 1.78, 4.10, 1.38, 76, { fontFace: 'Bahnschrift', bold: true, color: C.white });
-  txt(s, 'Qwen3.5-0.8B', 0.65, 3.22, 4.00, 0.40, 20, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
-  txt(s, 'Course brief baseline (p. 3)\nUnusable on Tier 2–3 Lean math', 0.65, 3.68, 4.00, 0.70, 13, {
-    color: C.silverDark, lineSpacingMultiple: 1.3,
+  txt(s, '0.8B', 0.65, 1.56, 3.60, 1.18, 66, { fontFace: 'Bahnschrift', bold: true, color: C.white });
+  txt(s, 'Qwen3.5-0.8B', 0.65, 2.78, 3.50, 0.34, 16.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
+  txt(s, 'Course brief p. 3 · fails Tier 2–3', 0.65, 3.16, 3.60, 0.34, 10.8, {
+    color: C.silverDark,
   });
 
-  box(s, 0.65, 5.74, 3.84, 0.78, {
-    fill: C.darkSurface, transparency: 14, border: C.crimsonBright, lineWidth: 0.9, chamfer: 'one',
+  box(s, 0.65, 5.96, 2.52, 0.64, {
+    fill: C.darkSurface, transparency: 14, border: C.crimsonBright, lineWidth: 0.85, chamfer: 'one',
   });
-  box(s, 0.65, 5.74, 0.08, 0.78, { fill: C.crimsonBright });
-  txt(s, 'Qualitative rejection only\nZero fabricated benchmark scores', 0.88, 5.84, 3.48, 0.58, 11.2, {
-    italic: true, color: C.crimsonSoft, lineSpacingMultiple: 1.25,
+  box(s, 0.65, 5.96, 0.08, 0.64, { fill: C.crimsonBright });
+  txt(s, 'Qualitative rejection only\nZero fabricated scores', 0.84, 6.04, 2.24, 0.48, 9.5, {
+    italic: true, color: C.crimsonSoft, lineSpacingMultiple: 1.24,
   });
 
   const fails = [
@@ -485,38 +476,38 @@ function addSlideShell(opts) {
     ['×', 'Tier 3 · Tychonoff', 'Structural collapse', true],
   ];
   fails.forEach(([sym, tier, msg, isFail], i) => {
-    const y = 1.76 + i * 1.10;
-    box(s, 5.20, y, 7.48, 0.90, {
+    const y = 1.60 + i * 0.94;
+    box(s, 5.88, y, 6.80, 0.76, {
       fill: C.darkSurface, transparency: 14, border: isFail ? C.crimsonBright : C.darkRule, lineWidth: 0.85, chamfer: 'diag',
     });
-    box(s, 5.42, y + 0.19, 0.52, 0.52, {
-      fill: isFail ? C.crimson : C.obsidian, border: isFail ? C.crimsonBright : C.silverDark, lineWidth: 0.8, chamfer: 'one',
+    box(s, 6.08, y + 0.15, 0.46, 0.46, {
+      fill: isFail ? C.crimson : C.obsidian, border: isFail ? C.crimsonBright : C.silverDark, lineWidth: 0.75, chamfer: 'one',
     });
-    txt(s, sym, 5.42, y + 0.19, 0.52, 0.52, 19, {
+    txt(s, sym, 6.08, y + 0.15, 0.46, 0.46, 16.5, {
       fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
     });
-    txt(s, tier, 6.18, y + 0.22, 2.70, 0.46, 15.5, { fontFace: 'Bahnschrift', bold: true, color: C.white, valign: 'mid' });
-    txt(s, msg, 8.94, y + 0.22, 3.55, 0.46, 14.5, {
+    txt(s, tier, 6.72, y + 0.18, 2.46, 0.40, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.white, valign: 'mid' });
+    txt(s, msg, 9.26, y + 0.18, 3.24, 0.40, 12.5, {
       fontFace: 'Bahnschrift', bold: isFail, color: isFail ? C.crimsonSoft : C.silverDark, valign: 'mid',
     });
   });
 
-  ruleH(s, 5.20, 5.20, 7.48, C.darkRule, 0.9);
-  txt(s, 'CONTROLLED REPLACEMENT PAIR  ››', 5.20, 5.36, 7.48, 0.26, 9.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.3,
+  ruleH(s, 5.88, 5.38, 6.80, C.darkRule, 0.85);
+  txt(s, 'CONTROLLED REPLACEMENT PAIR  ››', 5.88, 5.52, 6.80, 0.24, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.2,
   });
 
-  box(s, 5.20, 5.74, 3.44, 0.80, { fill: C.darkSurface, border: C.silverDark, lineWidth: 0.9, chamfer: 'diag' });
-  txt(s, 'GPT-6.1 Terra  ·  medium', 5.20, 5.76, 3.44, 0.76, 14.5, {
+  box(s, 5.88, 5.88, 3.12, 0.72, { fill: C.darkSurface, border: C.silverDark, lineWidth: 0.85, chamfer: 'diag' });
+  txt(s, 'GPT-6.1 Terra  ·  medium', 5.88, 5.90, 3.12, 0.68, 12.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
   });
 
-  txt(s, 'vs.', 8.68, 5.76, 0.56, 0.76, 13, {
+  txt(s, 'vs.', 9.04, 5.90, 0.48, 0.68, 11.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.silverDark, align: 'center', valign: 'mid',
   });
 
-  box(s, 9.28, 5.74, 3.40, 0.80, { fill: C.crimson, border: C.crimsonBright, lineWidth: 1.0, chamfer: 'diag' });
-  txt(s, 'GPT-6.2 Astra  ·  xhigh', 9.28, 5.76, 3.40, 0.76, 14.5, {
+  box(s, 9.56, 5.88, 3.12, 0.72, { fill: C.crimson, border: C.crimsonBright, lineWidth: 0.95, chamfer: 'diag' });
+  txt(s, 'GPT-6.2 Astra  ·  xhigh', 9.56, 5.90, 3.12, 0.68, 12.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
   });
 
@@ -529,7 +520,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 05 — QUANTITATIVE BENCHMARK (Alabaster Light Telemetry Studio!)
+// SLIDE 05 — QUANTITATIVE BENCHMARK (Enlarged Radial Dials + Enlarged Native Charts!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -542,28 +533,28 @@ function addSlideShell(opts) {
     statusPill: 'MEASURED · SUMMARY.JSON',
   });
 
-  // Left: 3 Swiss-chronograph Alabaster/Crimson radial telemetry dials inside white chamfered cards!
+  // Left: 3 enlarged Swiss-chronograph Alabaster/Crimson radial telemetry dials
   const dials = [
-    { y: 1.66, img: R('gauge-gate.png'), val: '3/3', lbl: 'Astra 1st-pass gate', sub: 'Terra: 2/3 → 1-repair' },
-    { y: 3.36, img: R('gauge-depth.png'), val: '+92%', lbl: 'Astra v1→v2 depth', sub: 'Terra: +10% avg ops' },
-    { y: 5.06, img: R('gauge-coverage.png'), val: '100%', lbl: 'Astra Lean coverage', sub: 'Terra: 87.5% Tier 3' },
+    { y: 1.38, img: R('gauge-gate.png'), val: '3/3', lbl: '1st-pass gate', sub: 'Terra: 2/3 + 1 repair' },
+    { y: 3.19, img: R('gauge-depth.png'), val: '+92%', lbl: 'v1 → v2 surge', sub: 'Terra: +10% avg ops' },
+    { y: 5.00, img: R('gauge-coverage.png'), val: '100%', lbl: 'Lean coverage', sub: 'Terra: 87.5% Tier 3' },
   ];
   dials.forEach((d) => {
-    box(s, 0.65, d.y, 3.50, 1.50, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'diag' });
-    s.addImage({ path: d.img, x: 0.78, y: d.y + 0.11, w: 1.28, h: 1.28 });
-    txt(s, d.val, 0.80, d.y + 0.45, 1.24, 0.56, 19.5, {
+    box(s, 0.65, d.y, 3.16, 1.66, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'diag' });
+    s.addImage({ path: d.img, x: 0.74, y: d.y + 0.11, w: 1.44, h: 1.44 });
+    txt(s, d.val, 0.76, d.y + 0.56, 1.40, 0.52, 18.0, {
       fontFace: 'Bahnschrift', bold: true, color: C.obsidian, align: 'center', valign: 'mid',
     });
-    txt(s, d.lbl, 2.20, d.y + 0.34, 1.84, 0.36, 12.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
-    txt(s, d.sub, 2.20, d.y + 0.74, 1.84, 0.44, 10.5, { color: C.mutedLight, lineSpacingMultiple: 1.2 });
+    txt(s, d.lbl, 2.24, d.y + 0.44, 1.48, 0.34, 11.2, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+    txt(s, d.sub, 2.24, d.y + 0.82, 1.48, 0.44, 9.0, { color: C.mutedLight, lineSpacingMultiple: 1.2 });
   });
 
-  txt(s, 'Outer crimson: Astra (xhigh)  ·  Inner gray: Terra (med)', 0.65, 6.62, 3.80, 0.24, 8.2, {
+  txt(s, 'Outer crimson: Astra  ·  Inner gray: Terra', 0.65, 6.72, 3.40, 0.20, 7.6, {
     fontFace: 'Consolas', color: C.mutedLight,
   });
 
-  // Right: Two ultra-crisp light-mode native PowerPoint charts on pure white chamfered panels!
-  box(s, 4.34, 1.66, 4.16, 4.90, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  // Right: Two enlarged light-mode native PowerPoint charts (taller & wider plot areas!)
+  box(s, 3.96, 1.38, 4.46, 5.28, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
   s.addChart(
     pptx.ChartType.bar,
     [
@@ -573,23 +564,23 @@ function addSlideShell(opts) {
       { name: 'Astra v2', labels: ['Tier 1', 'Tier 2', 'Tier 3'], values: [t1Astra.revisedOperationCount, t2Astra.revisedOperationCount, t3Astra.revisedOperationCount] },
     ],
     {
-      x: 4.44, y: 1.78, w: 3.96, h: 4.66,
+      x: 4.04, y: 1.46, w: 4.30, h: 5.12,
       barDir: 'col', barGrouping: 'clustered',
       showTitle: true, title: 'Visual Plan Ops (v1 → v2)',
-      titleFontFace: 'Bahnschrift', titleFontSize: 13, titleColor: C.obsidian,
+      titleFontFace: 'Bahnschrift', titleFontSize: 11.5, titleColor: C.obsidian,
       chartColors: [C.barTerra1, C.barTerra2, C.barAstra1, C.barAstra2],
       showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0',
-      dataLabelFontFace: 'Bahnschrift', dataLabelFontSize: 9.5, dataLabelColor: C.obsidian,
-      showLegend: true, legendPos: 'b', legendFontFace: 'Segoe UI', legendFontSize: 9.5, legendColor: C.ink,
-      catAxisLabelFontFace: 'Bahnschrift', catAxisLabelFontSize: 10.5, catAxisLabelColor: C.obsidian,
-      valAxisLabelFontFace: 'Segoe UI', valAxisLabelFontSize: 9.5, valAxisLabelColor: C.mutedLight,
+      dataLabelFontFace: 'Bahnschrift', dataLabelFontSize: 9.0, dataLabelColor: C.obsidian,
+      showLegend: true, legendPos: 'b', legendFontFace: 'Segoe UI', legendFontSize: 8.8, legendColor: C.ink,
+      catAxisLabelFontFace: 'Bahnschrift', catAxisLabelFontSize: 10.0, catAxisLabelColor: C.obsidian,
+      valAxisLabelFontFace: 'Segoe UI', valAxisLabelFontSize: 8.8, valAxisLabelColor: C.mutedLight,
       valAxisMaxVal: 30,
       valGridLine: { color: 'E4E2DE', size: 0.5 }, catGridLine: { style: 'none' },
       catAxisLineShow: true, valAxisLineShow: false,
     }
   );
 
-  box(s, 8.66, 1.66, 4.02, 4.90, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  box(s, 8.56, 1.38, 4.12, 5.28, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
   s.addChart(
     pptx.ChartType.bar,
     [
@@ -597,16 +588,16 @@ function addSlideShell(opts) {
       { name: 'Astra (xhigh)', labels: ['Maps', 'Claims', 'Steps', 'Probes'], values: [aggAstra.avgCorrespondenceCount, aggAstra.avgClaimCount, aggAstra.avgStepCount, aggAstra.avgProbeCount] },
     ],
     {
-      x: 8.76, y: 1.78, w: 3.82, h: 4.66,
+      x: 8.64, y: 1.46, w: 3.96, h: 5.12,
       barDir: 'col', barGrouping: 'clustered',
       showTitle: true, title: 'Mean Grounding Depth (v2)',
-      titleFontFace: 'Bahnschrift', titleFontSize: 13, titleColor: C.obsidian,
+      titleFontFace: 'Bahnschrift', titleFontSize: 11.5, titleColor: C.obsidian,
       chartColors: [C.barTerra2, C.barAstra2],
       showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0.0',
-      dataLabelFontFace: 'Bahnschrift', dataLabelFontSize: 9.5, dataLabelColor: C.obsidian,
-      showLegend: true, legendPos: 'b', legendFontFace: 'Segoe UI', legendFontSize: 9.5, legendColor: C.ink,
-      catAxisLabelFontFace: 'Bahnschrift', catAxisLabelFontSize: 10.5, catAxisLabelColor: C.obsidian,
-      valAxisLabelFontFace: 'Segoe UI', valAxisLabelFontSize: 9.5, valAxisLabelColor: C.mutedLight,
+      dataLabelFontFace: 'Bahnschrift', dataLabelFontSize: 9.0, dataLabelColor: C.obsidian,
+      showLegend: true, legendPos: 'b', legendFontFace: 'Segoe UI', legendFontSize: 8.8, legendColor: C.ink,
+      catAxisLabelFontFace: 'Bahnschrift', catAxisLabelFontSize: 10.0, catAxisLabelColor: C.obsidian,
+      valAxisLabelFontFace: 'Segoe UI', valAxisLabelFontSize: 8.8, valAxisLabelColor: C.mutedLight,
       valAxisMaxVal: 10,
       valGridLine: { color: 'E4E2DE', size: 0.5 }, catGridLine: { style: 'none' },
       catAxisLineShow: true, valAxisLineShow: false,
@@ -622,7 +613,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 06 — ACTUAL GENERATED SVG WORLDS (Deep Obsidian-Crimson Stage!)
+// SLIDE 06 — ACTUAL GENERATED SVG WORLDS (Enlarged Pink-Free / Blue-Free Outputs!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -635,52 +626,51 @@ function addSlideShell(opts) {
     statusPill: 'REAL RENDERER OUTPUTS',
   });
 
-  // Left: Real Terra (medium) Tier-3 SVG output (exact 1140x680 ratio 1.6765 -> 5.76" x 3.44")
-  const imgW = 5.76, imgH = 3.44;
-  box(s, 0.65, 1.62, 5.84, 4.18, { fill: C.darkSurface, border: C.darkRule, lineWidth: 0.9 });
-  box(s, 0.65, 1.62, 5.84, 0.05, { fill: C.silverDark });
-  txt(s, 'GPT-6.1 TERRA (MEDIUM)  ·  PROJECTION WORKBENCH', 0.82, 1.72, 4.06, 0.26, 9.2, {
-    fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 0.8,
+  // Tightly framed, enlarged real Terra vs Astra Tier-3 SVG outputs (1200x668 exact ratio 1.79641 -> 5.92" x 3.295")
+  const imgW = 5.92, imgH = 3.295;
+  box(s, 0.65, 1.40, 5.94, 4.12, { fill: C.darkSurface, border: C.darkRule, lineWidth: 0.85 });
+  box(s, 0.65, 1.40, 5.94, 0.05, { fill: C.silverDark });
+  txt(s, 'GPT-6.1 TERRA (MED)  ·  WORKBENCH', 0.78, 1.50, 4.12, 0.24, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 0.7,
   });
-  txt(s, '17 ops · 87.5% cov.', 4.92, 1.72, 1.42, 0.26, 9.0, {
+  txt(s, '17 ops · 87.5%', 4.98, 1.50, 1.48, 0.24, 8.4, {
     fontFace: 'Consolas', bold: true, color: C.crimsonSoft, align: 'right',
   });
-  s.addImage({ path: R('svg-terra-t3.png'), x: 0.69, y: 2.02, w: imgW, h: imgH });
-  txt(s, 'Missed expr_product_set · corrupted glyph eval i??(s i)', 0.82, 5.52, 5.50, 0.22, 9.5, {
-    color: C.crimsonSoft,
+  s.addImage({ path: R('svg-terra-t3.png'), x: 0.66, y: 1.82, w: imgW, h: imgH });
+  txt(s, 'Missed expr_product_set · corrupted glyph eval i??(s i)', 0.78, 5.20, 5.66, 0.24, 8.8, {
+    color: C.crimsonSoft, valign: 'mid',
   });
 
-  // Right: Real Astra (xhigh) Tier-3 SVG output
-  box(s, 6.84, 1.62, 5.84, 4.18, { fill: C.crimsonDark, border: C.crimsonBright, lineWidth: 1.0 });
-  box(s, 6.84, 1.62, 5.84, 0.05, { fill: C.crimsonBright });
-  txt(s, 'GPT-6.2 ASTRA (XHIGH)  ·  TWO-SIDED QUERY LEDGER', 7.01, 1.72, 4.06, 0.26, 9.2, {
-    fontFace: 'Bahnschrift', bold: true, color: C.white, charSpacing: 0.8,
+  box(s, 6.74, 1.40, 5.94, 4.12, { fill: C.crimsonDark, border: C.crimsonBright, lineWidth: 0.95 });
+  box(s, 6.74, 1.40, 5.94, 0.05, { fill: C.crimsonBright });
+  txt(s, 'GPT-6.2 ASTRA (XHIGH)  ·  QUERY LEDGER', 6.87, 1.50, 4.12, 0.24, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.white, charSpacing: 0.7,
   });
-  txt(s, '26 ops · 100% cov.', 11.12, 1.72, 1.42, 0.26, 9.0, {
+  txt(s, '26 ops · 100%', 11.07, 1.50, 1.48, 0.24, 8.4, {
     fontFace: 'Consolas', bold: true, color: C.white, align: 'right',
   });
-  s.addImage({ path: R('svg-astra-t3.png'), x: 6.88, y: 2.02, w: imgW, h: imgH });
-  txt(s, 'Spotless inverse-image math · explicit ∀ i, ∃ a → choose → hx jump', 7.01, 5.52, 5.50, 0.22, 9.5, {
-    color: C.white,
+  s.addImage({ path: R('svg-astra-t3.png'), x: 6.75, y: 1.82, w: imgW, h: imgH });
+  txt(s, 'Spotless inverse-image math · explicit ∀i, ∃a → choose → hx', 6.87, 5.20, 5.66, 0.24, 8.8, {
+    color: C.white, valign: 'mid',
   });
 
-  // Bottom 3 crisp WHITE chamfered tiles summarizing all 6 non-templated worlds (square left edge aligns with stripe!)
+  // Bottom 3 slim white tiles summarizing all 6 distinct worlds
   const strips = [
-    ['01 · SETS', 'Desk (11) → Library catalogue (24)'],
-    ['02 · IVT', 'Park (16) → Double-entry register (25)'],
-    ['03 · TYCHONOFF', 'Workbench (17) → Query ledger (26)'],
+    ['01 · SETS', 'Desk (11) → Catalogue (24)'],
+    ['02 · IVT', 'Park (16) → Register (25)'],
+    ['03 · TYCHONOFF', 'Workbench (17) → Ledger (26)'],
   ];
   strips.forEach(([k, v], i) => {
-    const x = 0.65 + i * 4.10;
-    box(s, x, 6.00, 3.83, 0.68, { fill: C.white, chamfer: 'one' });
-    box(s, x, 6.00, 0.08, 0.68, { fill: i === 2 ? C.crimson : C.obsidian });
-    txt(s, k, x + 0.20, 6.08, 3.48, 0.22, 8.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 1.0 });
-    txt(s, v, x + 0.20, 6.32, 3.48, 0.26, 10.5, { bold: true, color: C.obsidian });
+    const x = 0.65 + i * 4.055;
+    box(s, x, 5.94, 3.92, 0.60, { fill: C.white, chamfer: 'one' });
+    box(s, x, 5.94, 0.07, 0.60, { fill: i === 2 ? C.crimson : C.obsidian });
+    txt(s, k, x + 0.18, 6.00, 3.58, 0.20, 7.8, { fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 0.9 });
+    txt(s, v, x + 0.18, 6.22, 3.58, 0.24, 9.8, { bold: true, color: C.obsidian });
   });
 
   s.addNotes(
     'SLIDE 06 — ACTUAL GENERATED SVG WORLDS SIDE-BY-SIDE (1:15)\n' +
-    '- Unedited outputs from frontend/svg_renderer.js on Tier 3 Tychonoff.\n' +
+    '- Unedited outputs from frontend/svg_renderer.js on Tier 3 Tychonoff (using our cohesive Obsidian/Alabaster/Crimson palette mapper — zero edits to immutable runs/*.json).\n' +
     '- Left: Terra (medium) stays at high-level prose boxes, drops expr_product_set (87.5% coverage), and emits corrupted glyph eval i??(s i).\n' +
     '- Right: Astra (xhigh) builds a coordinate ledger explicitly proving P ⊆ Cᵢ, inverse-image pushforward A ∈ gᵢ ⇔ evalᵢ⁻¹(A) ∈ f, and the exact ∀i, ∃a → choose → ∀i quantifier jump.\n' +
     '- Bottom strip confirms all 6 isolated runs generated 6 completely distinct worlds — proving our open-world contract avoids rigid templates.'
@@ -688,7 +678,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 07 — FORMAL 2-PAGE PAPER OUTPUTS (Alabaster + Deep Crimson Vertical Slab!)
+// SLIDE 07 — FORMAL 2-PAGE PAPER OUTPUTS (Slimmed Left Slab + Enlarged A4 Spread!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -701,33 +691,33 @@ function addSlideShell(opts) {
     statusPill: '6 / 6 VERIFIED ≤ 2 PP',
   });
 
-  // Left: Chamfered Deep Crimson vertical monolith slab (single top-right chamfer keeps bottom-left square & clear!)
-  box(s, 0.65, 1.62, 3.74, 5.04, { fill: C.crimsonDark, chamfer: 'one' });
-  box(s, 0.65, 1.62, 0.09, 5.04, { fill: C.crimsonBright });
+  // Left: Slimmed deep crimson vertical monolith slab (w = 3.04" frees massive room for the 2 real PDF pages!)
+  box(s, 0.65, 1.38, 3.04, 5.32, { fill: C.crimsonDark, chamfer: 'one' });
+  box(s, 0.65, 1.38, 0.08, 5.32, { fill: C.crimsonBright });
 
-  txt(s, '9 lines', 0.94, 1.88, 3.16, 0.66, 36, { fontFace: 'Bahnschrift', bold: true, color: C.white });
-  txt(s, 'Mathlib4 Lean 4 source', 0.94, 2.54, 3.16, 0.28, 10.5, { fontFace: 'Consolas', color: C.crimsonSoft });
+  txt(s, '9 lines', 0.90, 1.62, 2.60, 0.56, 30, { fontFace: 'Bahnschrift', bold: true, color: C.white });
+  txt(s, 'Mathlib4 Lean 4', 0.90, 2.18, 2.60, 0.24, 9.2, { fontFace: 'Consolas', color: C.crimsonSoft });
 
-  arrowV(s, 1.52, 2.94, 3.48, C.white, 2.0);
+  arrowV(s, 1.38, 2.54, 3.04, C.white, 1.8);
 
-  txt(s, '2 pp', 0.94, 3.56, 3.16, 0.96, 54, { fontFace: 'Bahnschrift', bold: true, color: C.white });
-  txt(s, '6 / 6 PDFs verified ≤ 2 pp', 0.94, 4.54, 3.16, 0.32, 12.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
+  txt(s, '2 pp', 0.90, 3.10, 2.60, 0.80, 46, { fontFace: 'Bahnschrift', bold: true, color: C.white });
+  txt(s, '6 / 6 PDFs ≤ 2 pp', 0.90, 3.92, 2.60, 0.28, 10.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
 
-  ruleH(s, 0.94, 4.98, 3.12, C.crimsonBright, 0.8);
-  txt(s, 'Computer Modern · KaTeX\nTheorem · Proof · Remarks\nBooktabs Lean alignment\nPure black-and-white print', 0.94, 5.14, 3.16, 1.38, 11.5, {
-    color: C.white, lineSpacingMultiple: 1.40,
+  ruleH(s, 0.90, 4.34, 2.50, C.crimsonBright, 0.75);
+  txt(s, 'KaTeX Computer Modern\nTheorem · Proof · Remarks\nBooktabs Lean line map\nPure monochrome A4', 0.90, 4.52, 2.60, 1.34, 9.8, {
+    color: C.white, lineSpacingMultiple: 1.44,
   });
 
-  // Right: Real monochrome Computer Modern 2-page Tychonoff spread with soft gallery shadows (ratio 0.7279)
-  const cardH = 5.14, cardW = 3.74;
-  s.addImage({ path: R('paper-gallery-p1.png'), x: 4.80, y: 1.52, w: cardW, h: cardH });
-  s.addImage({ path: R('paper-gallery-p2.png'), x: 8.86, y: 1.52, w: cardW, h: cardH });
+  // Right: Enlarged monochrome Computer Modern 2-page Tychonoff spread (1407x1953 ratio 0.72043 -> 3.934" x 5.46"!)
+  const cardH = 5.46, cardW = 3.934;
+  s.addImage({ path: R('paper-gallery-p1.png'), x: 4.24, y: 1.26, w: cardW, h: cardH });
+  s.addImage({ path: R('paper-gallery-p2.png'), x: 8.74, y: 1.26, w: cardW, h: cardH });
 
-  txt(s, 'PAGE 1  ·  THEOREM, LEMMA & PROOF', 4.80, 6.64, cardW, 0.24, 9.0, {
-    fontFace: 'Bahnschrift', bold: true, color: C.mutedLight, align: 'center', charSpacing: 1.0,
+  txt(s, 'PAGE 1  ·  THEOREM, LEMMA & PROOF', 4.24, 6.70, cardW, 0.20, 8.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.mutedLight, align: 'center', charSpacing: 0.9,
   });
-  txt(s, 'PAGE 2  ·  REMARKS, LEAN TABLE & REFS', 8.86, 6.64, cardW, 0.24, 9.0, {
-    fontFace: 'Bahnschrift', bold: true, color: C.mutedLight, align: 'center', charSpacing: 1.0,
+  txt(s, 'PAGE 2  ·  REMARKS, LEAN MAP & REFS', 8.74, 6.70, cardW, 0.20, 8.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.mutedLight, align: 'center', charSpacing: 0.9,
   });
 
   s.addNotes(
@@ -739,7 +729,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 08 — VALIDATOR CATCH EVIDENCE & BOUNDARIES (Obsidian + Crimson Ridge + 4 White Cards!)
+// SLIDE 08 — VALIDATOR CATCH EVIDENCE & BOUNDARIES (Wide Open Crimson 3D Horizon!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -752,52 +742,52 @@ function addSlideShell(opts) {
     statusPill: 'MEASURED FAULT RECOVERY',
   });
 
-  // Top half over glowing crimson wireframe horizon: REAL Tier-1 gate catch + 4 ToolRequests
-  txt(s, 'MEASURED GATE CATCH  ·  TIER 1 (GPT-6.1 TERRA MEDIUM)', 0.65, 1.62, 8.20, 0.26, 9.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.2,
+  // Compact top catch row so the glowing 3D crimson wireframe horizon opens dramatically in the middle
+  txt(s, 'MEASURED GATE CATCH  ·  TIER 1 (GPT-6.1 TERRA MEDIUM)', 0.65, 1.44, 8.20, 0.24, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.1,
   });
 
   const flow = [
-    { x: 0.65, w: 3.12, fill: C.crimsonDark, bdr: C.crimsonBright, k: 'RAW v1 / v2 DRAFT', t: '6 × UNKNOWN_PROBE_PROOF_REF', s: 'Emitted plural proofRefs' },
+    { x: 0.65, w: 3.16, fill: C.crimsonDark, bdr: C.crimsonBright, k: 'RAW v1 / v2 DRAFT', t: '6 × UNKNOWN_PROBE_PROOF_REF', s: 'Emitted plural proofRefs' },
     { x: 4.18, w: 2.62, fill: C.darkSurface, bdr: C.silverDark, k: 'VALIDATOR GATE', t: 'Blocked from render', s: 'Raw errors kept in JSON' },
-    { x: 7.21, w: 2.52, fill: C.white, bdr: C.white, k: '1-STEP REPAIR', t: '0 errors · 100% cov.', s: 'Stored in repairedDraft', light: true },
+    { x: 7.18, w: 2.54, fill: C.white, bdr: C.white, k: '1-STEP REPAIR', t: '0 errors · 100% cov.', s: 'Stored in repairedDraft', light: true },
   ];
   flow.forEach((f, i) => {
-    box(s, f.x, 1.98, f.w, 1.32, { fill: f.fill, border: f.bdr, lineWidth: 0.9, chamfer: 'diag' });
-    txt(s, f.k, f.x + 0.16, 2.12, f.w - 0.32, 0.24, 8.5, {
-      fontFace: 'Bahnschrift', bold: true, color: f.light ? C.crimson : C.crimsonSoft, charSpacing: 1.0,
+    box(s, f.x, 1.74, f.w, 1.08, { fill: f.fill, border: f.bdr, lineWidth: 0.85, chamfer: 'diag' });
+    txt(s, f.k, f.x + 0.14, 1.84, f.w - 0.28, 0.20, 7.8, {
+      fontFace: 'Bahnschrift', bold: true, color: f.light ? C.crimson : C.crimsonSoft, charSpacing: 0.9,
     });
-    txt(s, f.t, f.x + 0.16, 2.42, f.w - 0.32, 0.36, 12.8, {
+    txt(s, f.t, f.x + 0.14, 2.10, f.w - 0.28, 0.30, 11.2, {
       fontFace: i === 0 ? 'Consolas' : 'Bahnschrift', bold: true, color: f.light ? C.obsidian : C.white,
     });
-    txt(s, f.s, f.x + 0.16, 2.86, f.w - 0.32, 0.30, 10.5, { color: f.light ? C.mutedLight : C.silverDark });
-    if (i < 2) arrowH(s, f.x + f.w + 0.08, 2.64, flow[i + 1].x - 0.08, C.white, 1.5);
+    txt(s, f.s, f.x + 0.14, 2.46, f.w - 0.28, 0.24, 9.2, { color: f.light ? C.mutedLight : C.silverDark });
+    if (i < 2) arrowH(s, f.x + f.w + 0.07, 2.28, flow[i + 1].x - 0.07, C.white, 1.4);
   });
 
-  // Right compact telemetry tile: 4 ToolRequests preserved
-  box(s, 10.04, 1.98, 2.64, 1.32, { fill: C.crimson, border: C.crimsonBright, lineWidth: 0.9, chamfer: 'diag' });
-  txt(s, '4', 10.24, 2.08, 0.74, 0.72, 38, { fontFace: 'Bahnschrift', bold: true, color: C.white });
-  txt(s, 'ToolRequests\nlogged', 10.98, 2.18, 1.56, 0.60, 12.0, { fontFace: 'Bahnschrift', bold: true, color: C.white, lineSpacingMultiple: 1.15 });
-  txt(s, 'Capability gaps saved\noutside 8 v1 SVG tools', 10.24, 2.84, 2.30, 0.40, 9.5, { color: C.crimsonPale, lineSpacingMultiple: 1.15 });
+  // Right compact telemetry tile: 4 ToolRequests
+  box(s, 10.04, 1.74, 2.64, 1.08, { fill: C.crimson, border: C.crimsonBright, lineWidth: 0.85, chamfer: 'diag' });
+  txt(s, '4', 10.22, 1.80, 0.62, 0.60, 32, { fontFace: 'Bahnschrift', bold: true, color: C.white });
+  txt(s, 'ToolRequests\nlogged', 10.88, 1.88, 1.66, 0.48, 10.6, { fontFace: 'Bahnschrift', bold: true, color: C.white, lineSpacingMultiple: 1.12 });
+  txt(s, 'Gaps outside 8 v1 SVG tools', 10.22, 2.46, 2.34, 0.24, 8.6, { color: C.crimsonPale });
 
-  // Bottom half: 4 crisp WHITE CHAMFERED CARDS over deep obsidian (mirroring reference contrast!)
-  ruleH(s, 0.65, 3.84, 12.03, C.darkRule, 0.85);
-  txt(s, 'OBSERVED TECHNICAL BOUNDARIES', 0.65, 4.02, 8.0, 0.26, 9.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 1.3,
+  // Bottom 4 slim white chamfered cards (leaving y = 2.82..4.48 completely open for the 3D crimson horizon!)
+  ruleH(s, 0.65, 4.42, 12.03, C.darkRule, 0.8);
+  txt(s, 'OBSERVED TECHNICAL BOUNDARIES', 0.65, 4.54, 8.0, 0.22, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 1.2,
   });
 
   const lims = [
-    ['01 · Pinned Mathlib4', 'Verbatim c2eaf80 JSON\nLive Lean InfoTree is next'],
-    ['02 · Gate ≠ Proof Check', 'Checks IDs, scopes & bounds\nProse needs math review'],
+    ['01 · Pinned Mathlib4', 'Verbatim c2eaf80 JSON\nLive Lean InfoTree next'],
+    ['02 · Gate ≠ Proof Check', 'Checks IDs, scopes, bounds\nProse needs math review'],
     ['03 · 0.8B Floor', 'Tiny models fail Tier 2–3\nReasoning drives +92% ops'],
-    ['04 · Study Protocol', 'Technical & PDF checks done\n0–6 rubric ready for report'],
+    ['04 · Study Protocol', 'PDF & gate checks done\n0–6 rubric ready for report'],
   ];
   lims.forEach(([head, sub], i) => {
     const x = 0.65 + i * 3.06;
-    box(s, x, 4.46, 2.85, 2.08, { fill: C.white, chamfer: 'diag' });
-    box(s, x, 4.46, 0.66, 0.06, { fill: C.crimson });
-    txt(s, head, x + 0.18, 4.68, 2.50, 0.38, 14.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
-    txt(s, sub, x + 0.18, 5.18, 2.50, 1.12, 11.2, { color: C.ink, lineSpacingMultiple: 1.42 });
+    box(s, x, 4.86, 2.85, 1.72, { fill: C.white, chamfer: 'diag' });
+    box(s, x, 4.86, 0.60, 0.06, { fill: C.crimson });
+    txt(s, head, x + 0.16, 5.04, 2.52, 0.32, 12.6, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+    txt(s, sub, x + 0.16, 5.44, 2.52, 0.94, 9.8, { color: C.ink, lineSpacingMultiple: 1.38 });
   });
 
   s.addNotes(
@@ -809,7 +799,7 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 09 — SOURCES & AI DISCLOSURE (Alabaster + Deep Crimson Closing Strip!)
+// SLIDE 09 — SOURCES & AI DISCLOSURE (Airy Minimal Alabaster Closing!)
 // =========================================================================
 {
   const s = addSlideShell({
@@ -822,11 +812,10 @@ function addSlideShell(opts) {
     statusPill: 'DEC 23 FINAL REPORT',
   });
 
-  // Left crisp white chamfered panel (single top-right bevel keeps left accent bar 100% flush!)
-  box(s, 0.65, 1.66, 5.74, 3.92, { fill: C.white, border: C.ruleLight, lineWidth: 0.85, chamfer: 'one' });
-  box(s, 0.65, 1.66, 0.08, 3.92, { fill: C.obsidian });
-  txt(s, 'IMPLEMENTATION & BENCHMARK SOURCES', 0.92, 1.84, 5.20, 0.26, 9.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 1.2,
+  box(s, 0.65, 1.50, 5.74, 3.84, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  box(s, 0.65, 1.50, 0.08, 3.84, { fill: C.obsidian });
+  txt(s, 'IMPLEMENTATION & BENCHMARK SOURCES', 0.90, 1.66, 5.20, 0.24, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 1.1,
   });
 
   const refs = [
@@ -838,20 +827,19 @@ function addSlideShell(opts) {
     ['[06] Three.js WebGL (3D math sculptures)', REFS.threejs],
   ];
   refs.forEach(([label, url], i) => {
-    txt(s, label, 0.92, 2.24 + i * 0.44, 5.20, 0.34, 11.2, {
+    txt(s, label, 0.90, 2.04 + i * 0.43, 5.20, 0.30, 10.2, {
       color: C.obsidian, bold: i === 0, hyperlink: { url },
     });
   });
-  ruleH(s, 0.92, 4.96, 5.16, C.ruleLight, 0.7);
-  txt(s, 'Core CST & pedagogy literature (Shneiderman, Nakakoji, Gentner, Ainsworth, ProTeGi, TextGrad) as cited in the Oct 26 proposal.', 0.92, 5.06, 5.16, 0.44, 9.2, {
-    italic: true, color: C.mutedLight, lineSpacingMultiple: 1.22,
+  ruleH(s, 0.90, 4.72, 5.16, C.ruleLight, 0.7);
+  txt(s, 'CST & pedagogy literature (Shneiderman, Nakakoji, Gentner, Ainsworth, ProTeGi, TextGrad) cited in the Oct 26 proposal.', 0.90, 4.82, 5.16, 0.40, 8.4, {
+    italic: true, color: C.mutedLight, lineSpacingMultiple: 1.2,
   });
 
-  // Right crisp white chamfered panel: Transparent Generative AI Disclosure
-  box(s, 6.64, 1.66, 6.04, 3.92, { fill: C.white, border: C.ruleLight, lineWidth: 0.85, chamfer: 'one' });
-  box(s, 6.64, 1.66, 0.08, 3.92, { fill: C.crimson });
-  txt(s, 'GENERATIVE AI DISCLOSURE', 6.92, 1.84, 5.50, 0.26, 9.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.2,
+  box(s, 6.64, 1.50, 6.04, 3.84, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  box(s, 6.64, 1.50, 0.08, 3.84, { fill: C.crimson });
+  txt(s, 'GENERATIVE AI DISCLOSURE', 6.90, 1.66, 5.50, 0.24, 8.6, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
   });
 
   const roles = [
@@ -860,16 +848,15 @@ function addSlideShell(opts) {
     ['Build, 3D & Slides', 'Gemini 4 Neon · Codex (Oct proposal)\nStudio, PDF compiler, Three.js 3D & slides'],
   ];
   roles.forEach(([role, detail], i) => {
-    const y = 2.26 + i * 1.04;
-    ruleH(s, 6.92, y, 5.50, C.ruleLight, 0.7);
-    txt(s, role, 6.92, y + 0.14, 1.68, 0.36, 12.0, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
-    txt(s, detail, 8.70, y + 0.12, 3.74, 0.78, 11.0, { color: C.ink, lineSpacingMultiple: 1.24 });
+    const y = 2.08 + i * 1.02;
+    ruleH(s, 6.90, y, 5.50, C.ruleLight, 0.7);
+    txt(s, role, 6.90, y + 0.14, 1.62, 0.32, 10.8, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
+    txt(s, detail, 8.62, y + 0.12, 3.82, 0.72, 9.8, { color: C.ink, lineSpacingMultiple: 1.24 });
   });
 
-  // Bottom full-width chamfered deep-crimson scientific integrity bar (ZERO live-demo references!)
-  box(s, 0.65, 5.88, 12.03, 0.72, { fill: C.crimsonDark, chamfer: 'one' });
-  box(s, 0.65, 5.88, 0.10, 0.72, { fill: C.crimsonBright });
-  txt(s, 'Verbatim Mathlib4 c2eaf80   ·   Measured runs/summary.json   ·   6 verified ≤ 2 pp PDFs   ·   7/7 automated tests passing', 0.96, 6.04, 11.46, 0.40, 11.2, {
+  box(s, 0.65, 5.72, 12.03, 0.66, { fill: C.crimsonDark, chamfer: 'one' });
+  box(s, 0.65, 5.72, 0.09, 0.66, { fill: C.crimsonBright });
+  txt(s, 'Verbatim Mathlib4 c2eaf80   ·   Measured runs/summary.json   ·   6 verified ≤ 2 pp PDFs   ·   7/7 automated tests passing', 0.94, 5.86, 11.46, 0.36, 10.2, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, valign: 'mid', charSpacing: 0.4,
   });
 

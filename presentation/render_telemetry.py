@@ -107,7 +107,7 @@ def build_gallery_paper_cards() -> None:
             continue
         page = Image.open(src_path).convert("RGBA")
         pw, ph = page.size  # 1323 x 1871 (exact A4)
-        pad_x, pad_top, pad_bot = 74, 48, 102
+        pad_x, pad_top, pad_bot = 42, 24, 58
         cw, ch = pw + pad_x * 2, ph + pad_top + pad_bot
 
         canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -115,8 +115,8 @@ def build_gallery_paper_cards() -> None:
         # Soft architectural gallery drop shadow
         shadow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         sdraw = ImageDraw.Draw(shadow)
-        sdraw.rectangle([pad_x + 14, pad_top + 26, pad_x + pw + 14, pad_top + ph + 30], fill=(16, 12, 14, 92))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(radius=30))
+        sdraw.rectangle([pad_x + 10, pad_top + 18, pad_x + pw + 10, pad_top + ph + 20], fill=(16, 12, 14, 96))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(radius=20))
         canvas = Image.alpha_composite(canvas, shadow)
 
         canvas.paste(page, (pad_x, pad_top), page)

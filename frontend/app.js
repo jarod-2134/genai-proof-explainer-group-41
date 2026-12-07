@@ -231,7 +231,7 @@ function renderFormalRail() {
       </div>
       ${
         state.validatorDemoResult
-          ? `<div style="margin-top:0.6rem; padding:0.55rem 0.7rem; background:#fbeaea; border:1px solid #dfb4b4; border-radius:4px; font-size:0.83rem;">
+          ? `<div style="margin-top:0.6rem; padding:0.55rem 0.7rem; background:var(--crimson-soft); border:1px solid var(--crimson); border-radius:2px; font-size:0.83rem;">
               <strong>Live gate rejection confirmed (${state.validatorDemoResult.metrics.errorCount} errors):</strong>
               <ul class="bullet-list">${state.validatorDemoResult.errors.map((e) => `<li><code>${esc(e.code)}</code>: ${esc(e.message)}</li>`).join("")}</ul>
             </div>`
@@ -507,7 +507,7 @@ function renderVisualStage() {
     : "";
 
   const selfAssessHtml = prop.selfAssessment
-    ? `<div style="margin-top:0.65rem; padding:0.65rem 0.85rem; background:var(--surface-sage); border:1px solid #c2d7c7; border-radius:4px; font-size:0.87rem;">
+    ? `<div style="margin-top:0.65rem; padding:0.65rem 0.85rem; background:var(--surface-tint); border:1px solid var(--border); border-left:3px solid var(--crimson); border-radius:2px; font-size:0.87rem;">
         <strong>Propose → Assess → Revise (${isRepaired ? "v2 + bounded 1-step schema repair" : state.selectedDraft === "revised" ? "v2 critique & changes" : "v1 initial assessment"}):</strong>
         ${isRepaired && run.schemaRepairReason ? `<div style="margin-top:0.2rem; color:var(--ochre);"><strong>Bounded repair applied:</strong> ${esc(run.schemaRepairReason)}</div>` : ""}
         <div style="margin-top:0.2rem;"><strong>Critique:</strong> ${esc(prop.selfAssessment.critique)}</div>
@@ -544,7 +544,7 @@ function renderVisualStage() {
     ? toolReqs
         .map(
           (tr) => `
-        <div style="padding:0.6rem 0.75rem; border:1px solid #dec2ad; background:var(--surface-ochre); border-radius:4px; margin-bottom:0.5rem; font-size:0.87rem;">
+        <div style="padding:0.6rem 0.75rem; border:1px solid var(--border); border-left:3px solid var(--crimson); background:var(--surface-ochre); border-radius:2px; margin-bottom:0.5rem; font-size:0.87rem;">
           <strong>${esc(tr.capabilityName)}</strong> <code style="margin-left:0.3rem;">${esc(tr.requestId)}</code>
           <div style="margin-top:0.2rem;"><strong>Intended:</strong> ${esc(tr.intendedOperation)}</div>
           <div style="margin-top:0.15rem;"><strong>Why needed:</strong> ${esc(tr.whyNeeded)}</div>
@@ -944,7 +944,7 @@ function renderQwenView() {
               .join("")}
           </ul>
         </div>
-        <div style="padding:0.8rem 1rem; background:var(--surface-sage); border:1px solid #c2d7c7; border-radius:4px;">
+        <div style="padding:0.8rem 1rem; background:var(--surface-tint); border:1px solid var(--border); border-left:3px solid var(--crimson); border-radius:2px;">
           <h3 style="margin-top:0;">Scientific Honesty & Disclosure</h3>
           <p style="font-size:0.9rem;">${esc(q.disclosureNote)}</p>
           <p class="meta-note">In the final report and presentation, Qwen3.5-0.8B serves as a transparent methodological boundary result showing the minimum reasoning floor needed for formal-to-visual proof grounding.</p>
@@ -1059,7 +1059,7 @@ function renderStudyView() {
         <p>Participant <code>${esc(st.participantCode)}</code> completed all 3 compact proofs (Arm ${esc(st.arm)}).</p>
         ${
           st.saveResult
-            ? `<div style="padding:0.75rem 0.9rem; background:var(--surface-sage); border:1px solid #c2d7c7; border-radius:4px; margin-bottom:1rem;">
+            ? `<div style="padding:0.75rem 0.9rem; background:var(--surface-tint); border:1px solid var(--border); border-left:3px solid var(--crimson); border-radius:2px; margin-bottom:1rem;">
                 Saved anonymized response log to <code>${esc(st.saveResult.file)}</code>.
               </div>`
             : ""

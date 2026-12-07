@@ -104,8 +104,8 @@ const harnessServer = http.createServer((req, res) => {
     const cw = parseInt(u.searchParams.get('w') || '1140', 10);
     const ch = parseInt(u.searchParams.get('h') || '680', 10);
     const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-      html,body{margin:0;padding:0;background:#FCFCFA;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;}
-      #stage{position:fixed;top:0;left:0;width:${cw}px;height:${ch}px;padding:18px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FCFCFA;}
+      html,body{margin:0;padding:0;background:#FAFAF8;overflow:hidden;font-family:"Bahnschrift","Segoe UI",Arial,sans-serif;}
+      #stage{position:fixed;top:0;left:0;width:${cw}px;height:${ch}px;padding:8px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FAFAF8;}
       #stage svg{max-width:100%;max-height:100%;width:100%;height:100%;display:block;}
     </style></head><body><div id="stage"></div>
     <script type="module">
@@ -150,8 +150,8 @@ try {
     ['tier3_tychonoff_ultrafilter', 'gpt-6.2-astra-xhigh', -1, 'svg-astra-t3.png'],
   ];
   for (const [proof, model, step, outName] of captures) {
-    const url = `http://127.0.0.1:${hPort}/card?proof=${proof}&model=${model}&step=${step}&w=1140&h=680`;
-    await captureCrop(tmpProfile, url, 1140, 680, path.join(OUT_DIR, outName), false, 48, 140);
+    const url = `http://127.0.0.1:${hPort}/card?proof=${proof}&model=${model}&step=${step}&w=1200&h=668`;
+    await captureCrop(tmpProfile, url, 1200, 668, path.join(OUT_DIR, outName), false, 48, 140);
   }
 } finally {
   pyServer.kill();
