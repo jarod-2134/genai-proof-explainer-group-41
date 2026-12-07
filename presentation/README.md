@@ -2,9 +2,9 @@
 
 ## Demo & Results Presentation (December 7, 2026 — 30% of grade)
 
-- [Demo & Results PowerPoint](proof-explanation-studio-demo-results.pptx): 11 minimalist visual-aid slides in a clean **Swiss Monochrome & Muted Slate** palette (alabaster `#FAFAF8`, architectural charcoal `#181C20`, single restrained slate accent `#344E68`, whisper-tinted surfaces, Office-safe `Arial` + `Consolas`, with full talking points in Speaker Notes). Includes native PowerPoint charts backed directly by `runs/summary.json`, 3-tier compact Mathlib4 ladder, `Qwen3.5-0.8B` disqualified baseline case, `GPT-6.1 Terra (medium)` vs. `GPT-6.2 Astra (xhigh)` real benchmark comparison, exact-A4 previews of the compiled monochrome ≤ 2-page formal PDFs, ready-to-run Human Study protocol, limitations/roadmap, and full AI disclosure.
+- [Demo & Results PowerPoint](proof-explanation-studio-demo-results.pptx): 11 minimalist visual-aid slides in a **Noir Atmospheric Mathematical Exhibition** design (matte obsidian `#090C10`, smoked dark glass, fine architectural hairlines, perimeter HUD framing, restrained glacial ice-cyan `#4AC6D2` accent, `Bahnschrift` / `Century Gothic` / `Segoe UI` / `Consolas`, with full talking points in Speaker Notes). Combines 10 bespoke **Three.js WebGL + custom GLSL shader + UnrealBloomPass** 3D mathematical sculptures and atmospheric backdrops (`three_studio.html` / `render_3d_scenes.mjs`), 4× supersampled **Python radial telemetry gauges** (`render_telemetry.py`), live native dark-mode PowerPoint charts driven directly from `runs/summary.json`, dark-room studio-framed previews of the compiled monochrome ≤ 2-page formal PDFs, ready-to-run Human Study protocol, limitations/roadmap, and full AI disclosure.
 - [Demo & Results PDF](proof-explanation-studio-demo-results.pdf): static export verified with zero text-box overflow and passing OOXML validation.
-- Rebuild: `npm run build:demo` followed by `powershell -ExecutionPolicy Bypass -File .\export_demo_results.ps1`.
+- Rebuild: `npm run render:3d`, `npm run render:telemetry`, `npm run build:demo`, then `powershell -ExecutionPolicy Bypass -File .\export_demo_results.ps1`.
 
 ## Earlier Proposal Presentation (October 26, 2026)
 

@@ -4,9 +4,14 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node build_proposal.cjs",
+    "render:3d": "node render_3d_scenes.mjs",
+    "render:telemetry": "python render_telemetry.py",
     "build:demo": "node build_demo_results.cjs"
   },
   "dependencies": {
     "pptxgenjs": "4.0.1"
+  },
+  "devDependencies": {
+    "three": "^0.187.0"
   }
 }
