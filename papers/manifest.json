@@ -1,0 +1,76 @@
+{
+  "papers": [
+    {
+      "runId": "tier1_compl_union__gpt-6.1-terra-medium",
+      "proofId": "tier1_compl_union",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "paperTitle": "De Morgan's Law for the Complement of a Union",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "papers/tier1_compl_union/gpt-6.1-terra-medium.pdf",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true
+    },
+    {
+      "runId": "tier1_compl_union__gpt-6.2-astra-xhigh",
+      "proofId": "tier1_compl_union",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "paperTitle": "The Complement of a Union",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "papers/tier1_compl_union/gpt-6.2-astra-xhigh.pdf",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true
+    },
+    {
+      "runId": "tier2_ivt_preconnected__gpt-6.1-terra-medium",
+      "proofId": "tier2_ivt_preconnected",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "paperTitle": "An Intermediate Value Theorem from Preconnectedness",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "papers/tier2_ivt_preconnected/gpt-6.1-terra-medium.pdf",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true
+    },
+    {
+      "runId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh",
+      "proofId": "tier2_ivt_preconnected",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "paperTitle": "Coincidence of Continuous Maps on a Preconnected Space",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "papers/tier2_ivt_preconnected/gpt-6.2-astra-xhigh.pdf",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true
+    },
+    {
+      "runId": "tier3_tychonoff_ultrafilter__gpt-6.1-terra-medium",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "paperTitle": "Compactness of Products via Ultrafilters",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "papers/tier3_tychonoff_ultrafilter/gpt-6.1-terra-medium.pdf",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true
+    },
+    {
+      "runId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "paperTitle": "Coordinate Limits in the Ultrafilter Proof of Tychonoff\u2019s Theorem",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "papers/tier3_tychonoff_ultrafilter/gpt-6.2-astra-xhigh.pdf",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true
+    }
+  ]
+}

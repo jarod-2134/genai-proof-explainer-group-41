@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh__paper",
+  "proofId": "tier2_ivt_preconnected",
+  "proofHash": "sha256:ff4d791a8ebe1c293be27928a9b279e2095b00a6bf28b5dc39608d92921af0df",
+  "modelId": "gpt-6.2-astra",
+  "reasoningEffort": "xhigh",
+  "generatedAt": "2026-12-06T11:45:44.360Z",
+  "title": "Coincidence of Continuous Maps on a Preconnected Space",
+  "runningHead": "Coincidence on a Preconnected Space",
+  "abstract": "Two continuous maps into a linearly ordered space agree somewhere if their values occur in opposite weak orders at two points of a preconnected domain, provided the order relation is closed. The proof identifies the coincidence set as the intersection of two nonempty closed sets whose union is the domain. Taking one map to be constant gives the usual intermediate value theorem on a real interval.",
+  "sections": [
+    {
+      "heading": "1. Introduction and Preliminaries",
+      "paragraphs": [
+        "A topological space $X$ is preconnected if it admits no partition into two nonempty open sets. Equivalently, whenever two nonempty closed subsets cover $X$, they intersect. Indeed, if the members of such a cover were disjoint, each would be the complement of the other and hence open. Conversely, the members of a partition into two open sets are also closed. This formulation applies to the whole space and requires no choice of a path between specified points.",
+        "A topology on a linearly ordered set $\\alpha$ is order-closed if the relation $R=\\{(u,v)\\in\\alpha^2\\mid u\\le v\\}$ is closed in the product topology. Thus a weak inequality can define a closed condition even when the codomain has no subtraction with which to express the difference of two values. Applying this observation to both orders of comparison gives the following coincidence theorem."
+      ]
+    }
+  ],
+  "theorem": {
+    "label": "Theorem 1",
+    "attribution": "Mathlib4, intermediate_value_univ₂",
+    "statement": "Let $X$ be a preconnected topological space and $\\alpha$ a linearly ordered set with an order-closed topology. Let $f,g:X\\to\\alpha$ be continuous. If there are points $a,b\\in X$ with $f(a)\\le g(a)$ and $g(b)\\le f(b)$, then the two maps agree at some point of $X$.",
+    "displayFormula": "\\exists\\,x\\in X,\\qquad f(x)=g(x)."
+  },
+  "lemmas": [
+    {
+      "label": "Lemma 1",
+      "title": "Closedness of the comparison sets",
+      "statement": "Under the continuity and order-closedness hypotheses of Theorem 1, the sets $U=\\{x\\in X\\mid f(x)\\le g(x)\\}$ and $V=\\{x\\in X\\mid g(x)\\le f(x)\\}$ are closed in $X$.",
+      "proof": "The map $x\\mapsto(f(x),g(x))$ is continuous into the product because its two coordinate maps are continuous. Its inverse image of the closed order relation $R$ is precisely $U$. Interchanging the coordinate maps gives a second continuous map, whose inverse image of the same relation is $V$."
+    }
+  ],
+  "proof": {
+    "paragraphs": [
+      "Consider the two closed sets of Lemma 1. For each $y\\in X$, totality of the order on $\\alpha$ gives $f(y)\\le g(y)$ or $g(y)\\le f(y)$. The first inequality places $y$ in $U$ and the second places it in $V$, so $U\\cup V=X$. The hypotheses at the two specified points give $a\\in U$ and $b\\in V$. In particular both members of this closed cover are nonempty. The points $a$ and $b$ serve only as witnesses to these two nonemptiness assertions. In particular, they need not be distinct. If they coincide, that point already belongs to both comparison sets, and the same argument below applies.",
+      "By the closed-cover characterization of preconnectedness, there exists $x\\in U\\cap V$. At this single point the definitions give both inequalities simultaneously, $$f(x)\\le g(x)\\qquad\\text{and}\\qquad g(x)\\le f(x).$$ Antisymmetry now yields $f(x)=g(x)$, as asserted."
+    ]
+  },
+  "remarks": [
+    {
+      "label": "Remark 1",
+      "title": "Failure of the hypotheses",
+      "body": "Let $X=\\{0,1\\}$ be discrete and take the real-valued maps $f(x)=x$ and $g(x)=1-x$. They are continuous and reverse their order without agreeing. To see the role of closedness, give both $X$ and the ordered codomain $\\{0,1\\}$ the indiscrete topology and use the same formulas. Now $X$ is preconnected and both maps are continuous, but the order relation is a nonempty proper subset of an indiscrete square, hence is not closed. Finally, give $\\mathbb R^2$ its usual topology and coordinatewise partial order. Its order relation is closed, since each coordinate inequality is closed. On $[0,1]$ take $f(s)=(s,s^2)$ and $g(s)=(1/2,1/2)$. The endpoint comparisons hold, yet agreement in the first coordinate forces $s=1/2$, where the second coordinates differ. At points with $1/2<s<1/\\sqrt{2}$ the values are incomparable."
+    },
+    {
+      "label": "Remark 2",
+      "title": "The intermediate value theorem on an interval",
+      "body": "Take $X=[a,b]\\subseteq\\mathbb R$ with $a\\le b$ and let $g$ have constant value $t\\in\\mathbb R$. The interval is preconnected, the constant map is continuous, and the usual real order is closed. Thus every continuous real function $f$ on the interval attains each $t$ satisfying $f(a)\\le t\\le f(b)$. Interchanging the witness points treats the reverse endpoint order. Once preconnectedness of the interval is given, the proof uses neither bisection nor the supremum of a set of candidate points."
+    }
+  ],
+  "formalAlignment": [
+    {
+      "leanLines": "L76",
+      "leanTactic": "(isClosed_le hf hg) (isClosed_le hg hf) (fun _ _ => le_total _ _)",
+      "paperStep": "The two applications of closedness give Lemma 1, and totality makes the comparison sets a cover."
+    },
+    {
+      "leanLines": "L75–77",
+      "leanTactic": "isPreconnected_closed_iff.1 PreconnectedSpace.isPreconnected_univ",
+      "paperStep": "Applied to the cover with witnesses $a$ and $b$, preconnectedness of the whole space gives a point in the intersection."
+    },
+    {
+      "leanLines": "L78",
+      "leanTactic": "exact ⟨x, le_antisymm hfg hgf⟩",
+      "paperStep": "Antisymmetry turns the two inequalities at the common point into the asserted equality."
+    }
+  ],
+  "references": [
+    "The Mathlib Community. Mathlib4, Mathlib/Topology/Order/IntermediateValue.lean, intermediate_value_univ₂, commit c2eaf80.",
+    "James R. Munkres. Topology. Second edition, Prentice Hall, 2000."
+  ]
+}

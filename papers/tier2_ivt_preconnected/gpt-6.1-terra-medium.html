@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>An Intermediate Value Theorem from Preconnectedness</title>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css"/>
+<style>
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+}
+@page {
+  size: A4 portrait;
+  margin: 13.5mm 16.5mm 13.5mm 16.5mm;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: "CMUSerif", "Cambria", "Times New Roman", Georgia, serif;
+  font-size: 9.6pt;
+  line-height: 1.38;
+  text-rendering: optimizeLegibility;
+}
+.manuscript {
+  max-width: 177mm;
+  margin: 0 auto;
+}
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.4pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #444444;
+  border-bottom: 0.5pt solid #222222;
+  padding-bottom: 2.5pt;
+  margin-bottom: 10pt;
+}
+header.title-block {
+  text-align: center;
+  margin-bottom: 9pt;
+}
+header.title-block h1 {
+  margin: 0 0 4pt;
+  font-size: 14.6pt;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #000000;
+}
+.author-line {
+  font-size: 8.8pt;
+  color: #222222;
+  margin: 0 0 2pt;
+}
+.date-line {
+  font-size: 8.1pt;
+  color: #444444;
+  font-style: italic;
+  margin: 0;
+}
+.abstract {
+  margin: 7pt 12mm 9pt;
+  font-size: 8.64pt;
+  line-height: 1.34;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 8.4pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 3pt;
+}
+h2 {
+  margin: 9pt 0 4pt;
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: #000000;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 4.5pt;
+  text-align: justify;
+  hyphens: auto;
+}
+.academic-sec p + p,
+.proof-block p:not(.first-para) {
+  text-indent: 1.4em;
+}
+.theorem-env {
+  margin: 6pt 0 5pt;
+  text-align: justify;
+  hyphens: auto;
+  break-inside: avoid;
+}
+.thm-head {
+  font-weight: 700;
+  font-style: normal;
+  color: #000000;
+}
+.thm-attr {
+  font-weight: 400;
+  font-style: normal;
+}
+.thm-body {
+  font-style: italic;
+}
+.thm-body .katex {
+  padding: 0 0.08em;
+}
+.display-math {
+  margin: 4pt 0 5pt;
+  text-align: center;
+  font-style: normal;
+}
+.proof-block {
+  margin: 5pt 0 7pt;
+}
+.lemma-proof {
+  margin: 0 0 6pt;
+  text-align: justify;
+  hyphens: auto;
+  font-size: 9.12pt;
+}
+.proof-head {
+  font-style: italic;
+  font-weight: 400;
+  color: #000000;
+}
+.qed-mark {
+  float: right;
+  font-size: 9.5pt;
+  line-height: 1.2;
+  margin-left: 8pt;
+}
+.qed-inline {
+  float: right;
+  font-size: 8.8pt;
+  margin-left: 6pt;
+}
+.remark-env {
+  margin: 4pt 0 5pt;
+  text-align: justify;
+  hyphens: auto;
+}
+.remark-head {
+  font-style: italic;
+  font-weight: 700;
+}
+.lean-appendix {
+  margin-top: 7pt;
+  break-inside: avoid;
+}
+.lean-caption {
+  font-size: 8.2pt;
+  font-weight: 700;
+  margin-bottom: 2.5pt;
+}
+pre.lean-listing {
+  margin: 0 0 5pt;
+  padding: 4.5pt 7pt;
+  border-top: 0.75pt solid #111111;
+  border-bottom: 0.75pt solid #111111;
+  background: #FFFFFF;
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: 7.4pt;
+  line-height: 1.34;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.7pt;
+  line-height: 1.28;
+  border-top: 0.8pt solid #111111;
+  border-bottom: 0.8pt solid #111111;
+  margin-bottom: 6pt;
+}
+table.booktabs thead th {
+  text-align: left;
+  font-weight: 700;
+  padding: 2.5pt 4pt;
+  border-bottom: 0.45pt solid #222222;
+}
+table.booktabs tbody td {
+  padding: 2.2pt 4pt;
+  vertical-align: top;
+}
+.col-lines {
+  width: 11%;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.col-tactic {
+  width: 34%;
+}
+code {
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: 7.3pt;
+}
+.refs-list {
+  list-style: none;
+  margin: 2pt 0 6pt;
+  padding: 0;
+  font-size: 7.8pt;
+  line-height: 1.3;
+}
+.refs-list li {
+  display: grid;
+  grid-template-columns: 18pt 1fr;
+  margin-bottom: 2.2pt;
+  align-items: baseline;
+}
+.ref-num {
+  font-variant-numeric: tabular-nums;
+}
+.footnote-rule {
+  border: none;
+  border-top: 0.45pt solid #444444;
+  width: 38%;
+  margin: 6pt 0 3pt;
+}
+.footnote {
+  font-size: 7.1pt;
+  color: #333333;
+  line-height: 1.28;
+  text-align: justify;
+}
+.katex {
+  font-size: 1.0em;
+}
+.katex-display {
+  margin: 0.4em 0 !important;
+}
+</style>
+</head>
+<body>
+<article class="manuscript">
+  <div class="running-head">
+    <span>Intermediate Values and Preconnectedness</span>
+    <span>Tier 2 (Order Topology) · Mathlib4 (c2eaf80)</span>
+  </div>
+
+  <header class="title-block">
+    <h1>An Intermediate Value Theorem from Preconnectedness</h1>
+    <p class="author-line">Formal Exposition Generated by gpt-6.1-terra (medium reasoning) from Lean 4</p>
+    <p class="date-line">Source: <code>Mathlib/Topology/Order/IntermediateValue.lean</code> (lines 73–78, 8 lines) · Axioms: <code>propext, Classical.choice, Quot.sound</code></p>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Abstract</div>
+    <p style="margin:0;">We establish an intermediate value theorem for two continuous maps from a preconnected space to a linearly ordered space with an order-closed topology. The argument uses the closed sets on which the maps satisfy opposite weak inequalities. Totality makes these sets a cover, and preconnectedness forces them to meet. Antisymmetry then yields a point of equality.</p>
+  </section>
+
+  <section class="academic-sec"><h2>1. Introduction and Preliminaries</h2><p>A topological space $X$ is preconnected if it cannot be expressed as the union of two disjoint nonempty open subsets. The empty space is allowed. Equivalently, whenever two closed subsets cover $X$ and each is nonempty, they intersect. Indeed, if such closed sets were disjoint, each would be the open complement of the other, producing a separation. Conversely, the two sets of a separation are also closed.</p><p>Let $\alpha$ be a linearly ordered set with a topology. We say that its topology is order-closed if the relation $\{(u,v)\in\alpha\times\alpha:u\le v\}$ is closed in the product topology. Thus weak inequalities between continuous maps define closed subsets of their common domain. This condition holds for the usual topology on the real line; no metric, completeness, or least upper bound property is assumed in the theorem below.</p></section>
+
+  <section class="main-result">
+    <h2>2. Main Result and Proof</h2>
+    <div class="theorem-env">
+      <span class="thm-head">Theorem 1 <span class="thm-attr">(Mathlib4, intermediate_value_univ₂)</span>.</span>
+      <span class="thm-body">Let $X$ be a preconnected topological space, let $\alpha$ be a linearly ordered space with an order-closed topology, and let $f,g:X\to\alpha$ be continuous. If there are $a,b\in X$ such that $f(a)\le g(a)$ and $g(b)\le f(b)$, then $f$ and $g$ agree at some point of $X$.</span>
+      <div class="display-math">$$\exists x\in X,\quad f(x)=g(x).$$</div>
+    </div>
+    <div class="theorem-env"><span class="thm-head">Lemma 1 <span class="thm-attr">(Closedness of Order-Comparison Subsets)</span>.</span> <span class="thm-body">If $f,g:X\to\alpha$ are continuous and the order relation on $\alpha$ is closed, then $\{x\in X:f(x)\le g(x)\}$ is closed in $X$.</span></div><div class="lemma-proof"><span class="proof-head">Proof.</span> The map $x\mapsto(f(x),g(x))$ is continuous into the product space. The stated set is the inverse image of the closed order relation under this map and is therefore closed.<span class="qed-inline">&#x25A1;</span></div>
+    <div class="proof-block">
+      <p class="first-para"><span class="proof-head">Proof.</span> Set $$U=\{x\in X:f(x)\le g(x)\},\qquad V=\{x\in X:g(x)\le f(x)\}.$$ By Lemma 1, applied first to $(f,g)$ and then to $(g,f)$, both $U$ and $V$ are closed. For every $x\in X$, totality of the order gives either $f(x)\le g(x)$ or $g(x)\le f(x)$. Consequently $X=U\cup V$.</p><p class="">The assumed inequalities give $a\in U$ and $b\in V$, so both members of this closed cover are nonempty. The closed-cover characterization of preconnectedness therefore gives a point $x\in U\cap V$. In particular, $$f(x)\le g(x)\quad\text{and}\quad g(x)\le f(x).$$ Antisymmetry of the order implies $f(x)=g(x)$, as required.<span class="qed-mark" aria-label="Q.E.D.">&#x25A1;</span></p>
+    </div>
+  </section>
+
+  <section class="remarks-sec">
+    <h2>3. Remarks on Hypotheses and Scope</h2>
+    <p class="remark-env"><span class="remark-head">Remark 1 (Necessity of Hypotheses and Counterexamples).</span> The assumptions cannot all be omitted. For preconnectedness, take $X=\{0,1\}$ discrete, $f(x)=x$, and $g(x)=1/2$ with the usual real topology; the endpoint inequalities hold but equality never occurs. For order-closedness, take $X=[0,1]$ and give $\mathbb R$ the indiscrete topology. Let $f(0)=0$, $f(x)=1$ for $x&gt;0$, and $g\equiv1/2$. Both maps are continuous, but they never agree. Finally, totality matters: on $\mathbb R^2$ with its product topology and coordinatewise partial order, let $f(t)=(\cos(\pi t),\sin(\pi t))$ and $g(t)=(0,0)$ for $t\in[0,1]$. The order relation is closed, $g(0)\le f(0)$ and $f(1)\le g(1)$, yet the maps never agree. The intermediate values are incomparable with zero.</p><p class="remark-env"><span class="remark-head">Remark 2 (Specialization to the Classical Intermediate Value Theorem).</span> Let $X=[a,b]\subseteq\mathbb R$, where $a\le b$, and let $g\equiv t$. If $f(a)\le t\le f(b)$, Theorem 1 gives $c\in[a,b]$ with $f(c)=t$; the reversed inequalities follow by interchanging the endpoint witnesses. This recovers the classical intermediate value theorem for a continuous real-valued function. A familiar alternative proof uses the least upper bound property of $\mathbb R$; the present argument instead rests on preconnectedness and the closedness of the order relation.</p>
+  </section>
+
+  <section class="lean-appendix">
+    <h2>4. Formal Lean 4 Source and Alignment</h2>
+    <div class="lean-caption">Listing 1. Verbatim Lean 4 formalization (intermediate_value_univ₂, Mathlib4 commit <code>c2eaf807</code>).</div>
+    <pre class="lean-listing">theorem intermediate_value_univ₂ [PreconnectedSpace X] {a b : X} {f g : X → α}
+    (hf : Continuous f) (hg : Continuous g) (ha : f a ≤ g a) (hb : g b ≤ f b) :
+    ∃ x, f x = g x := by
+  obtain ⟨x, _, hfg, hgf⟩ : (univ ∩ { x | f x ≤ g x ∧ g x ≤ f x }).Nonempty :=
+    isPreconnected_closed_iff.1 PreconnectedSpace.isPreconnected_univ _ _
+      (isClosed_le hf hg) (isClosed_le hg hf) (fun _ _ =&gt; le_total _ _)
+      ⟨a, trivial, ha⟩ ⟨b, trivial, hb⟩
+  exact ⟨x, le_antisymm hfg hgf⟩</pre>
+    <table class="booktabs">
+      <thead>
+        <tr><th>Lines</th><th>Lean 4 Tactic / Term</th><th>Correspondence in the Exposition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-lines">L76</td><td class="col-tactic"><code>(isClosed_le hf hg) (isClosed_le hg hf) (fun _ _ =&gt; le_total _ _)</code></td><td>The two comparison sets are closed and cover the domain by totality.</td></tr><tr><td class="col-lines">L75–77</td><td class="col-tactic"><code>isPreconnected_closed_iff.1 PreconnectedSpace.isPreconnected_univ ... ⟨a, trivial, ha⟩ ⟨b, trivial, hb⟩</code></td><td>The closed-cover characterization and the two witnesses yield a point in both comparison sets.</td></tr><tr><td class="col-lines">L78</td><td class="col-tactic"><code>exact ⟨x, le_antisymm hfg hgf⟩</code></td><td>Antisymmetry turns the two inequalities at the common point into equality.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="refs-sec">
+    <h2>References</h2>
+    <ul class="refs-list"><li><span class="ref-num">[1]</span> The Mathlib Community, Mathlib4, commit c2eaf807294d861704d89fbb9b72dba704741f0a, Mathlib/Topology/Order/IntermediateValue.lean.</li><li><span class="ref-num">[2]</span> J. R. Munkres, Topology, 2nd ed., Prentice Hall, 2000.</li><li><span class="ref-num">[3]</span> W. Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw-Hill, 1976.</li></ul>
+  </section>
+
+  <hr class="footnote-rule"/>
+  <footer class="footnote">
+    Compiled by Proof Explanation Studio (immutable source hash <code>sha256:ff4d791a8ebe1c2…</code>). Formal correctness of the underlying theorem rests on the pinned Mathlib4 source; natural-language mathematical prose was generated by gpt-6.1-terra (medium reasoning) and remains subject to expert mathematical review and blinded human evaluation.
+  </footer>
+</article>
+
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/auto-render.min.js"></script>
+<script>
+if (typeof renderMathInElement === "function") {
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "\\[", right: "\\]", display: true }
+    ],
+    throwOnError: false,
+    strict: false
+  });
+}
+</script>
+</body>
+</html>

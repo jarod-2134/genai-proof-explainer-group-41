@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperId": "tier1_compl_union__gpt-6.2-astra-xhigh__paper",
+  "proofId": "tier1_compl_union",
+  "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0dfeedf8378fa0992",
+  "modelId": "gpt-6.2-astra",
+  "reasoningEffort": "xhigh",
+  "generatedAt": "2026-12-06T11:46:25Z",
+  "title": "The Complement of a Union",
+  "runningHead": "The Complement of a Union",
+  "abstract": "De Morgan's law identifies the complement of a union with the intersection of the individual complements. We derive the identity by fixing an element of the ambient type and determining what it means for its membership in the union to lead to a contradiction. The same identity is an instance of a law for joins in a Boolean algebra, and this specialization accounts for the single proof term in Mathlib's formalization.",
+  "sections": [
+    {
+      "heading": "1. Introduction and Preliminaries",
+      "paragraphs": [
+        "Fix a type $\\alpha$. A subset $s$ of $\\alpha$ is determined by its membership predicate, which assigns to each $x$ of type $\\alpha$ the proposition $x\\in s$. Its complement $s^c$ consists of those $x$ for which this proposition is false. For subsets $s$ and $t$, membership in their union $s\\cup t$ is the disjunction of the two membership propositions, and membership in their intersection $s\\cap t$ is their conjunction. The disjunction is inclusive, so an element common to both sets belongs to their union.",
+        "Ordered by inclusion, the subsets of $\\alpha$ form a Boolean algebra. The union is the join, since it is the least subset containing both operands. The intersection is the meet, since it is the greatest subset contained in both. The Boolean complement is taken relative to the greatest element of this order, the set of all elements of type $\\alpha$."
+      ]
+    }
+  ],
+  "theorem": {
+    "label": "Theorem 1",
+    "attribution": "Mathlib4, Set.compl_union",
+    "statement": "For every type $\\alpha$ and all subsets $s,t$ of $\\alpha$, the complement of their union equals the intersection of their complements.",
+    "displayFormula": "(s\\cup t)^c=s^c\\cap t^c"
+  },
+  "lemmas": [
+    {
+      "label": "Lemma 1",
+      "title": "Negation of a disjunction",
+      "statement": "For any propositions $P$ and $Q$, one has $\\neg(P\\lor Q)\\iff(\\neg P\\land\\neg Q)$.",
+      "proof": "Suppose that $P\\lor Q$ implies a contradiction. A proof of $P$ would give $P\\lor Q$ by its left alternative and hence a contradiction. A proof of $Q$ would give the same contradiction by the right alternative. Thus both negations hold. Conversely, assume $\\neg P$ and $\\neg Q$. Given $P\\lor Q$, consider its two cases. The first contradicts $\\neg P$, and the second contradicts $\\neg Q$. This proves $\\neg(P\\lor Q)$ without having to decide either proposition."
+    }
+  ],
+  "proof": {
+    "paragraphs": [
+      "Fix an arbitrary element $x$ of $\\alpha$. Unfolding the complement and then the union gives the equivalence $$x\\in(s\\cup t)^c\\iff\\neg(x\\in s\\lor x\\in t).$$ Apply Lemma 1 with $P$ the assertion $x\\in s$ and $Q$ the assertion $x\\in t$. The right side is equivalent to the conjunction $x\\notin s\\land x\\notin t$.",
+      "Each conjunct expresses membership in the corresponding complement. Taken together they say precisely that $x\\in s^c\\cap t^c$. In the forward direction, the two conjuncts give the two conditions required for membership in this intersection. In the reverse direction, any witness to membership in the union would contradict the conjunct corresponding to the alternative it establishes. Thus the membership predicates agree at every $x$ of the fixed type, and set extensionality gives the asserted equality."
+    ]
+  },
+  "remarks": [
+    {
+      "label": "Remark 1",
+      "title": "The ambient universe and inclusive union",
+      "body": "Enlarging the ambient universe while keeping $s$ and $t$ fixed adds each new element to both sides of Theorem 1, since it belongs to neither of the original subsets. Within a fixed universe, exclusion from an intersection is a different condition. It suffices to be absent from one operand, even if the element belongs to the other. For example, take $\\alpha=\\{0,1\\}$, $s=\\{0\\}$, and $t=\\{1\\}$. Then $(s\\cap t)^c=\\{0,1\\}$, whereas $s^c\\cap t^c=\\{1\\}\\cap\\{0\\}=\\varnothing$."
+    },
+    {
+      "label": "Remark 2",
+      "title": "The Lean 4 formalization",
+      "body": "The entire proof term of Set.compl_union is “compl_sup”. Its type specializes the Boolean algebra identity $(a\\vee b)^c=a^c\\wedge b^c$ to the algebra of subsets of $\\alpha$. Under this specialization the join and meet are precisely the union and intersection in the theorem statement. The pointwise proof above explains the specialized equality through set extensionality and the propositional equivalence “not_or”. Neither step appears as a separate invocation in the formal proof."
+    }
+  ],
+  "formalAlignment": [
+    {
+      "leanLines": "L118",
+      "leanTactic": "theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=",
+      "paperStep": "The declaration fixes two subsets of a common type and states the equality of Theorem 1."
+    },
+    {
+      "leanLines": "L119",
+      "leanTactic": "compl_sup",
+      "paperStep": "The Boolean algebra law for the complement of a join supplies the declared equality directly."
+    }
+  ],
+  "references": [
+    "P. R. Halmos, Naive Set Theory, D. Van Nostrand, 1960.",
+    "The Mathlib Community, Mathlib4, Mathlib/Order/BooleanAlgebra/Set.lean, lines 118–119, commit c2eaf807294d861704d89fbb9b72dba704741f0a."
+  ]
+}

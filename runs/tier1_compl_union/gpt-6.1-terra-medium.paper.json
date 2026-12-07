@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "paperId": "tier1_compl_union__gpt-6.1-terra-medium__paper",
+  "proofId": "tier1_compl_union",
+  "proofHash": "sha256:b1e6ea4d7c2080ce7ee94f93ba8b20de03c592743d79a7f0a",
+  "modelId": "gpt-6.1-terra",
+  "reasoningEffort": "medium",
+  "generatedAt": "2026-12-06T11:45:43.699613Z",
+  "title": "De Morgan's Law for the Complement of a Union",
+  "runningHead": "Complement of a Union",
+  "abstract": "We establish the De Morgan identity for two subsets of a fixed ambient type. The argument reduces equality of sets to an equivalence of membership predicates and then applies the propositional law for the negation of a disjunction. We also explain how the Mathlib4 declaration obtains the identity directly from the corresponding Boolean algebra theorem. The pointwise proof is an exposition of the underlying mathematical equivalence, rather than a transcript of the declaration's proof term.",
+  "sections": [
+    {
+      "heading": "1. Introduction and Preliminaries",
+      "paragraphs": [
+        "Let $\\alpha$ be a type and let $s,t\\subseteq\\alpha$. A subset is determined by its membership predicate on $\\alpha$; consequently, two subsets are equal when they have the same members. All complements below are relative to this fixed ambient type: $x\\in s^c$ means $x\\in\\alpha$ and $x\\notin s$. Since an element under discussion already has type $\\alpha$, the first condition is implicit in the membership statements that follow.",
+        "The union $s\\cup t$ consists of elements belonging to $s$ or to $t$, with the word 'or' interpreted inclusively. The intersection $s\\cap t$ consists of elements belonging to both sets. With inclusion as its order, the collection of subsets of $\\alpha$ forms a Boolean algebra: union is supremum, intersection is infimum, and set complement is Boolean complementation. This structure allows a general algebraic identity to be specialized to sets."
+      ]
+    }
+  ],
+  "theorem": {
+    "label": "Theorem 1",
+    "attribution": "Mathlib4, Set.compl_union",
+    "statement": "For every type $\\alpha$ and every pair of subsets $s,t\\subseteq\\alpha$, the complement of their union is the intersection of their complements.",
+    "displayFormula": "(s\\cup t)^c=s^c\\cap t^c."
+  },
+  "lemmas": [
+    {
+      "label": "Lemma 1",
+      "title": "Negation of a disjunction",
+      "statement": "For propositions $P$ and $Q$, one has $\\neg(P\\lor Q)\\iff(\\neg P\\land\\neg Q)$.",
+      "proof": "If $\\neg(P\\lor Q)$ holds, then an assumption of either $P$ or $Q$ gives a contradiction by introducing the corresponding disjunction. Conversely, if $\\neg P$ and $\\neg Q$ hold, either case of an assumed $P\\lor Q$ yields a contradiction. Thus both implications hold."
+    }
+  ],
+  "proof": {
+    "paragraphs": [
+      "Fix $s,t\\subseteq\\alpha$. By extensionality, it suffices to show that an arbitrary $x\\in\\alpha$ belongs to the left-hand side exactly when it belongs to the right-hand side. By the definitions of complement and union, and then by Lemma 1, $$x\\in(s\\cup t)^c\\iff\\neg(x\\in s\\lor x\\in t)\\iff(x\\notin s\\land x\\notin t).$$ The logical equivalence in the middle is the instance of the propositional result represented in Lean by `not_or`.",
+      "The definition of complement identifies $x\\notin s$ with $x\\in s^c$, and similarly for $t$. The definition of intersection therefore gives $$x\\notin s\\land x\\notin t\\iff x\\in s^c\\cap t^c.$$ Combining the equivalences proves the required membership equivalence for every $x\\in\\alpha$. Set extensionality now gives the asserted equality. No assumption that $s$ and $t$ are disjoint, or that either is nonempty, is needed."
+    ]
+  },
+  "remarks": [
+    {
+      "label": "Remark 1",
+      "title": "Ambient Universe and Inclusive Union",
+      "body": "The complement depends on the chosen ambient type, and the same type must be used on both sides. Inclusive union includes elements in both sets; the proof excludes such elements along with those in either set alone. Replacing the union by an intersection does not preserve the displayed right-hand side in general. For example, take $\\alpha=\\{0,1\\}$, $s=\\{0\\}$, and $t=\\{1\\}$. Then $(s\\cap t)^c=\\{0,1\\}$, whereas $s^c\\cap t^c=\\varnothing$; these sets are unequal."
+    },
+    {
+      "label": "Remark 2",
+      "title": "Relation to the Lean 4 Formalization",
+      "body": "The actual Mathlib declaration consists of the theorem statement followed by the single proof term `compl_sup`. It invokes the general Boolean algebra identity that the complement of a supremum is the infimum of the complements, specialized to the Boolean algebra of sets. The extensional argument above unpacks the set-theoretic content via `not_or`; it is not an additional sequence of tactics appearing in the declaration, nor a locally extracted tactic trace."
+    }
+  ],
+  "formalAlignment": [
+    {
+      "leanLines": "L118",
+      "leanTactic": "theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=",
+      "paperStep": "The declaration states Theorem 1 for arbitrary sets of elements of the ambient type."
+    },
+    {
+      "leanLines": "L119",
+      "leanTactic": "compl_sup",
+      "paperStep": "The proof specializes the Boolean algebra complement-of-supremum law to the Boolean algebra of sets."
+    }
+  ],
+  "references": [
+    "The Mathlib Community, Mathlib4, Mathlib/Order/BooleanAlgebra/Set.lean, commit c2eaf807294d861704d89fbb9b72dba704741f0a, lines 118-119.",
+    "P. R. Halmos, Naive Set Theory, Springer, 1974."
+  ]
+}
