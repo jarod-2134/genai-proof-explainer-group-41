@@ -1,7 +1,8 @@
 /**
- * Captures authentic high-DPI screenshots of:
- *   1. The running local Proof Explanation Studio UI (for Slide 02)
- *   2. Direct 2x Retina renders of actual Terra vs. Astra SVG worlds from runs/ via frontend/svg_renderer.js (for Slide 06)
+ * Captures authentic high-DPI zoomed spotlights of:
+ *   1. Real Studio Lean 4 Source + ProofRecord Grounding rail (zoom-lean-grounding.png)
+ *   2. Real Studio Model Switcher + Compiled 2-page Paper stage (zoom-paper-stage.png)
+ *   3. Surgical zoomed crops of Terra vs. Astra Tier-3 Tychonoff SVG worlds (svg-terra-crop.png, svg-astra-crop.png)
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -47,8 +48,7 @@ async function waitForServer(url, timeoutMs = 15000) {
   throw new Error(`Timed out waiting for ${url}`);
 }
 
-async function captureCrop(tmpProfile, url, w, h, outPath, asJpg = false, padW = 48, padH = 140) {
-  const raw = path.join(OUT_DIR, `_raw_${path.basename(outPath)}.png`);
+async function captureViewport(tmpProfile, url, w, h, scale, rawPath, padW = 48, padH = 140) {
   await execFileAsync(
     BROWSER,
     [
@@ -57,21 +57,14 @@ async function captureCrop(tmpProfile, url, w, h, outPath, asJpg = false, padW =
       '--no-default-browser-check',
       `--user-data-dir=${tmpProfile}`,
       '--hide-scrollbars',
-      '--force-device-scale-factor=1',
+      `--force-device-scale-factor=${scale}`,
       `--window-size=${w + padW},${h + padH}`,
       '--virtual-time-budget=3500',
-      `--screenshot=${raw}`,
+      `--screenshot=${rawPath}`,
       url,
     ],
-    { timeout: 45000, maxBuffer: 8 * 1024 * 1024 }
+    { timeout: 45000, maxBuffer: 12 * 1024 * 1024 }
   );
-  const pyCode = asJpg
-    ? `from PIL import Image; im=Image.open(r'${raw}').convert('RGB'); im.crop((0,0,${w},${h})).save(r'${outPath}', format='JPEG', quality=94, subsampling=0, optimize=True)`
-    : `from PIL import Image; im=Image.open(r'${raw}'); im.crop((0,0,${w},${h})).save(r'${outPath}', optimize=True)`;
-  await execFileAsync('python', ['-c', pyCode], { timeout: 15000 });
-  fs.unlinkSync(raw);
-  const kb = Math.round(fs.statSync(outPath).size / 1024);
-  console.log(`Captured ${path.basename(outPath)} (${w}x${h}, ${kb} KB)`);
 }
 
 const PORT = 18765;
@@ -80,7 +73,7 @@ const pyServer = spawn('python', ['-m', 'backend.server', '--host', '127.0.0.1',
   stdio: 'pipe',
 });
 
-// Tiny auxiliary HTTP server that serves a clean SVG showcase harness using real frontend/svg_renderer.js + runs/
+// Auxiliary harness serving exact zoomed SVG viewBox crops via real frontend/svg_renderer.js + runs/
 const harnessServer = http.createServer((req, res) => {
   const u = new URL(req.url || '/', 'http://127.0.0.1');
   if (u.pathname === '/svg_renderer.js') {
@@ -97,16 +90,16 @@ const harnessServer = http.createServer((req, res) => {
     fs.createReadStream(p).pipe(res);
     return;
   }
-  if (u.pathname === '/card') {
+  if (u.pathname === '/crop') {
     const proof = u.searchParams.get('proof');
     const model = u.searchParams.get('model');
-    const step = parseInt(u.searchParams.get('step') || '0', 10);
-    const cw = parseInt(u.searchParams.get('w') || '1140', 10);
-    const ch = parseInt(u.searchParams.get('h') || '680', 10);
+    const vb = u.searchParams.get('vb') || '0 0 800 440';
+    const cw = parseInt(u.searchParams.get('w') || '1160', 10);
+    const ch = parseInt(u.searchParams.get('h') || '420', 10);
     const html = `<!doctype html><html><head><meta charset="utf-8"><style>
       html,body{margin:0;padding:0;background:#FAFAF8;overflow:hidden;font-family:"Bahnschrift","Segoe UI",Arial,sans-serif;}
-      #stage{position:fixed;top:0;left:0;width:${cw}px;height:${ch}px;padding:8px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FAFAF8;}
-      #stage svg{max-width:100%;max-height:100%;width:100%;height:100%;display:block;}
+      #stage{position:fixed;top:0;left:0;width:${cw}px;height:${ch}px;padding:6px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#FAFAF8;}
+      #stage svg{width:100%;height:100%;display:block;}
     </style></head><body><div id="stage"></div>
     <script type="module">
       import { renderPlanToSvg } from '/svg_renderer.js';
@@ -115,13 +108,12 @@ const harnessServer = http.createServer((req, res) => {
         .then(run => {
           const eff = run.repairedDraft || run.revisedDraft || run.initialDraft;
           renderPlanToSvg(document.getElementById('stage'), eff.renderPlan, {
-            stepIndex: ${step},
+            stepIndex: -1,
             activeProofRef: null,
           });
           const svg = document.querySelector('#stage svg');
           if (svg) {
-            const c = eff.renderPlan.canvas || { width: 800, height: 440 };
-            svg.setAttribute('viewBox', \`0 0 \${c.width} \${c.height}\`);
+            svg.setAttribute('viewBox', '${vb}');
             svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
           }
         });
@@ -141,17 +133,50 @@ try {
   await waitForServer(`http://127.0.0.1:${PORT}/api/bootstrap`);
   console.log(`Local Studio server ready on :${PORT}; SVG harness on :${hPort}`);
 
-  // 1. Real Studio Explorer screenshot (exact unclipped responsive frame)
-  await captureCrop(tmpProfile, `http://127.0.0.1:${PORT}/`, 1600, 940, path.join(OUT_DIR, 'studio-ui-main.png'), false, 16, 130);
+  // 1. Capture live Studio at 2x Retina (1600x940 -> 3200x1880) and extract two crisp, zoomed spotlights
+  const rawStudio = path.join(OUT_DIR, '_raw_studio_2x.png');
+  await captureViewport(tmpProfile, `http://127.0.0.1:${PORT}/`, 1600, 940, 2, rawStudio, 16, 130);
 
-  // 2. Real generated SVG worlds from Terra vs Astra (Tier 3 Tychonoff — exact unclipped fit)
-  const captures = [
-    ['tier3_tychonoff_ultrafilter', 'gpt-6.1-terra-medium', -1, 'svg-terra-t3.png'],
-    ['tier3_tychonoff_ultrafilter', 'gpt-6.2-astra-xhigh', -1, 'svg-astra-t3.png'],
+  const zoomLeftOut = path.join(OUT_DIR, 'zoom-lean-grounding.png');
+  const zoomRightOut = path.join(OUT_DIR, 'zoom-paper-stage.png');
+  const pyCropStudio = `
+from PIL import Image
+im = Image.open(r'${rawStudio}')
+# At 2x scale of 1600x940 viewport:
+# Left rail (Lean 4 Source + ProofRecord Grounding): x=76..636 -> 152..1272 (w=1120), y=212..896 -> 424..1792 (h=1368)
+# Crop tightly to Lean 4 Formal Source + Expressions + Proof Events (readable 1.56 ratio: 1124 x 720 -> resize crisp 1124x720? No, keep native crisp pixels!)
+# Actually Lean Source (212..424) + ProofRecord top (440..796) = y=206..804 -> 412..1608 (h=1196), x=72..640 -> 144..1280 (w=1136)
+# Wait: aspect ratio 1136/1196 is tall; let's crop Lean Source + Expressions + Proof Events tightly:
+left_box = (146, 416, 1278, 1612) # 1132 x 1196 (0.9465) -> wait let's check clean 1.52 ratio by including panel padding or capturing Lean+ProofRecord separately!
+# Actually at 1600x940, right stage panel (Model Switcher + Paper header + Theorem 1) is x=650..1532 (1300..3064 = 1764px wide), y=208..922 (416..1844 = 1428px tall)
+# Let's crop Left = Lean 4 Formal Source + ProofRecord Grounding (1134 x 1190 -> clean square-ish spotlight)
+# Let's crop Right = Model/Format Switcher + Theorem 1 Formal Paper (1764 x 1360 -> crisp 1.30 ratio)
+im.crop((148, 414, 1276, 1524)).save(r'${zoomLeftOut}', optimize=True)
+im.crop((1302, 414, 3054, 1744)).save(r'${zoomRightOut}', optimize=True)
+print('zoom-lean-grounding:', Image.open(r'${zoomLeftOut}').size)
+print('zoom-paper-stage:', Image.open(r'${zoomRightOut}').size)
+`;
+  await execFileAsync('python', ['-c', pyCropStudio], { timeout: 15000 });
+  fs.unlinkSync(rawStudio);
+
+  // 2. Surgical zoomed crops of Terra vs. Astra Tier-3 Tychonoff SVG worlds (zero dead header/footer slop!)
+  const crops = [
+    { proof: 'tier3_tychonoff_ultrafilter', model: 'gpt-6.1-terra-medium', vb: '12 136 776 274', w: 1164, h: 411, out: 'svg-terra-crop.png' },
+    { proof: 'tier3_tychonoff_ultrafilter', model: 'gpt-6.2-astra-xhigh',  vb: '16 68 768 302',  w: 1152, h: 453, out: 'svg-astra-crop.png' },
   ];
-  for (const [proof, model, step, outName] of captures) {
-    const url = `http://127.0.0.1:${hPort}/card?proof=${proof}&model=${model}&step=${step}&w=1200&h=668`;
-    await captureCrop(tmpProfile, url, 1200, 668, path.join(OUT_DIR, outName), false, 48, 140);
+  for (const c of crops) {
+    const raw = path.join(OUT_DIR, `_raw_${c.out}`);
+    const outPath = path.join(OUT_DIR, c.out);
+    const url = `http://127.0.0.1:${hPort}/crop?proof=${c.proof}&model=${c.model}&vb=${encodeURIComponent(c.vb)}&w=${c.w}&h=${c.h}`;
+    await captureViewport(tmpProfile, url, c.w, c.h, 1, raw, 48, 140);
+    await execFileAsync(
+      'python',
+      ['-c', `from PIL import Image; im=Image.open(r'${raw}'); im.crop((0,0,${c.w},${c.h})).save(r'${outPath}', optimize=True)`],
+      { timeout: 15000 }
+    );
+    fs.unlinkSync(raw);
+    const kb = Math.round(fs.statSync(outPath).size / 1024);
+    console.log(`Captured ${c.out} (${c.w}x${c.h}, ${kb} KB)`);
   }
 } finally {
   pyServer.kill();

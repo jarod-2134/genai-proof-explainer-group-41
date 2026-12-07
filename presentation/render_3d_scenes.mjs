@@ -38,14 +38,11 @@ const MIME = {
 };
 
 const SCENES = [
-  { name: 's01_cover_portal', w: 1600, h: 1400 },
-  { name: 's02_crimson_stage', w: 2560, h: 1440 },
-  { name: 'tier1_demorgan', w: 1400, h: 920 },
-  { name: 'tier2_ivt', w: 1400, h: 920 },
-  { name: 'tier3_tychonoff', w: 1400, h: 920 },
-  { name: 's05_collapse', w: 2560, h: 1440 },
-  { name: 's06_dark_stage', w: 2560, h: 1440 },
-  { name: 's10_horizon', w: 2560, h: 1440 },
+  { name: 'llm_cover_pipeline', w: 1600, h: 1400 },
+  { name: 'llm_tier1_macro', w: 1400, h: 920 },
+  { name: 'llm_tier2_cover', w: 1400, h: 920 },
+  { name: 'llm_tier3_choice', w: 1400, h: 920 },
+  { name: 'llm_dark_grid', w: 2560, h: 1440 },
 ];
 
 const server = http.createServer((req, res) => {
