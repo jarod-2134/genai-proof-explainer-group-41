@@ -2,7 +2,7 @@ const pptxgen = require('pptxgenjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Load real measured metrics directly from runs/summary.json
+// Real measured metrics from runs/summary.json
 const summaryPath = path.join(__dirname, '..', 'runs', 'summary.json');
 const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf-8'));
 
@@ -23,7 +23,7 @@ const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
 pptx.title = 'Proof Explanation Studio — Demo & Results';
 pptx.author = '4036GENAIY Research Project Team';
-pptx.subject = 'Swiss Typographic Grid · Lean 4 to Formal 2-Page Papers & Visual Explanations';
+pptx.subject = 'Visual Aid Deck · Swiss Typographic Grid (Delft Cobalt)';
 pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Arial', bodyFontFace: 'Arial', lang: 'en-GB' };
 
@@ -31,18 +31,18 @@ const S = pptx.ShapeType;
 
 // Option B: Swiss Typographic Grid (Delft Cobalt) — 6-digit hex only, no '#'
 const C = {
-  bg: 'F8F8F6',       // Crisp chalk-white paper
-  black: '111111',    // Carbon black primary ink & strong grid rules
-  ink: '22252A',      // Dark body text
-  muted: '5C646D',    // Secondary metadata
-  cobalt: '18468B',   // Delft cobalt primary accent & Astra series
-  cobaltLt: '8FA8CE', // Muted cobalt (Astra v1)
-  steel: '8C97A3',    // Cool neutral gray (Terra v2)
-  steelLt: 'C4CBD3',  // Light gray (Terra v1)
-  rule: 'D2D6DC',     // Quiet secondary hairline
-  stone: 'EFEFED',    // Subtle flat tint ONLY for verbatim code blocks
+  bg: 'F8F8F6',
+  black: '111111',
+  ink: '22252A',
+  muted: '606872',
+  cobalt: '18468B',
+  cobaltLt: '8FA8CE',
+  steel: '8C97A3',
+  steelLt: 'C4CBD3',
+  rule: 'D2D6DC',
+  stone: 'EFEFED',
   white: 'FFFFFF',
-  red: 'B42B23',      // Functional error / failure ink ONLY
+  red: 'B42B23',
 };
 
 const REFS = {
@@ -58,7 +58,6 @@ const REFS = {
   mathlib: 'https://github.com/leanprover-community/mathlib4/tree/c2eaf807294d861704d89fbb9b72dba704741f0a',
 };
 
-// Fresh-options helpers (pptxgenjs mutates options in place)
 function txt(slide, value, x, y, w, h, size = 14, opts = {}) {
   slide.addText(value, {
     x, y, w, h,
@@ -71,29 +70,30 @@ function txt(slide, value, x, y, w, h, size = 14, opts = {}) {
     valign: opts.valign || 'top',
     margin: opts.margin !== undefined ? opts.margin : 0,
     charSpacing: opts.charSpacing,
-    lineSpacingMultiple: opts.lineSpacingMultiple || 1.15,
+    lineSpacingMultiple: opts.lineSpacingMultiple || 1.12,
     paraSpaceAfter: opts.paraSpaceAfter !== undefined ? opts.paraSpaceAfter : 0,
     hyperlink: opts.hyperlink,
   });
 }
 
 function ruleH(slide, x, y, w, color = C.black, width = 1.0) {
-  slide.addShape(S.line, {
-    x, y, w, h: 0,
-    line: { color, width },
-  });
+  slide.addShape(S.line, { x, y, w, h: 0, line: { color, width } });
 }
 
 function ruleV(slide, x, y, h, color = C.black, width = 1.0) {
+  slide.addShape(S.line, { x, y, w: 0, h, line: { color, width } });
+}
+
+function arrowH(slide, x1, y, x2, color = C.black, width = 1.8) {
   slide.addShape(S.line, {
-    x, y, w: 0, h,
-    line: { color, width },
+    x: x1, y, w: Math.max(0.05, x2 - x1), h: 0,
+    line: { color, width, endArrowType: 'triangle' },
   });
 }
 
-function arrowH(slide, x1, y, x2, color = C.cobalt, width = 1.6) {
+function arrowV(slide, x, y1, y2, color = C.black, width = 1.8) {
   slide.addShape(S.line, {
-    x: x1, y, w: x2 - x1, h: 0,
+    x, y: y1, w: 0, h: Math.max(0.05, y2 - y1),
     line: { color, width, endArrowType: 'triangle' },
   });
 }
@@ -106,675 +106,628 @@ function flatRect(slide, x, y, w, h, fill = C.stone, border = null, lineWidth = 
   });
 }
 
-function bullets(slide, items, x, y, w, h, size = 13.5, color = C.ink, spaceAfter = 8) {
-  const runs = items.map((item, idx) => ({
-    text: item,
-    options: {
-      bullet: true,
-      breakLine: idx < items.length - 1,
-      paraSpaceAfter: spaceAfter,
-      fontSize: size,
-      color,
-      fontFace: 'Arial',
-    },
-  }));
-  slide.addText(runs, { x, y, w, h, margin: 0, valign: 'top', lineSpacingMultiple: 1.18 });
+function dot(slide, cx, cy, d, fill = C.cobalt, border = null, lw = 1.0) {
+  slide.addShape(S.ellipse, {
+    x: cx - d / 2, y: cy - d / 2, w: d, h: d,
+    fill: { color: fill },
+    line: border ? { color: border, width: lw } : { color: fill, width: 0 },
+  });
 }
 
 function addSwissSlide(sectionTag, title, num) {
   const slide = pptx.addSlide();
   slide.background = { color: C.bg };
-  // Top minimalist Swiss running index
-  txt(slide, `${String(num).padStart(2, '0')}  ·  ${sectionTag.toUpperCase()}`, 0.65, 0.44, 6.2, 0.28, 10, {
-    bold: true,
-    color: C.cobalt,
-    charSpacing: 1.2,
+  txt(slide, `${String(num).padStart(2, '0')}  ·  ${sectionTag.toUpperCase()}`, 0.65, 0.44, 6.5, 0.28, 10, {
+    bold: true, color: C.cobalt, charSpacing: 1.2,
   });
-  txt(slide, 'PROOF EXPLANATION STUDIO  ·  4036GENAIY', 7.2, 0.44, 5.48, 0.28, 9.5, {
-    color: C.muted,
-    align: 'right',
-    charSpacing: 0.8,
+  txt(slide, 'PROOF EXPLANATION STUDIO', 8.5, 0.44, 4.18, 0.28, 9.5, {
+    color: C.muted, align: 'right', charSpacing: 0.8,
   });
-  // Bold flush-left headline (NO underline below title!)
-  txt(slide, title, 0.65, 0.80, 12.03, 0.56, 28, { bold: true, color: C.black });
-  // Quiet bottom page index
+  txt(slide, title, 0.65, 0.80, 12.03, 0.58, 30, { bold: true, color: C.black });
   ruleH(slide, 0.65, 6.96, 12.03, C.rule, 0.6);
-  txt(slide, 'Leiden University · Generative AI Research Project · Dec 2026', 0.65, 7.04, 8.0, 0.28, 9.5, { color: C.muted });
-  txt(slide, `${String(num).padStart(2, '0')} / 11`, 11.4, 7.04, 1.28, 0.28, 9.5, { bold: true, color: C.black, align: 'right' });
+  txt(slide, '4036GENAIY · Leiden University', 0.65, 7.04, 5.0, 0.26, 9.5, { color: C.muted });
+  txt(slide, `${String(num).padStart(2, '0')} / 11`, 11.4, 7.04, 1.28, 0.26, 9.5, { bold: true, color: C.black, align: 'right' });
   return slide;
 }
 
 // =========================================================================
-// SLIDE 01 — SWISS ASYMMETRIC COVER POSTER (38% / 62%)
+// SLIDE 01 — COVER POSTER (Minimal, high-impact visual aid)
 // =========================================================================
 {
   const s = pptx.addSlide();
   s.background = { color: C.bg };
+  ruleV(s, 5.15, 0.58, 6.35, C.black, 1.3);
 
-  // Single vertical architectural axis dividing 38% / 62%
-  ruleV(s, 5.05, 0.55, 6.40, C.black, 1.25);
-
-  // Left column: Kicker top, massive stacked title, Lean code signature bottom
-  txt(s, '4036GENAIY  ·  DEMO & RESULTS', 0.65, 0.58, 4.10, 0.32, 10.5, {
+  txt(s, '4036GENAIY  ·  DEMO & RESULTS', 0.65, 0.62, 4.2, 0.30, 10.5, {
     bold: true, color: C.cobalt, charSpacing: 1.2,
   });
 
-  txt(s, 'Proof\nExplanation\nStudio', 0.62, 2.05, 4.15, 2.75, 46, {
-    bold: true, color: C.black, lineSpacingMultiple: 0.98,
+  txt(s, 'Proof\nExplanation\nStudio', 0.62, 1.95, 4.25, 2.95, 48, {
+    bold: true, color: C.black, lineSpacingMultiple: 0.96,
   });
 
-  txt(s, 'isCompact_pi_infinite\n→ 2-page A4 formal paper\n→ deterministic SVG studio', 0.65, 5.88, 4.10, 0.96, 11, {
-    fontFace: 'Consolas', color: C.cobalt, lineSpacingMultiple: 1.28,
+  txt(s, 'Leiden University · Dec 2026', 0.65, 6.50, 4.1, 0.32, 11.5, { color: C.muted });
+
+  // Right: Bold typographic thesis + clean visual equation flow + 3 giant numbers
+  txt(s, 'Lean 4 code →\nFormal papers &\nvisual proofs', 5.65, 1.05, 6.95, 2.20, 34, {
+    bold: true, color: C.black, lineSpacingMultiple: 1.06,
   });
 
-  // Right column: Sharp thesis, open RQ, bottom 3-column Swiss metric strip
-  txt(s, 'Turning checked Lean 4 proofs into formal mathematical papers and inspectable visual explanations.', 5.55, 0.85, 7.10, 1.25, 22, {
-    bold: true, color: C.black, lineSpacingMultiple: 1.14,
-  });
+  // Minimal geometric pipeline bar
+  flatRect(s, 5.65, 3.62, 2.00, 0.64, C.stone, C.black, 0.9);
+  txt(s, 'Lean 4', 5.65, 3.64, 2.00, 0.60, 14, { fontFace: 'Consolas', bold: true, color: C.black, align: 'center', valign: 'mid' });
+  arrowH(s, 7.76, 3.94, 8.28, C.cobalt, 2.0);
+  flatRect(s, 8.38, 3.62, 1.72, 0.64, C.cobalt, C.cobalt, 0.9);
+  txt(s, 'LLM', 8.38, 3.64, 1.72, 0.60, 14, { bold: true, color: C.white, align: 'center', valign: 'mid' });
+  arrowH(s, 10.22, 3.94, 10.74, C.cobalt, 2.0);
+  flatRect(s, 10.84, 3.62, 1.84, 0.64, C.white, C.black, 1.2);
+  txt(s, '2-Page PDF', 10.84, 3.64, 1.84, 0.60, 13.5, { bold: true, color: C.black, align: 'center', valign: 'mid' });
 
-  txt(s, 'Controlled 3-tier benchmark (Trivial → College-Hard → Professor-Hard) comparing GPT-6.1 Terra (medium) against GPT-6.2 Astra (xhigh), with Qwen3.5-0.8B documented as an excluded baseline.', 5.55, 2.22, 7.05, 0.90, 14, {
-    color: C.muted, lineSpacingMultiple: 1.25,
-  });
+  ruleH(s, 5.65, 4.92, 7.03, C.black, 1.1);
 
-  ruleH(s, 5.55, 3.42, 7.10, C.rule, 0.75);
-  txt(s, 'PRIMARY RESEARCH QUESTION', 5.55, 3.60, 4.5, 0.28, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-  txt(s, 'Can an LLM find an optimal, mathematically faithful explanation of a checked Lean 4 proof for a specific reader — and how do scale and reasoning effort affect fidelity across proof difficulty?', 5.55, 3.92, 7.05, 1.05, 14.5, {
-    color: C.ink, lineSpacingMultiple: 1.24,
-  });
-
-  ruleH(s, 5.55, 5.28, 7.10, C.black, 1.1);
-  const kpis = [
-    ['≤ 9', 'Lean lines per proof\n(prevents exam fatigue)'],
-    ['≤ 2 pp', 'Monochrome LaTeX\nA4 PDF output'],
-    ['6 runs', 'Isolated Terra vs. Astra\n+ blinded study UI'],
+  const stats = [
+    ['3', 'Compact proofs\n(≤ 9 Lean lines)'],
+    ['2', 'Reasoning tiers\nTerra vs. Astra'],
+    ['≤ 2 pp', 'Formal LaTeX\nA4 papers'],
   ];
-  kpis.forEach(([num, lbl], i) => {
-    const x = 5.55 + i * 2.42;
-    txt(s, num, x, 5.45, 2.25, 0.65, 32, { bold: true, color: C.cobalt });
-    txt(s, lbl, x, 6.14, 2.25, 0.62, 11.5, { color: C.muted, lineSpacingMultiple: 1.2 });
+  stats.forEach(([n, l], i) => {
+    const x = 5.65 + i * 2.40;
+    txt(s, n, x, 5.14, 2.20, 0.72, 38, { bold: true, color: C.cobalt });
+    txt(s, l, x, 5.96, 2.20, 0.66, 12, { color: C.muted, lineSpacingMultiple: 1.2 });
   });
 
   s.addNotes(
     'SLIDE 01 — OPENING (0:45)\n' +
-    '- Introduce Proof Explanation Studio: a working prototype that takes verified Lean 4 code and produces both a formal <= 2-page academic paper (PDF) and an inspectable interactive explanation.\n' +
-    '- Preview the deck: 3 compact proofs (<= 9 lines each to prevent fatigue), why Qwen3.5-0.8B failed and was cut, real quantitative/qualitative results for GPT-6.1 Terra (medium) vs GPT-6.2 Astra (xhigh), our actual compiled 2-page PDFs, and our blinded human study.'
+    '- Introduce Proof Explanation Studio: our research project asks whether an LLM can turn existing, verified Lean 4 proofs into optimal, mathematically faithful explanations for a specific reader.\n' +
+    '- Today we share our working prototype, a 3-tier compact proof benchmark (all <= 9 lines so readers never get tired), our Qwen3.5-0.8B failed baseline case, real benchmark runs comparing GPT-6.1 Terra (medium) vs GPT-6.2 Astra (xhigh), 6 compiled monochrome <= 2-page formal academic PDFs, and our blinded human study.'
   );
 }
 
 // =========================================================================
-// SLIDE 02 — PROBLEM & CREATIVE SUPPORT FRAMING (ASYMMETRIC SPLIT + 3 ROWS)
+// SLIDE 02 — THE GAP & ARCHITECTURE (PURE VISUAL STRATA DIAGRAM)
 // =========================================================================
 {
-  const s = addSwissSlide('Motivation & Framing', 'Formal validity is not human understanding', 2);
+  const s = addSwissSlide('Core Idea', 'Formal validity ≠ human understanding', 2);
 
-  // Left column (36%): CST theory
-  ruleV(s, 4.95, 1.62, 5.05, C.rule, 0.8);
-
-  txt(s, 'Lean 4 proves correctness while compressing insight behind tactics like compl_sup and simp only.', 0.65, 1.68, 4.00, 1.10, 16, {
-    bold: true, color: C.black, lineSpacingMultiple: 1.2,
+  // Left: Compressed Lean black-box visual
+  txt(s, 'INPUT · OPAQUE TACTIC', 0.65, 1.72, 3.90, 0.28, 10, { bold: true, color: C.muted, charSpacing: 1.0 });
+  flatRect(s, 0.65, 2.12, 3.95, 2.75, C.stone, C.black, 1.0);
+  txt(s, 'theorem isCompact_pi_infinite … := by\n  simp only [\n    isCompact_iff_ultrafilter_le_nhds,\n    nhds_pi, le_pi, le_principal_iff]\n  intro h f hfs\n  …\n  choose x hx using this\n  exact ⟨x, fun i => (hx i).left, …⟩', 0.85, 2.24, 3.55, 2.52, 10.5, {
+    fontFace: 'Consolas', color: C.black, valign: 'mid', lineSpacingMultiple: 1.32,
   });
+  txt(s, 'Verified by kernel.\nOpaque to the reader.', 0.65, 5.08, 3.95, 0.70, 14, { bold: true, color: C.ink });
 
-  txt(s, 'CREATIVITY SUPPORT FRAMING', 0.65, 3.05, 4.00, 0.28, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-  bullets(s, [
-    'Shneiderman (2007): explanation authoring is an ill-defined creative task with no single template.',
-    'Nakakoji Dumbbells: build intuition for why assumptions (totality, Choice, ultrafilters) are essential.',
-    'Nakakoji Skis: explore formal expositions and alternative worlds impractical to hand-draft.',
-    'Unlike Paperproof or LeanTutor, our input proof already exists.',
-  ], 0.65, 3.40, 4.00, 3.25, 12.5, C.ink, 7);
+  // Center directional bridge
+  arrowH(s, 4.82, 3.50, 5.88, C.cobalt, 2.6);
+  txt(s, 'CST', 4.82, 3.06, 1.06, 0.34, 13, { bold: true, color: C.cobalt, align: 'center' });
 
-  // Right column (64%): 3 open horizontal architectural layers (no boxes!)
-  txt(s, 'THREE-LAYER SEPARATION', 5.35, 1.68, 6.80, 0.28, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
+  // Right: 3 clean architectural strata (solid monochrome/cobalt geometric bars)
+  txt(s, 'THREE-LAYER ARCHITECTURE', 6.12, 1.72, 6.50, 0.28, 10, { bold: true, color: C.cobalt, charSpacing: 1.0 });
 
-  const layers = [
-    ['01', 'Fixed Mathematics (ProofRecord)', 'Pinned Mathlib4 declarations, expressions, scopes, hypotheses, and opaque-compression flags stay immutable and SHA-256 hashed.'],
-    ['02', 'Open Explanations (Paper & World)', 'No theorem-to-template lookup table. The LLM writes either a formal academic manuscript or an open visual world with explicit provenance and analogy limits.'],
-    ['03', 'Safe Outputs (PDF + v1 SVG + ToolRequest)', 'Compiles to monochrome <= 2-page Computer Modern PDFs and deterministic 8-primitive SVGs (zero arbitrary code execution). Missing capabilities stay logged as ToolRequests.'],
+  const strata = [
+    { y: 2.12, fill: C.black, fg: C.white, tag: 'FIXED', title: 'Mathlib4 ProofRecord', sub: 'SHA-256 hash · scopes · axioms' },
+    { y: 3.36, fill: C.cobalt, fg: C.white, tag: 'OPEN', title: 'AI Exposition & World', sub: 'Formal proof prose · visual mapping · limits' },
+    { y: 4.60, fill: C.white, fg: C.black, tag: 'SAFE', title: '2-Page PDF + v1 SVG', sub: 'Monochrome LaTeX · 8 SVG tools · ToolRequests' },
   ];
-  layers.forEach(([idx, head, body], i) => {
-    const y = 2.15 + i * 1.54;
-    ruleH(s, 5.35, y, 7.33, i === 0 ? C.black : C.rule, i === 0 ? 1.1 : 0.7);
-    txt(s, idx, 5.35, y + 0.18, 0.65, 0.50, 22, { bold: true, color: C.cobalt });
-    txt(s, head, 6.12, y + 0.20, 6.55, 0.36, 15.5, { bold: true, color: C.black });
-    txt(s, body, 6.12, y + 0.58, 6.55, 0.85, 12.8, { color: C.muted, lineSpacingMultiple: 1.22 });
+  strata.forEach((st) => {
+    flatRect(s, 6.12, st.y, 1.38, 1.02, st.fill, C.black, 1.0);
+    txt(s, st.tag, 6.12, st.y + 0.04, 1.38, 0.94, 13, { bold: true, color: st.fg, align: 'center', valign: 'mid', charSpacing: 1.0 });
+    flatRect(s, 7.50, st.y, 5.18, 1.02, C.white, C.black, 1.0);
+    txt(s, st.title, 7.74, st.y + 0.16, 4.75, 0.36, 16, { bold: true, color: C.black });
+    txt(s, st.sub, 7.74, st.y + 0.56, 4.75, 0.34, 12, { color: C.muted });
   });
+
+  txt(s, 'Shneiderman (2007) Creativity Support  ·  Nakakoji (2006) Dumbbells & Skis', 0.65, 6.26, 12.03, 0.32, 11.5, { color: C.muted });
 
   s.addNotes(
-    'SLIDE 02 — PROBLEM & CST FRAMING (0:55)\n' +
-    '- Anchor the project cleanly in the course literature (Shneiderman 2007, Nakakoji 2006).\n' +
-    '- Emphasize the core architectural discipline: fixed mathematics (hashed ProofRecord) separated from open AI explanation generation and deterministic rendering.'
+    'SLIDE 02 — CORE IDEA & CST FRAMING (0:55)\n' +
+    '- Lean 4 proves theorems while compressing mathematical insight behind terse tactics like `compl_sup` or `simp only`.\n' +
+    '- Framing via Shneiderman (2007): explanation authoring is an ill-defined creative task. Via Nakakoji (2006), the tool acts as Dumbbells (helping readers internalize why hypotheses matter) and Skis (exploring formal expositions and worlds impossible to hand-craft).\n' +
+    '- Unlike Paperproof (fixed proof tree) or LeanTutor (proof authoring), our input proof already exists. We fix the formal math (SHA-256 ProofRecord), leave the explanation open, and enforce safe deterministic outputs (monochrome <= 2-page PDFs + 8-primitive SVG + logged ToolRequests).'
   );
 }
 
 // =========================================================================
-// SLIDE 03 — WORKING PROTOTYPE & PIPELINE (HORIZONTAL FLOW + 4 OPEN COLUMNS)
+// SLIDE 03 — WORKING PROTOTYPE (PURE ARCHITECTURE DIAGRAM + 4 CLEAN MODES)
 // =========================================================================
 {
-  const s = addSwissSlide('System Prototype', 'Working studio: Lean 4 to PDF & interactive workbench', 3);
+  const s = addSwissSlide('Prototype', 'Working pipeline & 4-mode local studio', 3);
 
-  // Top 4-step pipeline (direct typography + arrows, zero pastel cards!)
-  const stages = [
-    ['01', 'Grounded Corpus', '3 pinned Mathlib4 proofs\nSHA-256 ProofRecords\nExplicit scopes & axioms'],
-    ['02', 'Propose → Revise', 'Draft v1 → self-critique\n→ Draft v2 + formal paper\nOpen worlds & probes'],
-    ['03', 'Validation Gate', 'Checks hash, IDs & scopes\nBlocks unfaithful renders\nBounded 1-step repair'],
-    ['04', 'PDF & Live Studio', 'LaTeX <= 2-page PDFs\n8 deterministic SVG tools\nExact replay & API mode'],
+  // Visual block diagram with feedback / repair loop!
+  const nodes = [
+    { x: 0.65, w: 2.10, fill: C.white, fg: C.black, t: 'ProofRecord', s: 'Mathlib4 JSON' },
+    { x: 3.30, w: 2.15, fill: C.cobalt, fg: C.white, t: 'LLM Draft', s: 'v1 → critique → v2' },
+    { x: 6.00, w: 2.25, fill: C.white, fg: C.black, t: 'Validator Gate', s: 'Hash · IDs · Scopes' },
+    { x: 8.85, w: 3.83, fill: C.black, fg: C.white, t: '2-Page PDF + Studio', s: 'LaTeX PDF · 8 SVG tools' },
   ];
-  stages.forEach(([n, title, desc], i) => {
-    const x = 0.65 + i * 3.12;
-    txt(s, n, x, 1.62, 1.0, 0.52, 28, { bold: true, color: C.cobalt });
-    txt(s, title, x, 2.20, 2.65, 0.34, 15, { bold: true, color: C.black });
-    txt(s, desc, x, 2.58, 2.65, 1.05, 12.2, { color: C.muted, lineSpacingMultiple: 1.28 });
-    if (i < 3) {
-      arrowH(s, x + 2.68, 1.90, x + 3.02, C.black, 1.4);
-    }
+  nodes.forEach((n, i) => {
+    flatRect(s, n.x, 1.88, n.w, 1.18, n.fill, C.black, 1.1);
+    txt(s, n.t, n.x + 0.14, 2.04, n.w - 0.28, 0.40, 15, { bold: true, color: n.fg, align: 'center', valign: 'mid' });
+    txt(s, n.s, n.x + 0.14, 2.50, n.w - 0.28, 0.36, 11.5, { color: n.fill === C.white ? C.muted : C.steelLt, align: 'center', valign: 'mid' });
+    if (i < 3) arrowH(s, n.x + n.w + 0.08, 2.47, nodes[i + 1].x - 0.08, C.black, 1.8);
   });
 
-  // Strong horizontal rule separating pipeline from the 4 studio modes
-  ruleH(s, 0.65, 3.88, 12.03, C.black, 1.15);
-  txt(s, 'RUN LOCALLY: python -m backend.server  (ZERO EXTERNAL SERVER DEPENDENCIES · 7/7 AUTOMATED TESTS PASSING)', 0.65, 4.02, 12.03, 0.30, 10, {
+  // Explicit red 1-step schema repair feedback loop under Validator Gate -> LLM Draft!
+  ruleV(s, 7.12, 3.06, 0.56, C.red, 1.4);
+  ruleH(s, 4.38, 3.62, 2.74, C.red, 1.4);
+  s.addShape(S.line, { x: 4.38, y: 3.06, w: 0, h: 0.56, flipV: true, line: { color: C.red, width: 1.4, endArrowType: 'triangle' } });
+  txt(s, 'Reject → bounded 1-step repair', 4.46, 3.68, 2.75, 0.28, 10.5, { bold: true, color: C.red, align: 'center' });
+
+  // Bottom 4 modes — ultra-crisp visual index
+  ruleH(s, 0.65, 4.30, 12.03, C.black, 1.1);
+  txt(s, 'python -m backend.server   ·   http://127.0.0.1:8000   ·   7/7 TESTS PASS', 0.65, 4.46, 12.03, 0.30, 10.5, {
     fontFace: 'Consolas', bold: true, color: C.cobalt,
   });
 
   const modes = [
-    ['Studio Explorer', 'Defaults to the formal 2-page paper with PDF download. Toggle to interactive visuals for SVG ↔ Lean hover links, step walkthroughs, and live fault-injection testing.'],
-    ['Astra vs. Terra', 'Side-by-side comparison of both models on the same proof, direct links to each model’s 2-page PDF, and live deterministic metrics from runs/summary.json.'],
-    ['Qwen3.5-0.8B Case', 'Documents the exploratory breakdown of the course brief’s 0.8B baseline across Tiers 1–3 and motivates the fair controlled comparison.'],
-    ['Human Study Mode', 'Blinded within-subject evaluation workbench: API-enforced consent gate, counterbalance arms A/B/C, timer, 0–6 understanding prompts, and JSON export.'],
+    ['01', 'Studio Explorer', 'Formal PDF + SVG links'],
+    ['02', 'Astra vs. Terra', 'Side-by-side + metrics'],
+    ['03', 'Qwen 0.8B Case', 'Baseline failure record'],
+    ['04', 'Human Study', 'Blinded 0–6 protocol'],
   ];
-  modes.forEach(([head, body], i) => {
+  modes.forEach(([num, title, sub], i) => {
     const x = 0.65 + i * 3.06;
-    if (i > 0) ruleV(s, x - 0.16, 4.46, 2.22, C.rule, 0.7);
-    txt(s, head, x, 4.48, 2.76, 0.34, 14.5, { bold: true, color: C.black });
-    txt(s, body, x, 4.88, 2.76, 1.82, 11.8, { color: C.muted, lineSpacingMultiple: 1.24 });
+    if (i > 0) ruleV(s, x - 0.16, 5.04, 1.56, C.rule, 0.75);
+    txt(s, num, x, 5.04, 0.90, 0.52, 26, { bold: true, color: C.cobalt });
+    txt(s, title, x, 5.66, 2.76, 0.36, 15.5, { bold: true, color: C.black });
+    txt(s, sub, x, 6.06, 2.76, 0.40, 12.5, { color: C.muted });
   });
 
   s.addNotes(
     'SLIDE 03 — WORKING PROTOTYPE (1:00)\n' +
-    '- Emphasize zero-friction local execution: pure Python 3 stdlib backend serves the 4-mode web studio and compiled <= 2-page PDFs at http://127.0.0.1:8000.\n' +
-    '- All 7 automated unit, validator, HTTP API, SVG bounds, and PDF page-count tests pass.\n' +
-    '- Ready to switch straight to the live studio during the demo.'
+    '- Zero external server installs: pure Python 3 stdlib backend serves the 4-mode workbench and compiled PDFs.\n' +
+    '- Highlight the red feedback arrow: the deterministic validator checks SHA-256 proof hashes, Lean reference IDs, hypothesis scopes, and v1 SVG tool bounds. Invalid output is blocked from rendering and given at most 1 bounded repair pass.\n' +
+    '- Walk briefly through the 4 live tabs we can demo: Explorer, Astra vs Terra, Qwen 0.8B Case, and Human Study.'
   );
 }
 
 // =========================================================================
-// SLIDE 04 — THREE-TIER COMPACT PROOF LADDER (3 EQUAL SWISS COLUMNS)
+// SLIDE 04 — 3-TIER COMPACT PROOF LADDER (ASCENDING VISUAL STAIRCASE)
 // =========================================================================
 {
-  const s = addSwissSlide('Benchmark Corpus', 'Three compact Mathlib4 proofs (all ≤ 9 lines)', 4);
+  const s = addSwissSlide('Proof Ladder', 'Three Mathlib4 proofs — rising depth, ≤ 9 lines', 4);
 
-  txt(s, 'Verbatim declarations pinned to Mathlib4 commit c2eaf80 — short enough to examine deeply without cognitive fatigue.', 0.65, 1.44, 12.03, 0.32, 13, { color: C.muted });
-  ruleH(s, 0.65, 1.84, 12.03, C.black, 1.1);
-
+  // Subtle visual difficulty staircase bars at top of each column
   const tiers = [
     {
-      idx: 'TIER 01 · TRIVIAL · 2 LINES',
-      title: 'De Morgan for Sets',
-      decl: 'Set.compl_union',
+      num: '01', lvl: 'TRIVIAL', lines: 2, barH: 0.24,
+      title: 'De Morgan', decl: 'Set.compl_union',
       code: 'theorem compl_union (s t : Set α) :\n  (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=\n  compl_sup',
-      hurdle: 'Tests ambient universe α, inclusive union, universal quantification, and unpacking opaque 1-word BooleanAlgebra delegation.',
-      reader: 'Target: 1st-year undergrad',
+      focus: 'Boolean algebra delegation',
+      who: '1st-year undergrad',
     },
     {
-      idx: 'TIER 02 · COLLEGE-HARD · 8 LINES',
-      title: 'Preconnected IVT',
-      decl: 'intermediate_value_univ₂',
-      code: 'obtain ⟨x, _, hfg, hgf⟩ :=\n  isPreconnected_closed_iff.1\n  isPreconnected_univ _ _\n  (isClosed_le hf hg) (isClosed_le hg hf)\n  (fun _ _ => le_total _ _) ⟨a,…⟩ ⟨b,…⟩\nexact ⟨x, le_antisymm hfg hgf⟩',
-      hurdle: 'Proves IVT without bisection or suprema — via two closed covering sets, OrderClosedTopology, le_total, and le_antisymm.',
-      reader: 'Target: College math student',
+      num: '02', lvl: 'COLLEGE-HARD', lines: 8, barH: 0.56,
+      title: 'Preconnected IVT', decl: 'intermediate_value_univ₂',
+      code: 'obtain ⟨x, _, hfg, hgf⟩ :=\n  isPreconnected_closed_iff.1 …\n  (isClosed_le hf hg) (isClosed_le hg hf)\n  (fun _ _ => le_total _ _) ⟨a,…⟩ ⟨b,…⟩\nexact ⟨x, le_antisymm hfg hgf⟩',
+      focus: 'Closed cover · no bisection',
+      who: 'College math student',
     },
     {
-      idx: 'TIER 03 · PROFESSOR-HARD · 9 LINES',
-      title: 'Tychonoff via Ultrafilters',
-      decl: 'isCompact_pi_infinite',
-      code: 'simp only [isCompact_iff_ultrafilter_le_nhds,\n  nhds_pi, le_pi, le_principal_iff]\nintro h f hfs\nhave : ∀ i, ∃ x ∈ s i,\n  Tendsto (eval i) f (𝓝 x) := …\nchoose x hx using this\nexact ⟨x, …⟩',
-      hurdle: 'Compresses 4 filter equivalences into simp only, relies on ultrafilter pushforward maximality, and invokes Axiom of Choice (choose).',
-      reader: 'Target: Math faculty / PhD',
+      num: '03', lvl: 'PROFESSOR-HARD', lines: 9, barH: 0.90,
+      title: 'Tychonoff', decl: 'isCompact_pi_infinite',
+      code: 'simp only [isCompact_iff_ultrafilter_le_nhds,\n  nhds_pi, le_pi, le_principal_iff]\nrefine fun i => h i (f.map _) (mem_map.2 …)\nchoose x hx using this\nexact ⟨x, …⟩',
+      focus: 'Ultrafilters + Axiom of Choice',
+      who: 'Math faculty / PhD',
     },
   ];
 
   tiers.forEach((tr, i) => {
     const x = 0.65 + i * 4.10;
-    if (i > 0) ruleV(s, x - 0.18, 1.98, 4.78, C.rule, 0.75);
+    if (i > 0) ruleV(s, x - 0.18, 1.66, 5.04, C.rule, 0.75);
 
-    txt(s, tr.idx, x, 2.02, 3.74, 0.26, 9.5, { bold: true, color: C.cobalt, charSpacing: 0.8 });
-    txt(s, tr.title, x, 2.30, 3.74, 0.36, 17, { bold: true, color: C.black });
-    txt(s, tr.decl, x, 2.66, 3.74, 0.28, 11, { fontFace: 'Consolas', color: C.muted });
+    // Ascending difficulty bar (aligned along baseline y=2.60)
+    flatRect(s, x, 2.60 - tr.barH, 0.42, tr.barH, i === 2 ? C.cobalt : i === 1 ? C.cobaltLt : C.steelLt);
+    txt(s, `${tr.num} · ${tr.lvl}`, x + 0.58, 1.72, 3.16, 0.28, 10, { bold: true, color: C.cobalt, charSpacing: 0.8 });
+    txt(s, tr.title, x + 0.58, 2.02, 3.16, 0.40, 20, { bold: true, color: C.black });
+    txt(s, `${tr.lines} lines  ·  ${tr.decl}`, x, 2.74, 3.74, 0.28, 10.5, { fontFace: 'Consolas', color: C.muted });
 
-    flatRect(s, x, 3.00, 3.74, 1.82, C.stone, C.rule, 0.6);
-    txt(s, tr.code, x + 0.12, 3.10, 3.50, 1.62, 8.7, { fontFace: 'Consolas', color: C.black, valign: 'mid', lineSpacingMultiple: 1.15 });
+    flatRect(s, x, 3.10, 3.74, 2.10, C.stone, C.rule, 0.7);
+    txt(s, tr.code, x + 0.14, 3.20, 3.46, 1.90, 9.0, { fontFace: 'Consolas', color: C.black, valign: 'mid', lineSpacingMultiple: 1.2 });
 
-    txt(s, tr.hurdle, x, 4.98, 3.74, 1.25, 12.2, { color: C.ink, lineSpacingMultiple: 1.24 });
-    txt(s, tr.reader, x, 6.40, 3.74, 0.30, 11, { bold: true, color: C.cobalt });
+    txt(s, tr.focus, x, 5.44, 3.74, 0.38, 15, { bold: true, color: C.black });
+    txt(s, tr.who, x, 5.88, 3.74, 0.34, 12.5, { color: C.cobalt });
   });
 
   s.addNotes(
     'SLIDE 04 — THREE-TIER PROOF LADDER (1:00)\n' +
-    '- All three proofs stay under 10 lines so participants do not get exhausted during evaluation, yet jump steeply in conceptual depth.\n' +
-    '- Tier 2 is a sharp fidelity test: models that ignore Lean and recite calculus bisection fail immediately.\n' +
-    '- Tier 3 (9-line Tychonoff) tests genuine research-level unpacking: Bourbaki ultrafilters, nhds_pi, and Classical.choose.'
+    '- All three proofs are verbatim Mathlib4 (commit c2eaf80) and <= 9 lines so participants examine conceptual difficulty without reading fatigue.\n' +
+    '- Tier 1 (2 lines): Set.compl_union — opaque 1-word compl_sup delegation.\n' +
+    '- Tier 2 (8 lines): intermediate_value_univ₂ — proves IVT WITHOUT bisection or suprema, using two closed covering sets on a PreconnectedSpace (isClosed_le, le_total, le_antisymm).\n' +
+    '- Tier 3 (9 lines): isCompact_pi_infinite — Tychonoff via ultrafilter pushforward (Ultrafilter.map), nhds_pi/le_pi, and Classical.choose.'
   );
 }
 
 // =========================================================================
-// SLIDE 05 — DISQUALIFIED BASELINE: QWEN3.5-0.8B (35% HERO / 65% MATRIX)
+// SLIDE 05 — QWEN3.5-0.8B FAILED BASELINE (VISUAL FAILURE MATRIX)
 // =========================================================================
 {
-  const s = addSwissSlide('Failed Baseline Case', 'Why Qwen3.5-0.8B was disqualified', 5);
+  const s = addSwissSlide('Failed Baseline', 'Qwen3.5-0.8B disqualified on higher proofs', 5);
 
-  ruleV(s, 4.82, 1.60, 5.10, C.black, 1.15);
+  ruleV(s, 4.75, 1.62, 5.06, C.black, 1.2);
 
-  // Left hero column: stark Swiss typographic callout
-  txt(s, '0.8B', 0.62, 1.64, 3.90, 1.05, 58, { bold: true, color: C.red });
-  txt(s, 'Unusable on higher-tier proofs and unfair to the research goal.', 0.65, 2.84, 3.90, 0.90, 16, {
-    bold: true, color: C.black, lineSpacingMultiple: 1.2,
-  });
-  txt(s, 'Page 3 of the course brief suggested small everyday-hardware models (Qwen3.5-0.8B). Exploratory testing showed sub-billion capacity collapse on Tier 2–3 Lean terms — keeping it would measure model failure rather than explanation optimality.', 0.65, 3.88, 3.90, 1.78, 12.5, {
-    color: C.muted, lineSpacingMultiple: 1.26,
-  });
-  txt(s, 'Honesty disclosure: qualitative rejection only — zero fabricated numeric scores.', 0.65, 5.88, 3.90, 0.65, 11.2, {
-    italic: true, color: C.red, lineSpacingMultiple: 1.24,
-  });
+  // Left: Giant stark 0.8B visual statement
+  txt(s, '0.8B', 0.62, 1.75, 3.85, 1.35, 72, { bold: true, color: C.red });
+  txt(s, 'Qwen3.5-0.8B', 0.65, 3.24, 3.85, 0.42, 20, { bold: true, color: C.black });
+  txt(s, 'Course brief baseline (p. 3)\nUnfair to the research goal', 0.65, 3.74, 3.85, 0.72, 14, { color: C.muted, lineSpacingMultiple: 1.3 });
+  txt(s, 'Qualitative rejection only\nZero fabricated scores', 0.65, 5.90, 3.85, 0.64, 12, { italic: true, color: C.red, lineSpacingMultiple: 1.25 });
 
-  // Right column: 3 horizontal failure rows + replacement pivot
-  txt(s, 'EXPLORATORY BREAKDOWN BY TIER', 5.22, 1.66, 7.40, 0.28, 9.5, { bold: true, color: C.red, charSpacing: 1.0 });
-
+  // Right: Bold scannable visual failure strip (icon badge + 3 words!)
   const fails = [
-    ['TIER 01', 'Fragile partial', 'Paraphrased De Morgan informally, but failed to bind formal Lean IDs, ambient type α, and valid coordinates reliably.'],
-    ['TIER 02', 'Unfaithful hallucination', 'Ignored Mathlib’s PreconnectedSpace closed cover (isClosed_le, le_total, le_antisymm) and recited calculus bisection prose.'],
-    ['TIER 03', 'Structural collapse', 'Unable to unpack isCompact_iff_ultrafilter_le_nhds, nhds_pi, Ultrafilter.map, or choose; emitted malformed, unusable outputs.'],
+    ['!', 'Tier 1 · Sets', 'Fragile IDs & layout', C.muted],
+    ['×', 'Tier 2 · IVT', 'Hallucinated bisection', C.red],
+    ['×', 'Tier 3 · Tychonoff', 'Structural collapse', C.red],
   ];
-  fails.forEach(([t, status, desc], i) => {
-    const y = 2.02 + i * 1.10;
-    ruleH(s, 5.22, y, 7.46, C.rule, 0.7);
-    txt(s, t, 5.22, y + 0.14, 1.10, 0.30, 10, { bold: true, color: C.black, charSpacing: 0.6 });
-    txt(s, status, 5.22, y + 0.44, 1.85, 0.34, 11.5, { bold: true, color: C.red });
-    txt(s, desc, 7.20, y + 0.14, 5.48, 0.86, 12.2, { color: C.ink, lineSpacingMultiple: 1.22 });
+  fails.forEach(([sym, tier, msg, col], i) => {
+    const y = 1.76 + i * 1.12;
+    ruleH(s, 5.20, y, 7.48, C.rule, 0.7);
+    flatRect(s, 5.20, y + 0.22, 0.56, 0.56, col === C.red ? C.red : C.steel);
+    txt(s, sym, 5.20, y + 0.22, 0.56, 0.56, 22, { bold: true, color: C.white, align: 'center', valign: 'mid' });
+    txt(s, tier, 6.02, y + 0.26, 2.75, 0.46, 16, { bold: true, color: C.black, valign: 'mid' });
+    txt(s, msg, 8.90, y + 0.26, 3.78, 0.46, 15.5, { bold: true, color: col, valign: 'mid' });
   });
 
-  // Replacement controlled pair
-  ruleH(s, 5.22, 5.42, 7.46, C.black, 1.1);
-  txt(s, 'CONTROLLED REPLACEMENT PAIR', 5.22, 5.56, 7.46, 0.26, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-  txt(s, 'GPT-6.1 Terra (medium)', 5.22, 5.90, 3.55, 0.32, 14.5, { bold: true, color: C.black });
-  txt(s, 'Lighter baseline capable of structured Lean grounding.', 5.22, 6.24, 3.55, 0.45, 11.8, { color: C.muted });
-  txt(s, 'GPT-6.2 Astra (xhigh)', 9.05, 5.90, 3.60, 0.32, 14.5, { bold: true, color: C.cobalt });
-  txt(s, 'Frontier model on extra-high reasoning for deep unpacking.', 9.05, 6.24, 3.60, 0.45, 11.8, { color: C.muted });
+  // Clean pivot arrow into Controlled Replacement Pair
+  ruleH(s, 5.20, 5.24, 7.48, C.black, 1.2);
+  txt(s, 'FAIR CONTROLLED COMPARISON', 5.20, 5.42, 7.48, 0.28, 10, { bold: true, color: C.cobalt, charSpacing: 1.0 });
+
+  flatRect(s, 5.20, 5.84, 3.45, 0.78, C.white, C.steel, 1.2);
+  txt(s, 'GPT-6.1 Terra  ·  medium', 5.20, 5.86, 3.45, 0.74, 15, { bold: true, color: C.ink, align: 'center', valign: 'mid' });
+
+  txt(s, 'vs.', 8.70, 5.86, 0.55, 0.74, 14, { bold: true, color: C.muted, align: 'center', valign: 'mid' });
+
+  flatRect(s, 9.30, 5.84, 3.38, 0.78, C.cobalt, C.cobalt, 1.2);
+  txt(s, 'GPT-6.2 Astra  ·  xhigh', 9.30, 5.86, 3.38, 0.74, 15, { bold: true, color: C.white, align: 'center', valign: 'mid' });
 
   s.addNotes(
-    'SLIDE 05 — QWEN3.5-0.8B FAILED BASELINE (1:00)\n' +
-    '- Directly addresses the course brief suggestion to start with Qwen3.5-0.8B.\n' +
-    '- Explain clearly why we disqualified it qualitatively (no fabricated numbers): it could not handle Tier 2–3 Lean terms, making a head-to-head benchmark unfair to our primary research question.\n' +
-    '- That motivated our fair controlled comparison: GPT-6.1 Terra (medium) vs GPT-6.2 Astra (xhigh).'
+    'SLIDE 05 — QWEN3.5-0.8B FAILED BASELINE (0:55)\n' +
+    '- Page 3 of the course brief suggested starting with Qwen3.5-0.8B for laptop prototyping.\n' +
+    '- Exploratory tests showed Qwen3.5-0.8B could not reliably preserve formal Lean IDs on Tier 1, ignored Mathlib’s closed-set preconnectedness proof on Tier 2 (hallucinating calculus bisection), and collapsed structurally on Tier 3 Tychonoff ultrafilters.\n' +
+    '- Keeping it would make our study unfair to the actual research question — so we document it qualitatively with zero fabricated numbers and compare GPT-6.1 Terra (medium) against GPT-6.2 Astra (xhigh).'
   );
 }
 
 // =========================================================================
-// SLIDE 06 — QUANTITATIVE RESULTS (LEFT BIG FIGURES + RIGHT NATIVE CHARTS)
+// SLIDE 06 — QUANTITATIVE RESULTS (PURE VISUAL DATA STORY)
 // =========================================================================
 {
-  const s = addSwissSlide('Quantitative Benchmark', 'Terra (medium) vs. Astra (xhigh) across 6 isolated runs', 6);
+  const s = addSwissSlide('Benchmark Data', 'Terra (medium) vs. Astra (xhigh) — 6 isolated runs', 6);
 
-  ruleV(s, 3.92, 1.60, 5.12, C.black, 1.15);
+  ruleV(s, 3.65, 1.60, 5.12, C.black, 1.2);
 
-  // Left Swiss stat column — bare oversized figures on open chalk space
-  const statBlocks = [
-    { y: 1.64, big: '3/3 vs 2/3', color: C.cobalt, lbl: 'First-pass gate acceptance\nAstra 0 err · Terra 6 err on Tier 1\n(rescued to 3/3 by 1-step repair)' },
-    { y: 3.44, big: '+92%', color: C.cobalt, lbl: 'Astra v1 → v2 visual expansion\n(13.0 → 25.0 ops) vs. Terra +10%\n(13.3 → 14.7 ops)' },
-    { y: 5.24, big: '100%', color: C.black, lbl: 'Astra formal expression coverage\nvs. Terra 95.8% avg (87.5% Tier 3;\nmissed expr_product_set)' },
+  // Left: 3 stark numbers + ultra-short labels (4 words each!)
+  const stats = [
+    { y: 1.66, big: '3/3', col: C.cobalt, lbl: 'Astra 1st-pass gate', sub: 'Terra: 2/3 → 1-repair' },
+    { y: 3.46, big: '+92%', col: C.cobalt, lbl: 'Astra v1→v2 depth', sub: 'Terra: +10%' },
+    { y: 5.26, big: '100%', col: C.black, lbl: 'Astra Lean coverage', sub: 'Terra: 87.5% Tier 3' },
   ];
-  statBlocks.forEach((b, idx) => {
-    if (idx > 0) ruleH(s, 0.65, b.y - 0.16, 2.95, C.rule, 0.7);
-    txt(s, b.big, 0.65, b.y, 3.05, 0.68, 34, { bold: true, color: b.color });
-    txt(s, b.lbl, 0.65, b.y + 0.72, 3.05, 0.82, 11.2, { color: C.muted, lineSpacingMultiple: 1.22 });
+  stats.forEach((st, i) => {
+    if (i > 0) ruleH(s, 0.65, st.y - 0.16, 2.72, C.rule, 0.7);
+    txt(s, st.big, 0.65, st.y, 2.85, 0.74, 42, { bold: true, color: st.col });
+    txt(s, st.lbl, 0.65, st.y + 0.78, 2.85, 0.30, 13, { bold: true, color: C.black });
+    txt(s, st.sub, 0.65, st.y + 1.10, 2.85, 0.28, 11.5, { color: C.muted });
   });
 
-  // Right: Two borderless native PowerPoint charts directly on canvas
+  // Right: Two generous native PowerPoint charts
   s.addChart(
     pptx.ChartType.bar,
     [
-      { name: 'Terra v1', labels: ['Tier 1 (Sets)', 'Tier 2 (IVT)', 'Tier 3 (Tychonoff)'], values: [t1Terra.initialOperationCount, t2Terra.initialOperationCount, t3Terra.initialOperationCount] },
-      { name: 'Terra v2', labels: ['Tier 1 (Sets)', 'Tier 2 (IVT)', 'Tier 3 (Tychonoff)'], values: [t1Terra.revisedOperationCount, t2Terra.revisedOperationCount, t3Terra.revisedOperationCount] },
-      { name: 'Astra v1', labels: ['Tier 1 (Sets)', 'Tier 2 (IVT)', 'Tier 3 (Tychonoff)'], values: [t1Astra.initialOperationCount, t2Astra.initialOperationCount, t3Astra.initialOperationCount] },
-      { name: 'Astra v2', labels: ['Tier 1 (Sets)', 'Tier 2 (IVT)', 'Tier 3 (Tychonoff)'], values: [t1Astra.revisedOperationCount, t2Astra.revisedOperationCount, t3Astra.revisedOperationCount] },
+      { name: 'Terra v1', labels: ['Tier 1', 'Tier 2', 'Tier 3'], values: [t1Terra.initialOperationCount, t2Terra.initialOperationCount, t3Terra.initialOperationCount] },
+      { name: 'Terra v2', labels: ['Tier 1', 'Tier 2', 'Tier 3'], values: [t1Terra.revisedOperationCount, t2Terra.revisedOperationCount, t3Terra.revisedOperationCount] },
+      { name: 'Astra v1', labels: ['Tier 1', 'Tier 2', 'Tier 3'], values: [t1Astra.initialOperationCount, t2Astra.initialOperationCount, t3Astra.initialOperationCount] },
+      { name: 'Astra v2', labels: ['Tier 1', 'Tier 2', 'Tier 3'], values: [t1Astra.revisedOperationCount, t2Astra.revisedOperationCount, t3Astra.revisedOperationCount] },
     ],
     {
-      x: 4.18, y: 1.62, w: 4.22, h: 5.05,
+      x: 3.92, y: 1.62, w: 4.35, h: 5.08,
       barDir: 'col',
       barGrouping: 'clustered',
       showTitle: true,
-      title: 'Visual Plan Expansion (v1 → v2 Ops)',
-      titleFontFace: 'Arial',
-      titleFontSize: 12.5,
-      titleColor: C.black,
+      title: 'Visual Plan Ops (v1 → v2)',
+      titleFontFace: 'Arial', titleFontSize: 13, titleColor: C.black,
       chartColors: [C.steelLt, C.steel, C.cobaltLt, C.cobalt],
-      showValue: true,
-      dataLabelPosition: 'outEnd',
-      dataLabelFormatCode: '0',
-      dataLabelFontFace: 'Arial',
-      dataLabelFontSize: 9.5,
-      dataLabelColor: C.black,
-      showLegend: true,
-      legendPos: 'b',
-      legendFontFace: 'Arial',
-      legendFontSize: 9.5,
-      catAxisLabelFontFace: 'Arial',
-      catAxisLabelFontSize: 10,
-      catAxisLabelColor: C.black,
-      valAxisLabelFontFace: 'Arial',
-      valAxisLabelFontSize: 9.5,
-      valAxisLabelColor: C.muted,
+      showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0',
+      dataLabelFontFace: 'Arial', dataLabelFontSize: 10, dataLabelColor: C.black,
+      showLegend: true, legendPos: 'b', legendFontFace: 'Arial', legendFontSize: 10,
+      catAxisLabelFontFace: 'Arial', catAxisLabelFontSize: 11, catAxisLabelColor: C.black,
+      valAxisLabelFontFace: 'Arial', valAxisLabelFontSize: 10, valAxisLabelColor: C.muted,
       valAxisMaxVal: 30,
-      valGridLine: { color: 'E2E5E9', size: 0.5 },
-      catGridLine: { style: 'none' },
+      valGridLine: { color: 'E2E5E9', size: 0.5 }, catGridLine: { style: 'none' },
     }
   );
 
   s.addChart(
     pptx.ChartType.bar,
     [
-      { name: 'Terra (medium)', labels: ['Maps', 'Claims', 'Steps', 'Probes'], values: [aggTerra.avgCorrespondenceCount, aggTerra.avgClaimCount, aggTerra.avgStepCount, aggTerra.avgProbeCount] },
+      { name: 'Terra (med)', labels: ['Maps', 'Claims', 'Steps', 'Probes'], values: [aggTerra.avgCorrespondenceCount, aggTerra.avgClaimCount, aggTerra.avgStepCount, aggTerra.avgProbeCount] },
       { name: 'Astra (xhigh)', labels: ['Maps', 'Claims', 'Steps', 'Probes'], values: [aggAstra.avgCorrespondenceCount, aggAstra.avgClaimCount, aggAstra.avgStepCount, aggAstra.avgProbeCount] },
     ],
     {
-      x: 8.54, y: 1.62, w: 4.14, h: 5.05,
+      x: 8.42, y: 1.62, w: 4.26, h: 5.08,
       barDir: 'col',
       barGrouping: 'clustered',
       showTitle: true,
-      title: 'Mean Grounding Depth (Revised v2)',
-      titleFontFace: 'Arial',
-      titleFontSize: 12.5,
-      titleColor: C.black,
+      title: 'Mean Grounding Depth (v2)',
+      titleFontFace: 'Arial', titleFontSize: 13, titleColor: C.black,
       chartColors: [C.steel, C.cobalt],
-      showValue: true,
-      dataLabelPosition: 'outEnd',
-      dataLabelFormatCode: '0.0',
-      dataLabelFontFace: 'Arial',
-      dataLabelFontSize: 9.5,
-      dataLabelColor: C.black,
-      showLegend: true,
-      legendPos: 'b',
-      legendFontFace: 'Arial',
-      legendFontSize: 9.5,
-      catAxisLabelFontFace: 'Arial',
-      catAxisLabelFontSize: 10,
-      catAxisLabelColor: C.black,
-      valAxisLabelFontFace: 'Arial',
-      valAxisLabelFontSize: 9.5,
-      valAxisLabelColor: C.muted,
+      showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0.0',
+      dataLabelFontFace: 'Arial', dataLabelFontSize: 10, dataLabelColor: C.black,
+      showLegend: true, legendPos: 'b', legendFontFace: 'Arial', legendFontSize: 10,
+      catAxisLabelFontFace: 'Arial', catAxisLabelFontSize: 11, catAxisLabelColor: C.black,
+      valAxisLabelFontFace: 'Arial', valAxisLabelFontSize: 10, valAxisLabelColor: C.muted,
       valAxisMaxVal: 10,
-      valGridLine: { color: 'E2E5E9', size: 0.5 },
-      catGridLine: { style: 'none' },
+      valGridLine: { color: 'E2E5E9', size: 0.5 }, catGridLine: { style: 'none' },
     }
   );
 
   s.addNotes(
-    'SLIDE 06 — QUANTITATIVE RESULTS (1:15)\n' +
-    '- All values read dynamically from runs/summary.json — zero hardcoded estimates.\n' +
-    '- Both models started near 13 ops in draft v1, but Astra’s extra-high reasoning self-critique drove a +92% expansion (to 25 ops) while Terra only refined +10% (to 14.7 ops).\n' +
-    '- On gate adherence, Astra passed 3/3 on first pass (0 errors), while Terra failed Tier 1 (6 missing singular proofRef fields on probes) and was rescued by our bounded 1-step schema repair.'
+    'SLIDE 06 — QUANTITATIVE BENCHMARK RESULTS (1:15)\n' +
+    '- Every number comes straight from runs/summary.json across 6 isolated runs.\n' +
+    '- Point to the blue jump on the left chart: both models start around 13 ops in draft v1, but Astra’s extra-high reasoning self-critique nearly doubles visual specificity (+92% to 25 avg ops), while Terra grows only +10% (to 14.7).\n' +
+    '- On gate fidelity, Astra passed 3/3 on first pass (0 errors), while Terra failed Tier 1 (6 missing singular proofRefs on probes) and was rescued by 1 bounded schema repair. On Tier 3 Tychonoff, Terra missed expr_product_set (87.5% vs Astra’s 100%).'
   );
 }
 
 // =========================================================================
-// SLIDE 07 — QUALITATIVE DEEP-DIVE (PURE SWISS BOOKTABS TABLE)
+// SLIDE 07 — QUALITATIVE WORLDS (3-SECOND SCANNABLE MATRIX, NO SENTENCES!)
 // =========================================================================
 {
-  const s = addSwissSlide('Qualitative Comparison', 'Six distinct worlds — where extra-high reasoning separates', 7);
+  const s = addSwissSlide('Qualitative Findings', 'Six non-templated worlds — reasoning depth gap', 7);
 
-  // Clean booktabs header (top 1.4pt rule, bottom 0.9pt rule, ZERO cell fill boxes!)
-  ruleH(s, 0.65, 1.56, 12.03, C.black, 1.4);
-  txt(s, 'PROOF TIER', 0.65, 1.66, 2.15, 0.30, 10, { bold: true, color: C.black, charSpacing: 0.8 });
-  txt(s, 'GPT-6.1 TERRA (MEDIUM)', 2.95, 1.66, 4.65, 0.30, 10, { bold: true, color: C.muted, charSpacing: 0.8 });
-  txt(s, 'GPT-6.2 ASTRA (XHIGH)', 7.82, 1.66, 4.86, 0.30, 10, { bold: true, color: C.cobalt, charSpacing: 0.8 });
-  ruleH(s, 0.65, 2.02, 12.03, C.black, 0.9);
+  ruleH(s, 0.65, 1.62, 12.03, C.black, 1.4);
+  txt(s, 'TIER', 0.65, 1.74, 2.00, 0.30, 10.5, { bold: true, color: C.black, charSpacing: 1.0 });
+  txt(s, 'GPT-6.1 TERRA (MEDIUM)', 2.90, 1.74, 4.65, 0.30, 10.5, { bold: true, color: C.muted, charSpacing: 1.0 });
+  txt(s, 'GPT-6.2 ASTRA (XHIGH)', 7.82, 1.74, 4.86, 0.30, 10.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
+  ruleH(s, 0.65, 2.12, 12.03, C.black, 0.9);
 
   const rows = [
     {
-      y: 2.14, h: 1.48,
-      tier: '01 · Trivial\nSet.compl_union\n2 lines',
-      tHead: 'Membership inspection desk',
-      tBody: '11 ops · 3 claims · 1 ToolReq (set shading). Failed first pass (6 missing probe proofRefs) → rescued by 1-step repair. Corrupted some Unicode symbols to "?" in JSON.',
-      aHead: 'Two subject indexes in a library catalogue',
-      aBody: '24 ops · 6 claims · 0 errors. Self-critique spotted 1 "neither" case cannot separate AND from OR — expanded to all 4 rows + separate compl_sup step.',
+      y: 2.38, tier: '01 · Sets',
+      tW: 'Inspection desk', tSub: '6 probe errors → 1-repair', tCol: C.red,
+      aW: 'Library catalogue', aSub: '4 truth rows · compl_sup step',
     },
     {
-      y: 3.74, h: 1.48,
-      tier: '02 · College-Hard\nPreconnected IVT\n8 lines',
-      tHead: 'Preconnected park with 2 territories',
-      tBody: '16 ops · 7 claims · 1 ToolReq (counterexample explorer). Stays close to park metaphor; v2 adds explicit a ∈ U and b ∈ V witness labels.',
-      aHead: 'Double-entry field register (3-page)',
-      aBody: '25 ops · 9 claims · 0 errors. Breaks free of park cliché; v2 adds a hypothetical disjoint-cover page showing totality/closedness + parallel hfg & hgf before le_antisymm.',
+      y: 3.92, tier: '02 · IVT',
+      tW: 'Preconnected park', tSub: 'Familiar metaphor · 16 ops', tCol: C.muted,
+      aW: 'Double-entry register', aSub: '3-page separation · hfg / hgf',
     },
     {
-      y: 5.34, h: 1.48,
-      tier: '03 · Professor-Hard\nTychonoff Theorem\n9 lines',
-      tHead: 'Coordinate projection workbench',
-      tBody: '17 ops · 7 claims · 87.5% expr cov. (missed expr_product_set) · 1 ToolReq (quantifier explorer). Higher-level overview of eval_i pushforward & choose.',
-      aHead: 'Two-sided query ledger',
-      aBody: '26 ops · 8 claims · 100% cov. · 3 probes · 1 ToolReq (symbolic preimage query). Explicitly pairs preimage containment + complement preservation & ∀∃→∃∀ choice arrow.',
+      y: 5.46, tier: '03 · Tychonoff',
+      tW: 'Projection workbench', tSub: '87.5% cov. (missed product set)', tCol: C.red,
+      aW: 'Two-sided query ledger', aSub: '100% cov. · ∀∃→∃∀ + maximality probe',
     },
   ];
 
   rows.forEach((r, i) => {
-    if (i > 0) ruleH(s, 0.65, r.y - 0.10, 12.03, C.rule, 0.65);
-    txt(s, r.tier, 0.65, r.y + 0.04, 2.15, 1.28, 12, { bold: true, color: C.black, lineSpacingMultiple: 1.25 });
+    if (i > 0) ruleH(s, 0.65, r.y - 0.24, 12.03, C.rule, 0.7);
+    txt(s, r.tier, 0.65, r.y + 0.04, 2.00, 0.44, 16, { bold: true, color: C.black });
 
-    txt(s, r.tHead, 2.95, r.y + 0.04, 4.65, 0.30, 13.5, { bold: true, color: C.ink });
-    txt(s, r.tBody, 2.95, r.y + 0.38, 4.65, 1.02, 11.6, { color: C.muted, lineSpacingMultiple: 1.24 });
+    txt(s, r.tW, 2.90, r.y, 4.65, 0.40, 18, { bold: true, color: C.ink });
+    txt(s, r.tSub, 2.90, r.y + 0.46, 4.65, 0.36, 13, { color: r.tCol });
 
-    txt(s, r.aHead, 7.82, r.y + 0.04, 4.86, 0.30, 13.5, { bold: true, color: C.cobalt });
-    txt(s, r.aBody, 7.82, r.y + 0.38, 4.86, 1.02, 11.6, { color: C.ink, lineSpacingMultiple: 1.24 });
+    txt(s, r.aW, 7.82, r.y, 4.86, 0.40, 18, { bold: true, color: C.cobalt });
+    txt(s, r.aSub, 7.82, r.y + 0.46, 4.86, 0.36, 13, { color: C.ink });
   });
 
   s.addNotes(
-    'SLIDE 07 — QUALITATIVE COMPARISON (1:15)\n' +
-    '- All 6 runs chose 6 distinct non-templated worlds.\n' +
-    '- Highlight Tier 2 and Tier 3: Astra’s extra-high reasoning diagnosed mathematical misconceptions during revision (why disjoint closed sets separate X; why complement preservation under inverse images keeps f.map an ultrafilter) and achieved 100% expression coverage where Terra missed expr_product_set.'
+    'SLIDE 07 — QUALITATIVE DEEP-DIVE (1:15)\n' +
+    '- Notice first: 6 completely different worlds across 6 runs — proving our open-world contract avoids fixed templates.\n' +
+    '- Tier 1: Terra forgot singular proofRef on 6 probe options (caught by gate, fixed by 1-repair) and had minor JSON Unicode corruption. Astra spotted in v2 that a single "neither" case cannot separate AND vs OR, adding all 4 rows and a dedicated compl_sup step.\n' +
+    '- Tier 2: Terra leaned on a park metaphor, whereas Astra invented a 3-page Double-Entry Field Register explicitly proving why disjoint closed covers separate X before applying le_antisymm.\n' +
+    '- Tier 3: Terra missed expr_product_set (87.5%); Astra hit 100% and explicitly linked inverse-image complement preservation to ultrafilter maximality plus the ∀∃→∃∀ quantifier jump at choose.'
   );
 }
 
 // =========================================================================
-// SLIDE 08 — FORMAL <= 2-PAGE ACADEMIC PAPERS (36% / 64% GALLERY SPREAD)
+// SLIDE 08 — FORMAL 2-PAGE PAPER SHOWCASE (HERO GALLERY SPREAD!)
 // =========================================================================
 {
-  const s = addSwissSlide('Formal Paper Output', 'From Lean 4 code to formal 2-page academic papers', 8);
+  const s = addSwissSlide('Formal Paper Output', 'Lean 4 code → monochrome 2-page LaTeX PDFs', 8);
 
-  ruleV(s, 5.20, 1.60, 5.14, C.black, 1.15);
+  ruleV(s, 4.68, 1.54, 5.20, C.black, 1.2);
 
-  // Left column: oversized 2 pp callout + crisp specs
-  txt(s, '2 pp', 0.62, 1.56, 4.25, 0.90, 52, { bold: true, color: C.cobalt });
-  txt(s, 'All 6 compiled PDFs verified ≤ 2 pages A4 via PyMuPDF (scale 1.0).', 0.65, 2.58, 4.25, 0.64, 14, {
-    bold: true, color: C.black, lineSpacingMultiple: 1.2,
+  // Left: Minimal visual equation: 9 lines ↓ 2 pp
+  txt(s, '9 lines', 0.65, 1.60, 3.65, 0.66, 34, { bold: true, color: C.black });
+  txt(s, 'Mathlib4 Lean 4', 0.65, 2.24, 3.65, 0.30, 12.5, { fontFace: 'Consolas', color: C.muted });
+
+  arrowV(s, 1.35, 2.70, 3.30, C.cobalt, 2.2);
+
+  txt(s, '2 pp', 0.65, 3.40, 3.65, 1.00, 52, { bold: true, color: C.cobalt });
+  txt(s, '6 / 6 PDFs verified ≤ 2 pp', 0.65, 4.46, 3.65, 0.34, 13.5, { bold: true, color: C.black });
+
+  ruleH(s, 0.65, 4.98, 3.55, C.rule, 0.7);
+  txt(s, 'Computer Modern · KaTeX\nTheorem · Proof · Remarks\nBooktabs Lean alignment\nZero color clutter', 0.65, 5.16, 3.65, 1.48, 13, {
+    color: C.muted, lineSpacingMultiple: 1.42,
   });
 
-  bullets(s, [
-    'Pure monochrome LaTeX / Computer Modern (KaTeX) typesetting — zero colored boxes or informal diagrams.',
-    'Continuous mathematical prose: Abstract, preliminaries, italicized Theorem 1 & Lemma 1, formal Proof with displayed equations and Q.E.D. □.',
-    'Rigorous Remarks with mathematical counterexamples (indiscrete topology, partial order on ℝ², box topology on ℝᴺ).',
-    'Monochrome booktabs Lean 4 alignment appendix + numbered references; default view in Studio Explorer.',
-  ], 0.65, 3.36, 4.25, 3.35, 11.8, C.ink, 7);
-
-  // Right gallery: Actual Page 1 & Page 2 of Astra's formal black-and-white Tychonoff PDF
-  txt(s, 'ACTUAL COMPILED OUTPUT · TYCHONOFF (9 LEAN LINES → 2-PAGE FORMAL PDF, ASTRA XHIGH)', 5.55, 1.64, 7.12, 0.28, 9.2, {
-    bold: true, color: C.cobalt, charSpacing: 0.7,
-  });
-
-  flatRect(s, 5.55, 2.00, 3.44, 4.58, C.white, C.black, 0.8);
+  // Right: Exact A4 (0.7071) dominant gallery spread of actual compiled black-and-white 2-page Tychonoff PDF
+  flatRect(s, 5.10, 1.54, 3.60, 5.08, C.white, C.black, 0.9);
   s.addImage({
     path: path.join(__dirname, 'assets', 'paper-tychonoff-p1.png'),
-    x: 5.57, y: 2.02, w: 3.40, h: 4.54,
+    x: 5.12, y: 1.56, w: 3.56, h: 5.04,
   });
 
-  flatRect(s, 9.22, 2.00, 3.44, 4.58, C.white, C.black, 0.8);
+  flatRect(s, 9.08, 1.54, 3.60, 5.08, C.white, C.black, 0.9);
   s.addImage({
     path: path.join(__dirname, 'assets', 'paper-tychonoff-p2.png'),
-    x: 9.24, y: 2.02, w: 3.40, h: 4.54,
+    x: 9.10, y: 1.56, w: 3.56, h: 5.04,
   });
 
-  txt(s, 'Page 1 · Abstract, Theorem 1, Lemma 1 & Proof', 5.55, 6.64, 3.44, 0.24, 9.5, { color: C.muted, align: 'center' });
-  txt(s, 'Page 2 · Remarks, Lean Alignment & References', 9.22, 6.64, 3.44, 0.24, 9.5, { color: C.muted, align: 'center' });
+  txt(s, 'Page 1 · Theorem, Lemma & Proof', 5.10, 6.66, 3.60, 0.24, 10, { color: C.muted, align: 'center' });
+  txt(s, 'Page 2 · Remarks, Lean Table & Refs', 9.08, 6.66, 3.60, 0.24, 10, { color: C.muted, align: 'center' });
 
   s.addNotes(
-    'SLIDE 08 — FORMAL 2-PAGE ACADEMIC PAPERS (1:00)\n' +
-    '- Showcase the centerpiece deliverable: turning terse Lean 4 code into a real, printable, black-and-white academic mathematics paper.\n' +
-    '- Both GPT-6.1 Terra (medium) and GPT-6.2 Astra (xhigh) wrote dedicated formal manuscripts for all 3 tiers (6 PDFs total, all verified strictly 2 pages A4).\n' +
-    '- Point to the two actual rendered pages on the right: looks indistinguishable from pdflatex Computer Modern output.'
+    'SLIDE 08 — FROM LEAN CODE TO FORMAL 2-PAGE PAPERS (1:00)\n' +
+    '- Let the actual rendered pages do the talking! Both GPT-6.1 Terra (medium) and GPT-6.2 Astra (xhigh) generated dedicated formal mathematical manuscripts for all 3 tiers.\n' +
+    '- Our typesetter compiles them offline via KaTeX Computer Modern into pure black-and-white A4 PDFs — strictly verified <= 2 pages via PyMuPDF across all 6 runs.\n' +
+    '- Notice the genuine academic math structure: Abstract, Preliminaries, italicized Theorem 1 & Lemma 1, continuous prose Proof with displayed equations and tombstone, formal counterexample Remarks (indiscrete topology, partial order on R^2, box topology on R^N), booktabs Lean alignment, and numbered references.'
   );
 }
 
 // =========================================================================
-// SLIDE 09 — HUMAN STUDY PROTOCOL (48% PROCEDURE / 52% RUBRIC)
+// SLIDE 09 — HUMAN STUDY PROTOCOL (VISUAL PIPELINE + 0–6 RUBRIC METER)
 // =========================================================================
 {
-  const s = addSwissSlide('Evaluation Design', 'Blinded human study: understanding vs. preference', 9);
+  const s = addSwissSlide('Human Study', 'Blinded evaluation: understanding ≠ preference', 9);
 
-  ruleV(s, 6.38, 1.60, 5.12, C.rule, 0.8);
-
-  // Left: 3 numbered steps on open canvas
-  txt(s, 'WITHIN-SUBJECT PROTOCOL (20–30 MIN)', 0.65, 1.64, 5.40, 0.28, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-
-  const proc = [
-    ['01', 'Informed Consent & Pseudonymous ID', 'API enforces explicit opt-in (HTTP 400 without consent). Logs math/Lean background with zero PII.'],
-    ['02', '3 Compact Proofs · Counterbalanced Arms', 'Every participant sees all 3 tiers (<= 9 lines to prevent fatigue), assigned blindly across Reviewed Text, Terra, and Astra (Arms A/B/C).'],
-    ['03', 'Timed Examination & Blind Export', 'Logs time per proof and exports anonymized JSON to runs/study_responses/ for 2-rater blinded scoring.'],
+  // Top horizontal 3-stage study flow
+  const steps = [
+    ['01', 'Consent', 'Opt-in · zero PII'],
+    ['02', '3 Compact Proofs', 'Blinded arms A / B / C'],
+    ['03', 'Timed Export', 'Anonymized JSON'],
   ];
-  proc.forEach(([n, head, desc], i) => {
-    const y = 2.12 + i * 1.34;
-    ruleH(s, 0.65, y, 5.40, C.rule, 0.65);
-    txt(s, n, 0.65, y + 0.14, 0.60, 0.40, 18, { bold: true, color: C.cobalt });
-    txt(s, head, 1.32, y + 0.14, 4.72, 0.30, 14, { bold: true, color: C.black });
-    txt(s, desc, 1.32, y + 0.48, 4.72, 0.78, 12, { color: C.muted, lineSpacingMultiple: 1.22 });
+  steps.forEach(([n, t, sub], i) => {
+    const x = 0.65 + i * 4.25;
+    flatRect(s, x, 1.72, 3.55, 1.18, i === 1 ? C.cobalt : C.white, C.black, 1.0);
+    txt(s, n, x + 0.18, 1.88, 0.72, 0.86, 28, { bold: true, color: i === 1 ? C.white : C.cobalt, valign: 'mid' });
+    txt(s, t, x + 0.96, 1.92, 2.45, 0.36, 15.5, { bold: true, color: i === 1 ? C.white : C.black });
+    txt(s, sub, x + 0.96, 2.34, 2.45, 0.34, 12, { color: i === 1 ? C.steelLt : C.muted });
+    if (i < 2) arrowH(s, x + 3.66, 2.31, x + 4.14, C.black, 1.8);
   });
 
-  txt(s, 'Status: software & protocol complete; consenting pilot pending (no learner scores claimed yet).', 0.65, 6.26, 5.40, 0.48, 11.2, {
-    italic: true, color: C.red,
-  });
+  ruleH(s, 0.65, 3.36, 12.03, C.black, 1.1);
 
-  // Right: Giant 0–6 rubric + separated subjective ratings
-  txt(s, '0–6', 6.76, 1.56, 1.95, 0.86, 48, { bold: true, color: C.cobalt });
-  txt(s, 'Objective Blind Rubric\n(scored 0–2 per dimension)', 8.75, 1.72, 3.92, 0.68, 14, { bold: true, color: C.black, lineSpacingMultiple: 1.2 });
+  // Bottom visual contrast: [0–6 Understanding Meter]  ≠  [1–5 Subjective]
+  txt(s, 'OBJECTIVE RUBRIC (BLIND-SCORED)', 0.65, 3.58, 6.20, 0.28, 10, { bold: true, color: C.cobalt, charSpacing: 1.0 });
 
-  const rubric = [
-    ['Assumptions (0–2)', 'Identify necessary hypotheses & scopes (ambient α, OrderClosedTopology, ultrafilter maximality).'],
-    ['Key Inference (0–2)', 'Reconstruct why the formal step works (le_total + preconnectedness, or choose stitching limits).'],
-    ['Transfer (0–2)', 'Predict exact breakage on a perturbation (e.g., box topology breaks nhds_pi / le_pi on Tier 3).'],
+  // Segmented 0–6 horizontal visual bar (3 equal blocks of 2 pts)
+  const segs = [
+    { x: 0.65, fill: C.cobalt, t: 'Assumptions', pts: '0–2' },
+    { x: 2.85, fill: C.black, t: 'Key Inference', pts: '0–2' },
+    { x: 5.05, fill: C.steel, t: 'Transfer', pts: '0–2' },
   ];
-  rubric.forEach(([dim, desc], i) => {
-    const y = 2.66 + i * 0.88;
-    ruleH(s, 6.76, y, 5.92, C.rule, 0.65);
-    txt(s, dim, 6.76, y + 0.12, 2.05, 0.34, 12.5, { bold: true, color: C.black });
-    txt(s, desc, 8.88, y + 0.12, 3.80, 0.70, 11.5, { color: C.muted, lineSpacingMultiple: 1.2 });
+  segs.forEach((sg) => {
+    flatRect(s, sg.x, 4.02, 2.12, 1.12, sg.fill);
+    txt(s, sg.pts, sg.x, 4.14, 2.12, 0.44, 22, { bold: true, color: C.white, align: 'center' });
+    txt(s, sg.t, sg.x, 4.62, 2.12, 0.36, 12.5, { bold: true, color: C.white, align: 'center' });
   });
+  txt(s, 'Total 0–6 per proof  ·  e.g., box topology breaks nhds_pi', 0.65, 5.34, 6.50, 0.34, 12.5, { color: C.muted });
 
-  ruleH(s, 6.76, 5.44, 5.92, C.black, 1.1);
-  txt(s, 'SEPARATED SUBJECTIVE RATINGS (1–5)', 6.76, 5.58, 5.92, 0.26, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-  txt(s, 'Confidence (1–5) and visual clarity/preference (1–5) are recorded separately so we can test whether fluent AI outputs create an illusion of understanding without genuine transfer.', 6.76, 5.90, 5.92, 0.82, 12, {
-    color: C.ink, lineSpacingMultiple: 1.24,
-  });
+  // Giant stark ≠ symbol
+  txt(s, '≠', 7.42, 4.04, 1.05, 1.10, 56, { bold: true, color: C.red, align: 'center', valign: 'mid' });
+
+  // Right: Subjective ratings + pending status
+  txt(s, 'SEPARATE OBSERVATIONS', 8.70, 3.58, 3.98, 0.28, 10, { bold: true, color: C.muted, charSpacing: 1.0 });
+  txt(s, '1–5', 8.70, 3.96, 3.98, 0.68, 40, { bold: true, color: C.ink });
+  txt(s, 'Confidence & Clarity\nTests illusion of understanding', 8.70, 4.74, 3.98, 0.64, 13, { color: C.muted, lineSpacingMultiple: 1.25 });
+
+  txt(s, 'Status: Ready in studio · pilot recruitment pending', 0.65, 6.26, 12.03, 0.32, 12, { italic: true, color: C.red });
 
   s.addNotes(
     'SLIDE 09 — HUMAN STUDY PROTOCOL (0:55)\n' +
-    '- Emphasize scientific honesty: we do not fabricate or claim human learning gains prior to consenting sessions.\n' +
-    '- The entire blinded evaluation flow is implemented inside the Human Study tab, separating 0–6 objective mathematical understanding from 1–5 perceived clarity/confidence.'
+    '- The built-in Human Study tab enforces explicit consent (API returns HTTP 400 without it) and counterbalances each participant blindly across Reviewed Text, Terra, and Astra.\n' +
+    '- Objective understanding is scored blind 0–6 (Assumptions 0–2, Key Inference 0–2, Transfer 0–2 — e.g., asking what breaks in Tychonoff under the box topology).\n' +
+    '- Confidence and clarity (1–5) stay strictly separate so we detect persuasive-but-shallow outputs. Recruitment runs next week; no learner scores are claimed yet.'
   );
 }
 
 // =========================================================================
-// SLIDE 10 — LIMITATIONS & ROADMAP TO DEC 23 (50% / 50% SWISS AUDIT)
+// SLIDE 10 — LIMITATIONS & TIMELINE (VISUAL HORIZONTAL TIMELINE + 4 PILLARS)
 // =========================================================================
 {
-  const s = addSwissSlide('Reflection & Schedule', 'Honest limitations & roadmap to December 23', 10);
+  const s = addSwissSlide('Roadmap & Scope', 'Two weeks to December 23 — honest boundaries', 10);
 
-  ruleV(s, 6.55, 1.60, 5.12, C.rule, 0.8);
+  // Top: Clean horizontal Swiss milestone timeline
+  txt(s, 'DELIVERY TIMELINE', 0.65, 1.66, 5.0, 0.28, 10, { bold: true, color: C.cobalt, charSpacing: 1.0 });
+  ruleH(s, 0.90, 2.52, 11.45, C.black, 1.6);
 
-  // Left: Honest Limitations
-  txt(s, 'SCOPE BOUNDARIES & CRITICAL REFLECTION', 0.65, 1.64, 5.55, 0.28, 9.5, { bold: true, color: C.red, charSpacing: 1.0 });
-  bullets(s, [
-    'Pinned Mathlib4 cache: Lean 4 was not installed locally; ProofRecords pin commit c2eaf80 with disclosed manual scope/event annotations rather than live InfoTrees.',
-    'Structural checks ≠ prose certification: Deterministic validation catches bad IDs, scope leaks, and unsupported tools, while expert review certifies mathematical prose.',
-    'Bounded local search: Propose → assess → revise improves drafts on fixed criteria, but cannot certify a global optimum over all possible explanations.',
-    'Small-model capacity floor: Qwen3.5-0.8B confirmed that formal proof grounding needs stronger reasoning than laptop-local 0.8B models currently provide.',
-    'Human pilot next: Technical benchmark (6 visual runs + 6 formal 2-page PDFs) is complete; consenting learner pilot runs Dec 12–18.',
-  ], 0.65, 2.06, 5.55, 4.65, 12.2, C.ink, 9);
-
-  // Right: Crisp horizontal-rule schedule + compact future work
-  txt(s, 'DELIVERY SCHEDULE TO FINAL REPORT', 6.92, 1.64, 5.76, 0.28, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-
-  const schedule = [
-    ['Dec 7', 'Submit Demo & Results slides (30%) + private Git repo'],
-    ['Dec 9 / 11', 'Live studio walkthrough & formal PDF comparison demo'],
-    ['Dec 12–18', 'Run consenting pilot (6–12 readers) & blind 0–6 scoring'],
-    ['Dec 19–22', 'Draft final academic paper, reproducibility & AI audit'],
-    ['Dec 23 23:59', 'Submit Final Report (50%) & clean commit history'],
+  const stops = [
+    ['Dec 7', 'Slides (30%)', true],
+    ['Dec 9/11', 'Live Demo', false],
+    ['Dec 12–18', 'Human Pilot', false],
+    ['Dec 19–22', 'Paper Audit', false],
+    ['Dec 23', 'Report (50%)', true],
   ];
-  schedule.forEach(([dt, desc], i) => {
-    const y = 2.04 + i * 0.54;
-    ruleH(s, 6.92, y, 5.76, C.rule, 0.6);
-    txt(s, dt, 6.92, y + 0.11, 1.45, 0.34, 12, { bold: true, color: C.cobalt });
-    txt(s, desc, 8.44, y + 0.11, 4.24, 0.38, 12, { color: C.ink });
+  stops.forEach(([dt, lbl, hi], i) => {
+    const cx = 1.25 + i * 2.68;
+    dot(s, cx, 2.52, hi ? 0.26 : 0.18, hi ? C.cobalt : C.bg, C.black, 1.6);
+    txt(s, dt, cx - 0.95, 2.82, 1.90, 0.34, 14, { bold: true, color: hi ? C.cobalt : C.black, align: 'center' });
+    txt(s, lbl, cx - 1.05, 3.18, 2.10, 0.34, 12.5, { color: C.muted, align: 'center' });
   });
 
-  ruleH(s, 6.92, 4.92, 5.76, C.black, 1.1);
-  txt(s, 'FUTURE EXTENSIONS (POST-COURSE)', 6.92, 5.06, 5.76, 0.28, 9.5, { bold: true, color: C.black, charSpacing: 1.0 });
-  bullets(s, [
-    'Live Lean 4 InfoTree / ProofWidgets4 exporter for arbitrary proofs.',
-    'Implement logged ToolRequests (symbolic preimage query, counterexamples).',
-    'Tangible physical proof pieces reusing the same formal object IDs.',
-  ], 6.92, 5.42, 5.76, 1.32, 11.8, C.muted, 5);
+  // Bottom: 4 crisp limitation columns (minimal words!)
+  ruleH(s, 0.65, 4.10, 12.03, C.black, 1.1);
+  txt(s, 'KEY LIMITATIONS', 0.65, 4.28, 5.0, 0.28, 10, { bold: true, color: C.red, charSpacing: 1.0 });
+
+  const lims = [
+    ['Cached Lean', 'Pinned commit c2eaf80\nNo local InfoTree yet'],
+    ['Gate ≠ Prose', 'Structural check only\nExpert review required'],
+    ['Local Search', 'Bounded v1 → v2 loop\nNot a global optimum'],
+    ['0.8B Floor', 'Small models collapse\nPilot n pending'],
+  ];
+  lims.forEach(([head, sub], i) => {
+    const x = 0.65 + i * 3.06;
+    if (i > 0) ruleV(s, x - 0.16, 4.78, 1.72, C.rule, 0.75);
+    txt(s, head, x, 4.82, 2.76, 0.38, 17, { bold: true, color: C.black });
+    txt(s, sub, x, 5.30, 2.76, 0.85, 12.5, { color: C.muted, lineSpacingMultiple: 1.35 });
+  });
 
   s.addNotes(
     'SLIDE 10 — LIMITATIONS & ROADMAP (0:55)\n' +
-    '- Reflect candidly as required by the course brief (p. 8): what worked (monochrome 2-page PDFs, deterministic validator catching real Tier 1 errors, open worlds) and what remains (live Lean exporter, human pilot recruitment).\n' +
-    '- Clear 2-week path to the Dec 23 23:59 final report.'
+    '- Walk across the timeline: Dec 7 slides submitted, Dec 9/11 live demo, Dec 12–18 consenting pilot (6–12 readers) & blind scoring, Dec 19–22 final report & reproducibility audit, Dec 23 23:59 submission.\n' +
+    '- State the 4 honest limitations clearly: pinned Mathlib4 cache rather than live local Lean 4 InfoTree; structural validation does not certify prose; bounded revision cannot certify a global optimum; 0.8B local models hit a capacity floor and human pilot runs next week.\n' +
+    '- Mention future work verbally: live ProofWidgets4 exporter, implementing logged ToolRequests, and tangible physical proof pieces.'
   );
 }
 
 // =========================================================================
-// SLIDE 11 — SOURCES & GENERATIVE AI DISCLOSURE (50% / 50% CLOSING INDEX)
+// SLIDE 11 — SOURCES & AI DISCLOSURE (CLEAN MINIMAL CLOSING)
 // =========================================================================
 {
-  const s = addSwissSlide('Sources & Ethics', 'Literature, pinned sources & Generative AI disclosure', 11);
+  const s = addSwissSlide('Sources & Ethics', 'References & Generative AI disclosure', 11);
 
-  ruleV(s, 6.55, 1.60, 5.12, C.rule, 0.8);
+  ruleV(s, 6.48, 1.62, 5.08, C.rule, 0.8);
 
-  // Left: Numbered clickable literature index
-  txt(s, 'KEY LITERATURE & FORMAL SOURCES', 0.65, 1.64, 5.55, 0.28, 9.5, { bold: true, color: C.cobalt, charSpacing: 1.0 });
-
+  // Left: Compact 2-column numbered reference links
+  txt(s, 'REFERENCES', 0.65, 1.64, 5.4, 0.28, 10, { bold: true, color: C.cobalt, charSpacing: 1.0 });
   const refs = [
-    ['[01]  Shneiderman (2007) — Creativity Support Tools (CACM)', REFS.shneiderman],
-    ['[02]  Nakakoji (2006) — Running Shoes, Dumbbells & Skis', REFS.nakakoji],
-    ['[03]  Gentner (1983) — Structure-Mapping Theory of Analogy', REFS.gentner],
-    ['[04]  Ainsworth (2006) — DeFT Multiple Representations', REFS.ainsworth],
-    ['[05]  Pryzant et al. (2023) — ProTeGi Textual Gradients', REFS.protegi],
-    ['[06]  Yuksekgonul et al. (2025) — TextGrad (Nature)', REFS.textgrad],
-    ['[07]  Paperproof — Visual Lean 4 Proof Trees', REFS.paperproof],
-    ['[08]  ProofWidgets4 — Extensible Lean 4 UI Widgets', REFS.proofwidgets],
-    ['[09]  LeanTutor (2025) — Formal Proof Tutoring Baseline', REFS.leantutor],
-    ['[10]  Mathlib4 Pinned Corpus (commit c2eaf80, Apache-2.0)', REFS.mathlib],
+    ['[01] Shneiderman (2007)', REFS.shneiderman],
+    ['[02] Nakakoji (2006)', REFS.nakakoji],
+    ['[03] Gentner (1983)', REFS.gentner],
+    ['[04] Ainsworth (2006)', REFS.ainsworth],
+    ['[05] ProTeGi (2023)', REFS.protegi],
+    ['[06] TextGrad (2025)', REFS.textgrad],
+    ['[07] Paperproof', REFS.paperproof],
+    ['[08] ProofWidgets4', REFS.proofwidgets],
+    ['[09] LeanTutor (2025)', REFS.leantutor],
+    ['[10] Mathlib4 c2eaf80', REFS.mathlib],
   ];
   refs.forEach(([label, url], i) => {
-    txt(s, label, 0.65, 2.06 + i * 0.46, 5.55, 0.36, 11.8, {
+    const col = i < 5 ? 0 : 1;
+    const row = i % 5;
+    txt(s, label, 0.65 + col * 2.86, 2.18 + row * 0.72, 2.74, 0.40, 12.5, {
       color: C.cobalt,
       hyperlink: { url },
     });
   });
 
-  // Right: Candid AI disclosure
-  txt(s, 'GENERATIVE AI USE DECLARATION', 6.92, 1.64, 5.76, 0.28, 9.5, { bold: true, color: C.black, charSpacing: 1.0 });
-  bullets(s, [
-    'Experimental Subject Models: GPT-6.2 Astra (xhigh) and GPT-6.1 Terra (medium) generated all 6 isolated interactive runs, 1 bounded schema repair, and 6 formal academic manuscripts stored verbatim in runs/.',
-    'Disqualified Baseline: Qwen3.5-0.8B (course brief p. 3) was explored qualitatively and documented as an excluded failure case without fabricated metrics.',
-    'Engineering & Slide Drafting: Gemini 4 Neon assisted with implementing the Python/SVG studio, validator, Computer Modern PDF compiler, automated tests, and slide code; Codex assisted in Oct 2026 with initial literature review and proposal planning.',
-    'Verification & Scientific Honesty: All Mathlib4 declarations are verbatim from commit c2eaf80; quantitative charts read directly from runs/summary.json; no human-study scores are claimed prior to consenting sessions.',
-  ], 6.92, 2.06, 5.76, 4.65, 12.2, C.ink, 9);
+  // Right: Clean 3-row AI Role Table (zero prose walls!)
+  txt(s, 'GENERATIVE AI ROLES', 6.92, 1.64, 5.76, 0.28, 10, { bold: true, color: C.black, charSpacing: 1.0 });
+
+  const roles = [
+    ['Subject Models', 'GPT-6.2 Astra (xhigh) · GPT-6.1 Terra (medium)\n6 isolated visual runs + 6 formal papers'],
+    ['Failed Baseline', 'Qwen3.5-0.8B (course brief p. 3)\nDisqualified qualitatively · zero fake scores'],
+    ['Dev & Slides', 'Gemini 4 Neon · Codex (Oct proposal)\nPrototype, PDF compiler, tests & slide code'],
+  ];
+  roles.forEach(([role, detail], i) => {
+    const y = 2.14 + i * 1.18;
+    ruleH(s, 6.92, y, 5.76, C.rule, 0.7);
+    txt(s, role, 6.92, y + 0.16, 1.85, 0.40, 13, { bold: true, color: C.cobalt });
+    txt(s, detail, 8.88, y + 0.14, 3.80, 0.86, 12, { color: C.ink, lineSpacingMultiple: 1.28 });
+  });
+
+  ruleH(s, 6.92, 5.80, 5.76, C.black, 1.0);
+  txt(s, 'Verbatim Mathlib4 · Real runs/summary.json · Zero fabricated study data', 6.92, 5.96, 5.76, 0.38, 11, {
+    bold: true, color: C.muted,
+  });
 
   s.addNotes(
     'SLIDE 11 — SOURCES & AI DISCLOSURE\n' +
-    '- Satisfies the mandatory course AI-use declaration (pp. 6–8).\n' +
-    '- All links are clickable in PowerPoint and PDF.\n' +
-    '- Invite questions and switch live to http://127.0.0.1:8000!'
+    '- Full clickable citations on the left; transparent course-required Generative AI declaration on the right.\n' +
+    '- Invite questions and switch live to http://127.0.0.1:8000 to show the formal 2-page PDFs, interactive SVG studio, and live validator rejection test!'
   );
 }
 
 const outPath = path.join(__dirname, 'proof-explanation-studio-demo-results.pptx');
 pptx.writeFile({ fileName: outPath }).then(() => {
-  console.log('Wrote Swiss Delft Cobalt deck:', outPath);
+  console.log('Wrote minimalist visual-aid Swiss deck:', outPath);
 });
