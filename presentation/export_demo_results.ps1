@@ -13,25 +13,11 @@ $presentation = $null
 $originalCount = $powerPoint.Presentations.Count
 $originalAlerts = $powerPoint.DisplayAlerts
 
-function ConvertTo-OleColor([string]$hex) {
-    return [Convert]::ToInt32($hex.Substring(0, 2), 16) +
-        256 * [Convert]::ToInt32($hex.Substring(2, 2), 16) +
-        65536 * [Convert]::ToInt32($hex.Substring(4, 2), 16)
-}
-
 try {
     $powerPoint.DisplayAlerts = 1
     $presentation = $powerPoint.Presentations.Open($resolvedDeck, 0, 0, 0)
-    $backgroundTexture = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'assets/charcoal-paper.png')).Path
-    foreach ($slide in $presentation.Slides) {
-        $slide.FollowMasterBackground = 0
-        $fill = $slide.Background.Fill
-        $fill.Solid()
-        $fill.ForeColor.RGB = ConvertTo-OleColor 'F7F7F3'
-        $fill.UserPicture($backgroundTexture)
-    }
-    # Save with embedded TrueType fonts (SaveAs format 24 = ppSaveAsOpenXMLPresentation, -1 = EmbedTrueTypeFonts)
-    $presentation.SaveAs($resolvedDeck, 24, -1)
+    # Save clean OOXML presentation and PDF (Office-safe Arial & Consolas; no watercolor background override)
+    $presentation.SaveAs($resolvedDeck, 24)
     $presentation.SaveAs($pdfPath, 32)
 
     Get-ChildItem -LiteralPath $previewPath -File |

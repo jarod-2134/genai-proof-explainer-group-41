@@ -96,8 +96,8 @@ papers/
   manifest.json                       # Page count & build verification for all 6 compiled PDFs
   <proofId>/<model>.pdf & .html       # 6 compiled pure-monochrome 2-page A4 academic math papers (all scale=1.0)
 presentation/
-  build_demo_results.cjs              # 11-slide Demo & Results deck generator (reads runs/summary.json dynamically)
-  export_demo_results.ps1             # Windows PowerPoint COM font-embed, PDF/PNG export & overflow checker
+  build_demo_results.cjs              # 11-slide Swiss Typographic Grid (Delft Cobalt, Arial + Consolas) deck generator
+  export_demo_results.ps1             # Windows PowerPoint COM PDF/PNG export & automated text-box overflow checker
   proof-explanation-studio-demo-results.pptx / .pdf # Ready Dec 7 submission (0 overflow, OOXML validated)
   assets/                             # Bundled Libron fonts, charcoal-paper.png, paper-tychonoff-p1/p2.png
 docs/
