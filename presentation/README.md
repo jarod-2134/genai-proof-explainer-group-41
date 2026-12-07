@@ -1,6 +1,12 @@
-# Research proposal presentation
+# Research Presentations
 
-Latest deliverables:
+## Demo & Results Presentation (December 7, 2026 — 30% of grade)
+
+- [Demo & Results PowerPoint](proof-explanation-studio-demo-results.pptx): 11 slides matching the Libron paper aesthetic, including native PowerPoint charts backed directly by `runs/summary.json`, 3-tier compact Mathlib4 ladder, `Qwen3.5-0.8B` disqualified baseline case, `GPT-6.1 Terra (medium)` vs. `GPT-6.2 Astra (xhigh)` real benchmark comparison, actual rendered previews of the compiled ≤ 2-page mathematical paper PDFs, ready-to-run Human Study protocol, limitations/roadmap, and full AI disclosure + speaker notes.
+- [Demo & Results PDF](proof-explanation-studio-demo-results.pdf): static export verified with zero text-box overflow and passing OOXML validation.
+- Rebuild: `npm run build:demo` followed by `powershell -ExecutionPolicy Bypass -File .\export_demo_results.ps1`.
+
+## Earlier Proposal Presentation (October 26, 2026)
 
 - [PowerPoint](proof-explanation-studio-revised.pptx): three visual main slides plus one sources slide, for a three-minute proposal; speaker cues, native editable figures and embedded Libron.
 - [PDF](proof-explanation-studio-revised.pdf): static slide states.

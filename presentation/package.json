@@ -3,7 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "node build_proposal.cjs"
+    "build": "node build_proposal.cjs",
+    "build:demo": "node build_demo_results.cjs"
   },
   "dependencies": {
     "pptxgenjs": "4.0.1"

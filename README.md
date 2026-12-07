@@ -1,45 +1,97 @@
 # Proof Explanation Studio
 
-Generative AI research project exploring how existing Lean proofs can become explanations and manipulable visualisations that help humans understand the mathematics.
+Generative AI research project exploring how existing, formally verified Lean 4 proofs can become adaptive, grounded visual explanations that help humans understand the underlying mathematics.
 
-The chosen input is **existing Lean 4 proofs**, whether written by humans or AI. GenAI chooses an explanation suited to the proof and reader: a diagram, story, physical analogy, dialogue, symbolic argument or another representation. Lean supplies mathematical context; regex can label patterns without prescribing the explanatory world.
+The input is **existing Lean 4 proofs** (human- or AI-written). Formal declarations, types, scopes, and proof events stay fixed (`ProofRecord`), while a pretrained LLM chooses an open explanatory world (`RepresentationProposal`), maps visual elements back to Lean references with explicit provenance, and plans deterministic rendering via general v1 SVG tools (`RenderPlan`) or logs unsupported capabilities (`ToolRequest`).
 
-**Status:** research planning. No Lean extractor, model integration, visual interface or experiments have been implemented.
+**Status:** working local prototype, 6 validated controlled benchmark runs (`GPT-6.1 Terra [medium]` vs. `GPT-6.2 Astra [xhigh]`), blinded human-study interface, and Demo & Results presentation ready for December 7, 2026. Human pilot recruitment is pending (no learner comprehension scores are claimed yet).
 
-- [Research analysis and proposed implementation](docs/research-plan.md)
-- [Proposal presentation outline](docs/proposal-outline.md)
-- [Proposal PowerPoint](presentation/proof-explanation-studio-revised.pptx), [PDF](presentation/proof-explanation-studio-revised.pdf) and [supplementary counting demo](presentation/proof-motion-preview-revised.mp4)
-- [Development roadmap and build guide](docs/development-guide.md)
-- [Local skills and sources](docs/skills.md)
+## Key Deliverables & Documentation
 
-## Proposed first version
+- **Demo & Results Presentation (Dec 7):** [PowerPoint](presentation/proof-explanation-studio-demo-results.pptx) (11 slides) · [PDF](presentation/proof-explanation-studio-demo-results.pdf) · Generator [build_demo_results.cjs](presentation/build_demo_results.cjs)
+- **Formal Academic Mathematical Papers (≤ 2 Pages PDF Each):** Pure black-and-white Computer Modern / KaTeX LaTeX-style expositions written by both models (`runs/<proofId>/<model>.paper.json`) and compiled into `papers/` ([manifest.json](papers/manifest.json)) — [Tier 3 Tychonoff (Astra xhigh)](papers/tier3_tychonoff_ultrafilter/gpt-6.2-astra-xhigh.pdf), [Tier 2 Preconnected IVT (Astra xhigh)](papers/tier2_ivt_preconnected/gpt-6.2-astra-xhigh.pdf), [Tier 1 De Morgan (Astra xhigh)](papers/tier1_compl_union/gpt-6.2-astra-xhigh.pdf), and matching `GPT-6.1 Terra (medium)` PDFs.
+- **Earlier Proposal Presentation (Oct 26):** [PowerPoint](presentation/proof-explanation-studio-revised.pptx) · [PDF](presentation/proof-explanation-studio-revised.pdf) · [Outline](docs/proposal-outline.md)
+- **Continuation Handoff & Agent Rules:** [HANDOFF.md](HANDOFF.md) · [AGENTS.md](AGENTS.md)
+- **Research Plan & Roadmap:** [research-plan.md](docs/research-plan.md) · [development-guide.md](docs/development-guide.md)
+- **Benchmark Results:** [runs/summary.json](runs/summary.json) (computed deterministically from the 6 isolated runs in `runs/`)
+- **Disqualified Baseline Record:** [corpus/qwen_failed_baseline.json](corpus/qwen_failed_baseline.json) (`Qwen3.5-0.8B`)
 
-A user selects a Lean proof and states what they need to understand. The model proposes a representation, describes its correspondence to the mathematics, composes available tools and offers alternatives. Tools are extensible; an unsupported proposal can request a new capability. Source-derived explanations, alternative checked arguments and intuition-only analogies have distinct provenance.
+## Three-Tier Compact Lean 4 Corpus
 
-Start on screen with set reasoning and finite counting, then add analysis and number-theory cases. The three-minute presentation illustrates rings, objects and a park walk; these are possible choices, not fixed assignments. Tangible representations and advanced AI-produced research proofs are later work after the first choices have been evaluated.
+All three proofs are verbatim Mathlib4 declarations pinned to commit `c2eaf807294d861704d89fbb9b72dba704741f0a` (Apache-2.0) and strictly ≤ 9 lines long to prevent cognitive fatigue during human examination:
 
-## Working together
+1. **Tier 1 · Trivial (2 lines):** `Set.compl_union` (`Mathlib/Order/BooleanAlgebra/Set.lean`) — De Morgan's law for sets via opaque `compl_sup` delegation.
+2. **Tier 2 · College-Hard (8 lines):** `intermediate_value_univ₂` (`Mathlib/Topology/Order/IntermediateValue.lean`) — Intermediate Value Theorem via `PreconnectedSpace` closed-set covering (`isClosed_le`, `le_total`, `le_antisymm`) without bisection or suprema.
+3. **Tier 3 · Professor-Hard (9 lines):** `isCompact_pi_infinite` (`Mathlib/Topology/Compactness/Compact.lean`) — Tychonoff's theorem via ultrafilter pushforward (`Ultrafilter.map`), `nhds_pi`/`le_pi`, and the Axiom of Choice (`choose`).
 
-Clone this private repository after the owner grants access:
+## Running the Prototype Locally
+
+### Runtime Requirements
+- **Python 3.10+** (standard library only — zero external `pip` dependencies required to run the server, validator, analyzer, or tests).
+- **Optional (for rebuilding slides):** Node.js 18+ (`presentation/package.json` uses `pptxgenjs`) and Microsoft PowerPoint on Windows (`presentation/export_demo_results.ps1`).
+- **Optional (for live API generation):** Set `OPENAI_API_KEY` (and optionally `OPENAI_API_BASE`) in your environment. Without an API key, the Live / Replay Planner serves exact pre-recorded runs with explicit provenance disclosure.
+
+### Quick Start
 
 ```powershell
-git clone https://github.com/jarod-2134/genai-proof-explainer.git
-cd genai-proof-explainer
+# 1. Start Proof Explanation Studio (serves frontend + JSON APIs)
+python -m backend.server --host 127.0.0.1 --port 8000
 ```
 
-There is no application to run yet. Runtime requirements and run instructions will be added with the prototype. The proposed components are a version-pinned Lean exporter, proof context, one pretrained model, an open representation proposal and an extensible renderer. The proposed stack uses Python/FastAPI/Pydantic for orchestration and shared formats, and React/TypeScript/SVG for the interface; these selections still need a feasibility check.
+Then open **http://127.0.0.1:8000** in your browser.
 
-Use small commits throughout development. Keep human-study data, credentials, model weights, and raw private logs out of Git. The original course PDFs stay local; obtain them from the course materials. Skills also stay local; see the skills guide for team setup.
+### User Guide (4 Studio Modes)
+1. **Studio Explorer:** Select any of the 3 proof tiers, switch between `GPT-6.1 Terra (medium)` and `GPT-6.2 Astra (xhigh)`, toggle `Initial (v1)`, `Revised (v2)`, or `1-Step Repaired`, hover SVG elements to cross-highlight matching Lean 4 lines and scopes, step through proof events, toggle interactive assumption probes, switch inline to **Readable Paper (2 pp)** or **Download PDF**, or click **"Test live validator rejection"** to verify that invalid IDs, scope leaks, and unsupported tools are blocked.
+2. **Astra vs. Terra:** Compare both models side-by-side on the same proof, open each model's compiled ≤ 2-page PDF paper directly, and inspect the live deterministic cross-tier metrics matrix.
+3. **Qwen3.5-0.8B Case:** Inspect why the course brief's suggested 0.8B local baseline was qualitatively disqualified on higher-tier Lean proofs as unfair to the primary research question.
+4. **Human Study:** Run a blinded, counterbalanced participant session (consent-gated, pseudonymous IDs, Arms A/B/C across Reviewed Text / Terra / Astra, timed trials, 0–6 rubric questions separated from 1–5 confidence/clarity ratings, anonymized JSON export to `runs/study_responses/`).
 
-## AI use
+### Verification & Re-Analysis Commands
 
-On 25 October 2026, Codex assisted with reviewing the supplied course materials, finding relevant literature, drafting the research plan and presentation outline, installing local skills, and preparing this repository. The team must review these drafts and declare subsequent AI use in the final report. Proposed experiments and examples are not results.
+```powershell
+# Re-validate all 6 model runs and regenerate runs/summary.json
+python -m backend.analyze_runs
 
-## Development milestones and task allocation
+# Compile all 6 runs into <= 2-page readable A4 mathematical papers (PDF + HTML)
+python -m backend.paper_builder
 
-- **25 October 2026:** initial research analysis, proposal outline, local skills, and private repository setup, assisted by Codex. No implementation completed.
-- **25 October 2026:** direction refined to existing Lean proofs, generative explanations and visual building blocks; screen-based interaction first and tangible pieces eventually.
-- **25 October 2026:** proposal presentation created with eight main slides, a references slide, speaker notes and a PDF export, assisted by Codex. Rebuild instructions are in [presentation/README.md](presentation/README.md).
-- **25 October 2026:** presentation simplified to six slides with three visual examples and click-to-reveal animations. Technical detail and references moved to speaker notes.
-- **25 October 2026:** expanded presentation rebuilt with a circuit theme, moving proof pieces, a neural-model architecture view, implementation contracts, a six-week roadmap and workstreams. Added a practical development guide and rendered motion preview.
-- **Proposed responsibilities, not assigned:** Lean extraction and proof selection; generative explanation and visual interaction; evaluation/data; report and presentation. Combine responsibilities for a two-person team. Record actual names and contributions here when the team allocates work.
+# Run all unit, validator, HTTP API, SVG layout, and PDF paper tests
+python -m unittest discover -s backend/tests -v
+
+# Rebuild Demo & Results slides (PowerPoint + PDF + overflow verification)
+cd presentation
+npm run build:demo
+powershell -ExecutionPolicy Bypass -File .\export_demo_results.ps1
+```
+
+## Summary of Benchmark Findings (`runs/summary.json`)
+
+- **Qwen3.5-0.8B (Exploratory Disqualified Baseline):** Failed to preserve formal Lean bindings on Tier 2–3 proofs (hallucinated calculus bisection on Preconnected IVT; collapsed on Tychonoff ultrafilters). Excluded qualitatively without fabricated scores.
+- **GPT-6.1 Terra (medium) vs. GPT-6.2 Astra (xhigh) across 6 isolated runs:**
+  - **First-pass deterministic gate:** Astra **3/3** (0 errors, 0 warnings); Terra **2/3** (Tier 1 failed with 6 missing singular `proofRef` fields on probe options → rescued to **3/3** by bounded 1-step schema repair).
+  - **Formal expression coverage:** Astra **100%** across all 3 tiers; Terra **95.8%** avg (missed `expr_product_set` on Tier 3 Tychonoff: 87.5%).
+  - **Propose → Assess → Revise expansion:** Astra expanded visual operations by **+92%** (`13.0 → 25.0` avg ops) to fix specific misconceptions; Terra expanded by **+10%** (`13.3 → 14.7` avg ops).
+  - **Open-world diversity:** All 6 runs selected 6 distinct non-templated worlds (catalogue indexes, inspection desk, park territories, double-entry field register, projection workbench, two-sided query ledger) and logged 4 honest `ToolRequest`s (3 Terra, 1 Astra).
+
+## Repository Layout
+
+- `schemas/` — Versioned v1.0.0 JSON schemas (`ProofRecord`, `RepresentationProposal`, `RenderPlan`, `ToolRequest`, `ValidationReport`).
+- `corpus/` — 3 SHA-256-verified Mathlib4 `ProofRecord`s, `manifest.json`, `reviewed_baselines.json`, and `qwen_failed_baseline.json`.
+- `backend/` — Zero-dependency Python server (`server.py`), deterministic validator (`validator.py`), v1 SVG tool registry (`renderer_spec.py`), planner/replay adapter (`planner.py`), readable ≤ 2-page PDF paper compiler (`paper_builder.py`), analyzer (`analyze_runs.py`), and `tests/`.
+- `frontend/` — Modular web workbench (`index.html`, `styles.css`, `app.js`, `svg_renderer.js`) using bundled `Libron` fonts.
+- `papers/` — 6 compiled readable ≤ 2-page A4 mathematical papers (`papers/<proofId>/<model>.pdf` and `.html`) + `manifest.json`.
+- `runs/` — 6 immutable real model runs (`runs/<proofId>/<model>.json`), `summary.json`, and `study_responses/` (gitignored for raw participant logs).
+- `presentation/` — Proposal and Demo/Results slide generators, PowerPoint/PDF exports, and `assets/`.
+
+## Generative AI Use Disclosure
+
+- **25–29 October 2026:** Codex assisted with reviewing course materials, literature synthesis, research planning, and generating the initial proposal presentation.
+- **5 December 2026:** `GPT-6.2 Astra (xhigh)` and `GPT-6.1 Terra (medium)` served as the experimental subject models generating the 6 isolated proof-explanation runs and 1 bounded schema repair in `runs/`. `Qwen3.5-0.8B` was documented qualitatively as a failed baseline. Gemini 4 Neon assisted with implementing the prototype (`schemas/`, `corpus/`, `backend/`, `frontend/`), running automated validation/tests, and building the 10-slide Demo & Results deck. All Mathlib4 source declarations are verbatim from pinned commit `c2eaf807294d861704d89fbb9b72dba704741f0a`, and all quantitative results come deterministically from `runs/summary.json`.
+
+## Development Milestones & Task Allocation
+
+- **25 October 2026:** Initial research analysis, proposal outline, local skills, and private repository setup.
+- **26–29 October 2026:** Condensed proposal presentation (3 main slides + sources) finalized for Oct 28/30 talks; development roadmap drafted.
+- **5 December 2026:** Implemented end-to-end **Proof Explanation Studio** prototype (`schemas/`, `corpus/`, `backend/`, `frontend/`), pinned 3-tier compact Mathlib4 ladder, documented `Qwen3.5-0.8B` baseline disqualification, executed 6 controlled isolated runs (`GPT-6.1 Terra medium` vs. `GPT-6.2 Astra xhigh`) + 1 bounded schema repair, built blinded Human Study workbench, passed 5/5 automated test suites, and exported & validated the 10-slide Demo & Results presentation (`proof-explanation-studio-demo-results.pptx` + `.pdf`) for December 7.
+- **Next milestones:** Dec 9/11 live demo; Dec 12–18 consenting human pilot & blind 0–6 scoring; Dec 23 23:59 final academic report.
+- **Team task allocation (record member names before final submission):** Member A — formal proof selection, Mathlib4 provenance/mathematical review, and blind rubric scoring; Member B — planner/validator contracts, interactive SVG studio, study instrumentation, and benchmark analysis; Shared — human pilot execution, slides, and final report. Keep raw identifying participant data and API keys out of Git.
