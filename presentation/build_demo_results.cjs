@@ -21,7 +21,7 @@ const aggAstra = summary.byModel['gpt-6.2-astra (xhigh)'];
 
 const RENDER_DIR = path.join(__dirname, 'assets', 'rendered');
 const R = (file) => path.join(RENDER_DIR, file);
-const TOTAL_SLIDES = 9;
+const TOTAL_SLIDES = 10;
 
 const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
@@ -69,12 +69,13 @@ const REFS = {
 const NAV_ITEMS = [
   { key: 'COVER', label: 'OVERVIEW' },
   { key: 'PIPELINE', label: 'LLM LOOP' },
-  { key: 'LADDER', label: 'BENCHMARKS' },
+  { key: 'LADDER', label: 'CORPUS' },
   { key: 'BASELINE', label: '0.8B HIJACK' },
-  { key: 'DATA', label: 'CRITIQUE DATA' },
+  { key: 'DATA', label: 'CRITIQUE' },
   { key: 'OUTPUTS', label: 'OUTPUT DIFF' },
   { key: 'PAPERS', label: '2-PP PDFS' },
   { key: 'GATE', label: 'SAFETY GATE' },
+  { key: 'STUDY', label: 'STUDY PLAN' },
   { key: 'SOURCES', label: 'DISCLOSURE' },
 ];
 
@@ -155,24 +156,24 @@ function addChrome(slide, { activeKey, num, statusPill = 'MATHLIB4 · C2EAF80', 
   // Flush top-left crimson edge tab
   box(slide, 0, 0.28, 0.14, 0.54, { fill: accentEdge });
 
-  // Top horizontal navigation rail
+  // Top horizontal navigation rail (10 items cleanly clearing status pill at x = 10.62)
   let nx = 0.65;
   NAV_ITEMS.forEach((item) => {
     const isAct = item.key === activeKey;
-    const itemW = item.label.length * 0.075 + 0.19;
+    const itemW = item.label.length * 0.068 + 0.16;
     if (isAct) {
-      box(slide, nx - 0.05, 0.36, itemW + 0.04, 0.30, {
+      box(slide, nx - 0.04, 0.36, itemW + 0.04, 0.30, {
         fill: dark ? C.white : C.crimson, chamfer: 'diag',
       });
     }
-    txt(slide, item.label, nx, 0.40, itemW, 0.22, 7.4, {
+    txt(slide, item.label, nx, 0.40, itemW, 0.22, 7.1, {
       fontFace: 'Bahnschrift',
       bold: true,
       color: isAct ? (dark ? C.obsidian : C.white) : inactiveTxt,
-      charSpacing: 0.7,
+      charSpacing: 0.6,
       valign: 'mid',
     });
-    nx += itemW + 0.04;
+    nx += itemW + 0.032;
   });
 
   // Top-right chamfered status pill
@@ -194,13 +195,13 @@ function addChrome(slide, { activeKey, num, statusPill = 'MATHLIB4 · C2EAF80', 
   });
 
   // Bottom-center 4-phase dots
-  const phase = num <= 2 ? 0 : num <= 4 ? 1 : num <= 7 ? 2 : 3;
+  const phase = num <= 3 ? 0 : num <= 6 ? 1 : num <= 8 ? 2 : 3;
   for (let d = 0; d < 4; d++) {
     dot(slide, 6.38 + d * 0.19, 7.11, d === phase ? 0.085 : 0.055, d === phase ? accentEdge : inactiveTxt);
   }
 
   // Bottom-right slide index + crimson edge anchor
-  txt(slide, `${String(num).padStart(2, '0')} / 0${TOTAL_SLIDES}`, 11.42, 6.98, 1.04, 0.26, 9.5, {
+  txt(slide, `${String(num).padStart(2, '0')} / ${String(TOTAL_SLIDES).padStart(2, '0')}`, 11.42, 6.98, 1.04, 0.26, 9.5, {
     fontFace: 'Bahnschrift', bold: true, color: activeTxt, align: 'right', charSpacing: 1.0,
   });
   box(slide, 12.64, 6.76, 0.16, 0.74, { fill: accentEdge });
@@ -583,25 +584,25 @@ function addSlideShell(opts) {
   });
 
   const dials = [
-    { y: 1.38, img: R('gauge-gate.png'), val: '3/3', lbl: '1st-pass gate', sub: 'Terra: 2/3 + 1 repair' },
-    { y: 3.19, img: R('gauge-depth.png'), val: '+92%', lbl: 'v1 → v2 critique', sub: 'Terra stalls at +10%' },
-    { y: 5.00, img: R('gauge-coverage.png'), val: '100%', lbl: 'Lean ID coverage', sub: 'Terra: 87.5% Tier 3' },
+    { y: 1.44, img: R('gauge-gate.png'), val: '3/3', lbl: 'Pass gate 1st try', sub: 'Terra: 2/3 (+1 repair)' },
+    { y: 3.23, img: R('gauge-depth.png'), val: '+92%', lbl: 'Self-critique gain', sub: 'Terra stalls at +10%' },
+    { y: 5.02, img: R('gauge-coverage.png'), val: '100%', lbl: 'Lean IDs covered', sub: 'Terra: 87.5% on Tier 3' },
   ];
   dials.forEach((d) => {
-    box(s, 0.65, d.y, 3.16, 1.66, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'diag' });
-    s.addImage({ path: d.img, x: 0.74, y: d.y + 0.11, w: 1.44, h: 1.44 });
-    txt(s, d.val, 0.76, d.y + 0.56, 1.40, 0.52, 18.0, {
+    box(s, 0.65, d.y, 3.16, 1.64, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'diag' });
+    s.addImage({ path: d.img, x: 0.74, y: d.y + 0.10, w: 1.44, h: 1.44 });
+    txt(s, d.val, 0.76, d.y + 0.55, 1.40, 0.52, 18.0, {
       fontFace: 'Bahnschrift', bold: true, color: C.obsidian, align: 'center', valign: 'mid',
     });
-    txt(s, d.lbl, 2.24, d.y + 0.44, 1.48, 0.34, 11.2, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
-    txt(s, d.sub, 2.24, d.y + 0.82, 1.48, 0.44, 9.0, { color: C.mutedLight, lineSpacingMultiple: 1.2 });
+    txt(s, d.lbl, 2.24, d.y + 0.42, 1.48, 0.34, 11.0, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+    txt(s, d.sub, 2.24, d.y + 0.80, 1.48, 0.44, 8.9, { color: C.mutedLight, lineSpacingMultiple: 1.2 });
   });
 
   txt(s, 'Outer crimson: Astra (xhigh)  ·  Inner gray: Terra (med)', 0.65, 6.72, 3.55, 0.20, 7.6, {
     fontFace: 'Consolas', color: C.mutedLight,
   });
 
-  box(s, 3.96, 1.38, 4.46, 5.28, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  box(s, 3.96, 1.44, 4.46, 5.22, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
   s.addChart(
     pptx.ChartType.bar,
     [
@@ -611,10 +612,10 @@ function addSlideShell(opts) {
       { name: 'Astra v2', labels: ['Tier 1', 'Tier 2', 'Tier 3'], values: [t1Astra.revisedOperationCount, t2Astra.revisedOperationCount, t3Astra.revisedOperationCount] },
     ],
     {
-      x: 4.04, y: 1.46, w: 4.30, h: 5.12,
+      x: 4.04, y: 1.52, w: 4.30, h: 5.06,
       barDir: 'col', barGrouping: 'clustered',
-      showTitle: true, title: 'Visual Plan Ops: Draft v1 → Critique v2',
-      titleFontFace: 'Bahnschrift', titleFontSize: 11.2, titleColor: C.obsidian,
+      showTitle: true, title: 'SVG Elements: 1st Draft (v1) → Critique (v2)',
+      titleFontFace: 'Bahnschrift', titleFontSize: 10.8, titleColor: C.obsidian,
       chartColors: [C.barTerra1, C.barTerra2, C.barAstra1, C.barAstra2],
       showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0',
       dataLabelFontFace: 'Bahnschrift', dataLabelFontSize: 9.0, dataLabelColor: C.obsidian,
@@ -627,23 +628,23 @@ function addSlideShell(opts) {
     }
   );
 
-  box(s, 8.56, 1.38, 4.12, 5.28, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  box(s, 8.56, 1.44, 4.12, 5.22, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
   s.addChart(
     pptx.ChartType.bar,
     [
-      { name: 'Terra (med)', labels: ['Maps', 'Claims', 'Steps', 'Probes'], values: [aggTerra.avgCorrespondenceCount, aggTerra.avgClaimCount, aggTerra.avgStepCount, aggTerra.avgProbeCount] },
-      { name: 'Astra (xhigh)', labels: ['Maps', 'Claims', 'Steps', 'Probes'], values: [aggAstra.avgCorrespondenceCount, aggAstra.avgClaimCount, aggAstra.avgStepCount, aggAstra.avgProbeCount] },
+      { name: 'Terra (med)', labels: ['Lean Links', 'Claims', 'Steps', 'What-Ifs'], values: [aggTerra.avgCorrespondenceCount, aggTerra.avgClaimCount, aggTerra.avgStepCount, aggTerra.avgProbeCount] },
+      { name: 'Astra (xhigh)', labels: ['Lean Links', 'Claims', 'Steps', 'What-Ifs'], values: [aggAstra.avgCorrespondenceCount, aggAstra.avgClaimCount, aggAstra.avgStepCount, aggAstra.avgProbeCount] },
     ],
     {
-      x: 8.64, y: 1.46, w: 3.96, h: 5.12,
+      x: 8.64, y: 1.52, w: 3.96, h: 5.06,
       barDir: 'col', barGrouping: 'clustered',
-      showTitle: true, title: 'Mean Grounding Depth (v2)',
-      titleFontFace: 'Bahnschrift', titleFontSize: 11.2, titleColor: C.obsidian,
+      showTitle: true, title: 'Mean Grounding Detail per Proof (v2)',
+      titleFontFace: 'Bahnschrift', titleFontSize: 10.8, titleColor: C.obsidian,
       chartColors: [C.barTerra2, C.barAstra2],
       showValue: true, dataLabelPosition: 'outEnd', dataLabelFormatCode: '0.0',
       dataLabelFontFace: 'Bahnschrift', dataLabelFontSize: 9.0, dataLabelColor: C.obsidian,
       showLegend: true, legendPos: 'b', legendFontFace: 'Segoe UI', legendFontSize: 8.8, legendColor: C.ink,
-      catAxisLabelFontFace: 'Bahnschrift', catAxisLabelFontSize: 10.0, catAxisLabelColor: C.obsidian,
+      catAxisLabelFontFace: 'Bahnschrift', catAxisLabelFontSize: 9.6, catAxisLabelColor: C.obsidian,
       valAxisLabelFontFace: 'Segoe UI', valAxisLabelFontSize: 8.8, valAxisLabelColor: C.mutedLight,
       valAxisMaxVal: 10,
       valGridLine: { color: 'E4E2DE', size: 0.5 }, catGridLine: { style: 'none' },
@@ -898,23 +899,156 @@ function addSlideShell(opts) {
 }
 
 // =========================================================================
-// SLIDE 09 — CLEAN BORDERLESS SWISS-EDITORIAL SOURCES & AI DISCLOSURE
+// SLIDE 09 — NEW: SMALL-N HUMAN EVALUATION METHODOLOGY (STUDENTS & TEACHERS READING THE 6 PDFs)
+// Light Alabaster visual-first experimental design slide — zero fabricated scores!
 // =========================================================================
 {
   const s = addSlideShell({
     bgImage: null,
     dark: false,
-    activeKey: 'SOURCES',
+    activeKey: 'STUDY',
     num: 9,
+    title: 'Human evaluation plan: ',
+    accentTitle: 'students & teachers reading the 6 PDFs',
+    statusPill: 'BLINDED · SMALL-N DESIGN',
+  });
+
+  // TOP BAR: THE 6 BLINDED MONOCHROME PDFs (model labels stripped -> Paper A / Paper B!)
+  box(s, 0.65, 1.36, 12.03, 0.80, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
+  box(s, 0.65, 1.36, 0.08, 0.80, { fill: C.crimson });
+  txt(s, '6 BLINDED 2-PAGE PDFs', 0.88, 1.46, 3.60, 0.24, 9.2, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 0.9,
+  });
+  txt(s, 'Strip model & effort headers → identical LaTeX Paper A / B', 0.88, 1.74, 4.90, 0.28, 9.6, {
+    color: C.ink,
+  });
+
+  const pdfPairs = [
+    ['T1 · De Morgan', 'A | B'],
+    ['T2 · IVT Cover', 'A | B'],
+    ['T3 · Tychonoff', 'A | B'],
+  ];
+  pdfPairs.forEach(([lbl, ab], i) => {
+    const px = 6.08 + i * 2.16;
+    box(s, px, 1.49, 1.98, 0.54, { fill: C.alabaster, border: C.ruleLight, lineWidth: 0.75 });
+    box(s, px, 1.49, 0.06, 0.54, { fill: i === 2 ? C.crimson : C.obsidian });
+    txt(s, lbl, px + 0.14, 1.54, 1.24, 0.44, 8.6, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid' });
+    box(s, px + 1.36, 1.59, 0.52, 0.34, { fill: i === 2 ? C.crimson : C.obsidian });
+    txt(s, ab, px + 1.36, 1.59, 0.52, 0.34, 8.0, { fontFace: 'Consolas', bold: true, color: C.white, align: 'center', valign: 'mid' });
+  });
+
+  // MIDDLE SPLIT: TRACK A (STUDENTS) vs TRACK B (TEACHERS / FACULTY)
+  // Left Card: TRACK A — STUDENTS (3 of 6 PDFs, cross-over T-A-T / A-T-A, never same proof twice!)
+  const pY = 2.34, pH = 2.66, pW = 5.84;
+  box(s, 0.65, pY, pW, pH, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
+  box(s, 0.65, pY, pW, 0.06, { fill: C.obsidian });
+
+  txt(s, 'TRACK A · STUDENTS', 0.86, pY + 0.18, 2.80, 0.28, 12.2, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+  txt(s, '3 of 6 PDFs / reader  ·  ~20 min', 3.56, pY + 0.21, 2.74, 0.24, 8.4, { fontFace: 'Consolas', color: C.mutedLight, align: 'right' });
+  txt(s, '1 PDF per theorem (labels hidden) — prevents carry-over learning across versions', 0.86, pY + 0.50, 5.42, 0.26, 9.0, { color: C.mutedLight });
+
+  // Visual cross-over sequence strips
+  const stuRows = [
+    ['Group 1', ['T1: Terra', 'T2: Astra', 'T3: Terra']],
+    ['Group 2', ['T1: Astra', 'T2: Terra', 'T3: Astra']],
+  ];
+  stuRows.forEach(([grp, seq], r) => {
+    const ry = pY + 0.90 + r * 0.46;
+    txt(s, grp, 0.86, ry, 0.86, 0.34, 8.8, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid' });
+    seq.forEach((cell, c) => {
+      const isA = cell.includes('Astra');
+      const cx = 1.78 + c * 1.54;
+      box(s, cx, ry, 1.36, 0.34, { fill: isA ? C.crimson : C.alabaster, border: isA ? C.crimson : C.ruleLight, lineWidth: 0.75 });
+      txt(s, cell, cx, ry, 1.36, 0.34, 8.4, {
+        fontFace: 'Consolas', bold: true, color: isA ? C.white : C.obsidian, align: 'center', valign: 'mid',
+      });
+      if (c < 2) arrowH(s, cx + 1.38, ry + 0.17, cx + 1.52, C.mutedLight, 1.0);
+    });
+  });
+
+  ruleH(s, 0.86, pY + 1.92, 5.42, C.ruleLight, 0.7);
+  txt(s, 'Blind 0–6 comprehension rubric (Assumptions 0–2 · Key Step 0–2 · Transfer 0–2)\nScored separately from Confidence & Clarity (1–5) to catch fluency illusion.', 0.86, pY + 2.02, 5.42, 0.52, 8.8, {
+    color: C.ink, lineSpacingMultiple: 1.28,
+  });
+
+  // Right Card: TRACK B — TEACHERS / MATH FACULTY (All 6 PDFs in AB / BA counterbalanced pairs!)
+  const rX = 6.84;
+  box(s, rX, pY, pW, pH, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
+  box(s, rX, pY, pW, 0.06, { fill: C.crimson });
+
+  txt(s, 'TRACK B · TEACHERS / FACULTY', rX + 0.21, pY + 0.18, 3.10, 0.28, 12.2, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
+  txt(s, 'All 6 PDFs  ·  3 blinded pairs', rX + 3.16, pY + 0.21, 2.48, 0.24, 8.4, { fontFace: 'Consolas', color: C.mutedLight, align: 'right' });
+  txt(s, 'Experts know the math — flip AB / BA read order to cancel anchoring', rX + 0.21, pY + 0.50, 5.42, 0.26, 9.2, { color: C.mutedLight });
+
+  const tchRows = [
+    ['Rev. Odd',  ['T1: T→A', 'T2: A→T', 'T3: T→A']],
+    ['Rev. Even', ['T1: A→T', 'T2: T→A', 'T3: A→T']],
+  ];
+  tchRows.forEach(([grp, seq], r) => {
+    const ry = pY + 0.90 + r * 0.46;
+    txt(s, grp, rX + 0.21, ry, 0.92, 0.34, 8.8, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid' });
+    seq.forEach((cell, c) => {
+      const aFirst = cell.includes('A→T');
+      const cx = rX + 1.18 + c * 1.52;
+      box(s, cx, ry, 1.38, 0.34, { fill: aFirst ? C.crimsonDark : C.obsidian, chamfer: 'one' });
+      txt(s, cell, cx, ry, 1.38, 0.34, 8.4, {
+        fontFace: 'Consolas', bold: true, color: C.white, align: 'center', valign: 'mid',
+      });
+    });
+  });
+
+  ruleH(s, rX + 0.21, pY + 1.92, 5.42, C.ruleLight, 0.7);
+  txt(s, 'Audit against verbatim Lean 4: quantifier/assumption error count + clarity\n+ forced-choice blinded winner + brief margin annotations on each pair.', rX + 0.21, pY + 2.02, 5.42, 0.52, 8.8, {
+    color: C.ink, lineSpacingMultiple: 1.28,
+  });
+
+  // BOTTOM STRIP: 4 CLEAN HAIRLINE BIAS & SMALL-N RIGOR CONTROLS (ZERO extra heavy boxes!)
+  txt(s, 'BIAS & SMALL-N CONTROLS  (TARGET PILOT: ~6–12 STUDENTS · 2–4 TEACHERS · NO FABRICATED SCORES)', 0.65, 5.20, 12.03, 0.22, 8.2, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 0.9,
+  });
+
+  const controls = [
+    ['01 · Order & Fatigue', 'Counterbalance tier order (1→2→3 vs rotated) & AB/BA pairs so fatigue never hits one model.'],
+    ['02 · Zero Framing Cue', 'Strip model names & effort tags; identical 2-pp Computer Modern styling removes visual bias.'],
+    ['03 · Paired Baseline', 'Within-subject Astra − Terra deltas per reader cut individual math-background noise at small N.'],
+    ['04 · Honest Small-N Stats', 'Report exact n, paired deltas, win/tie/loss counts & margin quotes — no underpowered p-hacking.'],
+  ];
+  controls.forEach(([head, body], i) => {
+    const cx = 0.65 + i * 3.06;
+    const cw = 2.84;
+    ruleH(s, cx, 5.50, 0.74, i % 2 === 0 ? C.obsidian : C.crimson, 2.0);
+    txt(s, head, cx, 5.60, cw, 0.24, 10.2, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+    txt(s, body, cx, 5.88, cw, 0.80, 8.6, { color: C.ink, lineSpacingMultiple: 1.30 });
+  });
+
+  s.addNotes(
+    'SLIDE 09 — HUMAN EVALUATION PLAN: STUDENTS & TEACHERS READING THE 6 PDFs (1:15)\n' +
+    '- Because our sample size for a university course project will naturally be small (~6-12 students, ~2-4 teachers), design discipline matters more than chasing p-values.\n' +
+    '- First, blind all 6 PDFs by stripping model/effort headers into identical Paper A / Paper B sheets so framing bias disappears.\n' +
+    '- Second, split by role: Students read ONLY 3 of the 6 PDFs (one per theorem, cross-over T-A-T vs A-T-A) so reading Terra never leaks the trick into Astra (preventing carry-over learning), and answer blind 0-6 comprehension/transfer questions separated from self-rated confidence (catching fluency illusion).\n' +
+    '- Teachers already know these theorems, so they review all 6 PDFs as 3 blinded pairs with AB/BA order flipping across tiers and reviewers to cancel anchoring bias, auditing directly against the verbatim Lean 4 code.\n' +
+    '- Finally, we analyze within-subject paired deltas, exact n, win/tie/loss counts, and qualitative margin notes — honest small-N evidence with zero fabricated scores.'
+  );
+}
+
+// =========================================================================
+// SLIDE 10 — CLEAN BORDERLESS DARK OBSIDIAN SOURCES & AI DISCLOSURE (L/D Alternation!)
+// =========================================================================
+{
+  const s = addSlideShell({
+    bgImage: R('three-llm_dark_grid.jpg'),
+    dark: true,
+    activeKey: 'SOURCES',
+    num: 10,
     title: 'Sources & ',
     accentTitle: 'Generative AI disclosure',
     statusPill: 'DEC 23 FINAL REPORT',
   });
 
-  // Left column (clean borderless typography — ZERO heavy box frames!)
-  ruleH(s, 0.65, 1.54, 1.10, C.obsidian, 2.2);
+  // Left column (clean borderless dark typography)
+  ruleH(s, 0.65, 1.54, 1.10, C.white, 2.2);
   txt(s, 'IMPLEMENTATION & BENCHMARK SOURCES', 0.65, 1.68, 5.50, 0.24, 8.8, {
-    fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 1.1,
+    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.1,
   });
 
   const refs = [
@@ -927,22 +1061,21 @@ function addSlideShell(opts) {
   ];
   refs.forEach(([label, url], i) => {
     txt(s, label, 0.65, 2.10 + i * 0.44, 5.56, 0.30, 10.4, {
-      color: C.obsidian, bold: i === 0, hyperlink: { url },
+      color: i === 0 ? C.white : C.crimsonPale, bold: i === 0, hyperlink: { url },
     });
   });
 
-  ruleH(s, 0.65, 4.86, 5.45, C.ruleLight, 0.8);
+  ruleH(s, 0.65, 4.86, 5.45, C.darkRule, 0.8);
   txt(s, 'Foundational CST & pedagogy literature (Shneiderman, Nakakoji, Gentner, Ainsworth, ProTeGi, TextGrad) as cited in the Oct 26 proposal.', 0.65, 4.98, 5.50, 0.44, 8.6, {
-    italic: true, color: C.mutedLight, lineSpacingMultiple: 1.24,
+    italic: true, color: C.silverDark, lineSpacingMultiple: 1.24,
   });
 
-  // Crisp center vertical hairline
-  ruleV(s, 6.48, 1.54, 3.92, C.ruleLight, 0.9);
+  ruleV(s, 6.48, 1.54, 3.92, C.darkRule, 0.9);
 
   // Right column: Transparent LLM Role Separation
-  ruleH(s, 6.82, 1.54, 1.10, C.crimson, 2.2);
+  ruleH(s, 6.82, 1.54, 1.10, C.crimsonBright, 2.2);
   txt(s, 'GENERATIVE AI ROLE DISCLOSURE', 6.82, 1.68, 5.80, 0.24, 8.8, {
-    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
+    fontFace: 'Bahnschrift', bold: true, color: C.white, charSpacing: 1.1,
   });
 
   const roles = [
@@ -952,20 +1085,20 @@ function addSlideShell(opts) {
   ];
   roles.forEach(([role, detail], i) => {
     const y = 2.12 + i * 1.10;
-    if (i > 0) ruleH(s, 6.82, y - 0.14, 5.86, C.ruleLight, 0.75);
-    txt(s, role, 6.82, y, 1.72, 0.32, 11.0, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
-    txt(s, detail, 8.62, y - 0.02, 4.06, 0.78, 10.0, { color: C.ink, lineSpacingMultiple: 1.28 });
+    if (i > 0) ruleH(s, 6.82, y - 0.14, 5.86, C.darkRule, 0.75);
+    txt(s, role, 6.82, y, 1.72, 0.32, 11.0, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
+    txt(s, detail, 8.62, y - 0.02, 4.06, 0.78, 10.0, { color: C.silverDark, lineSpacingMultiple: 1.28 });
   });
 
   // Slim crimson bottom integrity bar
-  box(s, 0.65, 5.82, 12.03, 0.60, { fill: C.crimsonDark, chamfer: 'one' });
+  box(s, 0.65, 5.82, 12.03, 0.60, { fill: C.crimsonDark, border: C.crimsonBright, lineWidth: 0.8, chamfer: 'one' });
   box(s, 0.65, 5.82, 0.09, 0.60, { fill: C.crimsonBright });
   txt(s, 'Verbatim Mathlib4 c2eaf80   ·   Measured runs/summary.json   ·   6 verified ≤ 2 pp PDFs   ·   7/7 automated tests passing', 0.94, 5.94, 11.46, 0.36, 10.0, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, valign: 'mid', charSpacing: 0.4,
   });
 
   s.addNotes(
-    'SLIDE 09 — SOURCES & GENERATIVE AI DISCLOSURE\n' +
+    'SLIDE 10 — SOURCES & GENERATIVE AI DISCLOSURE\n' +
     '- Left: implementation, verification, and benchmark references new since October, with a single-line pointer back to our Oct 26 proposal for foundational literature.\n' +
     '- Right: explicit role separation between our controlled LLM experimental subjects (Terra & Astra), the qualitatively disqualified 0.8B baseline, and engineering/slide assistance.'
   );
@@ -973,5 +1106,5 @@ function addSlideShell(opts) {
 
 const outPath = path.join(__dirname, 'proof-explanation-studio-demo-results.pptx');
 pptx.writeFile({ fileName: outPath }).then(() => {
-  console.log('Wrote 9-slide LLM-themed functional deck:', outPath);
+  console.log('Wrote 10-slide LLM-themed functional deck:', outPath);
 });
