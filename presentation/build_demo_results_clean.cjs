@@ -220,7 +220,9 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 }
 
 // =========================================================================
-// SLIDE 02 — HOW THE LLM PIPELINE GROUNDS EVERY TOKEN (Clean, large spotlights!)
+// SLIDE 02 — HOW THE LLM PIPELINE GROUNDS EVERY TOKEN (Vector-Sharp, Giant & Legible!)
+// Rebuilt with crisp native vector Lean 4 code + grounded IDs -> compiled Theorem 1 & Lemma 1
+// (zero blurry miniature browser screenshots!)
 // =========================================================================
 {
   const s = addCleanSlide({
@@ -231,7 +233,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'grounds every token',
   });
 
-  // Clean borderless 4-stage horizontal LLM loop (BIG 13.5pt labels, zero sub-boxes!)
+  // Clean borderless 4-stage horizontal LLM loop (BIG 14pt labels)
   const stages = [
     ['01', 'Lean 4 Tokens'],
     ['02', 'LLM Critique'],
@@ -241,44 +243,121 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   stages.forEach(([num, lbl], i) => {
     const sx = 0.65 + i * 3.12;
     const sw = 2.66;
-    ruleH(s, sx, 1.18, sw, i === 1 || i === 2 ? C.crimsonBright : C.silverDark, 2.2);
+    ruleH(s, sx, 1.16, sw, i === 1 || i === 2 ? C.crimsonBright : C.silverDark, 2.2);
     s.addText(
       [
         { text: `${num}  `, options: { fontFace: 'Bahnschrift', fontSize: 13.5, bold: true, color: C.crimsonSoft } },
         { text: lbl, options: { fontFace: 'Bahnschrift', fontSize: 14.0, bold: true, color: C.white } },
       ],
-      { x: sx, y: 1.28, w: sw, h: 0.38, margin: 0, valign: 'mid' }
+      { x: sx, y: 1.26, w: sw, h: 0.38, margin: 0, valign: 'mid' }
     );
-    if (i < 3) arrowH(s, sx + sw + 0.08, 1.47, sx + 3.12 - 0.08, C.crimsonBright, 1.7);
+    if (i < 3) arrowH(s, sx + sw + 0.08, 1.45, sx + 3.12 - 0.08, C.crimsonBright, 1.7);
   });
 
-  // Enlarged real Studio spotlights connected by ONE clean crimson arrow (zero mini-card stack!)
-  // Left: zoom-lean-grounding.png (1128x1110 ratio 1.0162 -> 4.38" x 4.31")
-  const lX = 0.65, lY = 2.34, lW = 4.38, lH = 4.31;
-  txt(s, 'Pinned Lean 4 + ProofRecord IDs', lX, 1.94, lW, 0.32, 12.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.silverDark,
-  });
-  box(s, lX - 0.04, lY - 0.04, lW + 0.08, lH + 0.08, { fill: C.obsidian, border: C.darkRule, lineWidth: 0.9 });
-  s.addImage({ path: R('zoom-lean-grounding.png'), x: lX, y: lY, w: lW, h: lH });
+  // LEFT CARD: Crisp Native Verbatim Lean 4 Source + Grounded ProofRecord IDs (100% readable!)
+  const lX = 0.65, lY = 2.04, lW = 4.92, lH = 4.60;
+  box(s, lX, lY, lW, lH, { fill: C.white, border: C.ruleLight, lineWidth: 0.9 });
+  box(s, lX, lY, lW, 0.07, { fill: C.obsidian });
 
-  // Center clean single bridge (x = 5.14..6.90)
-  txt(s, 'SHA-256 &\nID-bound', 5.12, 3.68, 1.78, 0.68, 13.5, {
+  txt(s, 'Lean 4 Formal Source', lX + 0.24, lY + 0.22, 3.00, 0.34, 15.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
+  });
+  txt(s, 'Mathlib4 c2eaf80', lX + 3.16, lY + 0.26, 1.52, 0.28, 10.5, {
+    fontFace: 'Consolas', color: C.mutedLight, align: 'right',
+  });
+
+  // Verbatim Lean 4 block (BIG 12pt Consolas!)
+  box(s, lX + 0.24, lY + 0.68, lW - 0.48, 1.24, { fill: C.alabaster, border: C.ruleLight, lineWidth: 0.8 });
+  box(s, lX + 0.24, lY + 0.68, 0.08, 1.24, { fill: C.obsidian });
+  txt(s, '118  theorem compl_union (s t : Set α) :\n       (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=\n119    compl_sup', lX + 0.44, lY + 0.80, lW - 0.78, 1.00, 11.8, {
+    fontFace: 'Consolas', bold: true, color: C.obsidian, lineSpacingMultiple: 1.32,
+  });
+
+  txt(s, 'Grounded ProofRecord IDs', lX + 0.24, lY + 2.14, lW - 0.48, 0.32, 13.5, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson,
+  });
+
+  const ids = [
+    ['expr_lhs', '(s ∪ t)ᶜ', false],
+    ['ev_2_compl_sup', 'opaque compression', true],
+    ['proofHash', 'SHA-256 locked ✓', false],
+  ];
+  ids.forEach(([key, val, accent], i) => {
+    const iy = lY + 2.58 + i * 0.62;
+    box(s, lX + 0.24, iy, lW - 0.48, 0.48, {
+      fill: accent ? C.white : C.alabaster,
+      border: accent ? C.crimson : C.ruleLight,
+      lineWidth: accent ? 1.2 : 0.8,
+    });
+    if (accent) box(s, lX + 0.24, iy, 0.07, 0.48, { fill: C.crimson });
+    txt(s, key, lX + 0.40, iy, 2.10, 0.48, 11.5, {
+      fontFace: 'Consolas', bold: true, color: accent ? C.crimson : C.obsidian, valign: 'mid',
+    });
+    txt(s, val, lX + 2.50, iy, 2.04, 0.48, 11.0, {
+      fontFace: 'Segoe UI', bold: accent, color: accent ? C.crimson : C.mutedLight, align: 'right', valign: 'mid',
+    });
+  });
+
+  // CENTER CLEAN BRIDGE
+  txt(s, 'SHA-256 &\nID-bound', 5.66, 3.60, 1.54, 0.68, 13.0, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, align: 'center', lineSpacingMultiple: 1.2,
   });
-  arrowH(s, 5.20, 4.52, 6.84, C.crimsonBright, 2.2);
+  arrowH(s, 5.74, 4.44, 7.12, C.crimsonBright, 2.2);
 
-  // Right: zoom-paper-stage.png (1752x1330 ratio 1.3173 -> 5.68" x 4.31")
-  const rW = 5.68, rH = 4.312, rX = 7.00, rY = 2.34;
-  txt(s, 'Model Switcher + Compiled 2-pp Paper', rX, 1.94, rW, 0.32, 12.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft,
+  // RIGHT CARD: Crisp Native Monochrome Paper Output Stage (100% readable serif!)
+  const rX = 7.22, rY = 2.04, rW = 5.46, rH = 4.60;
+  box(s, rX, rY, rW, rH, { fill: C.white, border: C.crimsonBright, lineWidth: 1.1 });
+  box(s, rX, rY, rW, 0.07, { fill: C.crimsonBright });
+
+  // Clean model/mode header strip
+  box(s, rX + 0.24, rY + 0.22, 2.22, 0.36, { fill: C.crimson });
+  txt(s, 'GPT-6.2 Astra (xhigh)', rX + 0.24, rY + 0.22, 2.22, 0.36, 10.8, {
+    fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
   });
-  box(s, rX - 0.04, rY - 0.04, rW + 0.08, rH + 0.08, { fill: C.obsidian, border: C.crimsonBright, lineWidth: 1.0 });
-  s.addImage({ path: R('zoom-paper-stage.png'), x: rX, y: rY, w: rW, h: rH });
+  box(s, rX + 2.60, rY + 0.22, 2.62, 0.36, { fill: C.obsidian });
+  txt(s, 'Formal Paper (2 pp)  |  SVG', rX + 2.60, rY + 0.22, 2.62, 0.36, 10.5, {
+    fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
+  });
+
+  // Monochrome LaTeX-style Theorem 1 + Lemma 1 excerpt (BIG 13pt Georgia serif!)
+  ruleH(s, rX + 0.24, rY + 0.74, rW - 0.48, C.ruleLight, 0.85);
+  txt(s, 'The Complement of a Union', rX + 0.24, rY + 0.86, rW - 0.48, 0.42, 17.5, {
+    fontFace: 'Georgia', bold: true, color: C.obsidian, align: 'center',
+  });
+
+  s.addText(
+    [
+      { text: 'Theorem 1 ', options: { fontFace: 'Georgia', fontSize: 13.0, bold: true, color: C.obsidian } },
+      { text: '(Mathlib4, Set.compl_union). ', options: { fontFace: 'Georgia', fontSize: 12.2, color: C.mutedLight } },
+      { text: 'For every type α and subsets s, t of α:', options: { fontFace: 'Georgia', fontSize: 12.8, italic: true, color: C.obsidian } },
+    ],
+    { x: rX + 0.28, y: rY + 1.44, w: rW - 0.56, h: 0.60, margin: 0, lineSpacingMultiple: 1.26 }
+  );
+  txt(s, '(s ∪ t)ᶜ  =  sᶜ ∩ tᶜ', rX + 0.28, rY + 2.08, rW - 0.56, 0.42, 16.0, {
+    fontFace: 'Georgia', bold: true, color: C.crimson, align: 'center', valign: 'mid',
+  });
+
+  s.addText(
+    [
+      { text: 'Lemma 1 ', options: { fontFace: 'Georgia', fontSize: 13.0, bold: true, color: C.obsidian } },
+      { text: '(Negation of a disjunction). ', options: { fontFace: 'Georgia', fontSize: 12.2, color: C.mutedLight } },
+      { text: 'For any propositions P and Q:', options: { fontFace: 'Georgia', fontSize: 12.8, italic: true, color: C.obsidian } },
+    ],
+    { x: rX + 0.28, y: rY + 2.66, w: rW - 0.56, h: 0.60, margin: 0, lineSpacingMultiple: 1.26 }
+  );
+  txt(s, '¬(P ∨ Q)  ⟺  (¬P ∧ ¬Q)', rX + 0.28, rY + 3.30, rW - 0.56, 0.42, 15.5, {
+    fontFace: 'Georgia', bold: true, color: C.obsidian, align: 'center', valign: 'mid',
+  });
+
+  ruleH(s, rX + 0.24, rY + 3.90, rW - 0.48, C.ruleLight, 0.8);
+  txt(s, 'Unpacks compl_sup via pointwise membership · ≤ 2 pp A4  □', rX + 0.28, rY + 4.02, rW - 0.56, 0.44, 11.2, {
+    fontFace: 'Georgia', italic: true, color: C.mutedLight, valign: 'mid',
+  });
 
   s.addNotes(
     'SLIDE 02 — HOW THE LLM PIPELINE GROUNDS EVERY TOKEN (1:00)\n' +
-    '- Four stages: pinned SHA-256 Mathlib4 tokens enter a Propose-Assess-Revise LLM loop, pass through our deterministic JSON validator gate, and render to both declarative SVG and compiled 2-page monochrome LaTeX PDFs.\n' +
-    '- Below are two zoomed live captures from our zero-dependency Python Studio showing real Lean 4 lines and ProofRecord IDs mapped straight into the compiled paper stage (verified by 7 automated unit tests).'
+    '- Four stages: pinned SHA-256 Mathlib4 tokens enter a Propose-Assess-Revise LLM loop, pass through our deterministic JSON validator gate, and output both declarative SVG and compiled 2-page monochrome LaTeX PDFs.\n' +
+    '- Left shows the actual verbatim Lean 4 declaration and ProofRecord IDs (including the opaque compression flag on compl_sup); right shows Astra’s actual grounded Theorem 1 and Lemma 1 output compiled by our zero-dependency Python Studio (7/7 tests passing).'
   );
 }
 
@@ -345,7 +424,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     txt(s, tr.challenge, x + 0.20, 4.76, cardW - 0.40, 0.42, 15.5, {
       fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.white : C.crimson,
     });
-    txt(s, tr.meta, x + 0.20, 5.40, cardW - 0.40, 0.32, 11.2, {
+    txt(s, tr.meta, x + 0.20, 5.40, cardW - 0.40, 0.34, 12.0, {
       color: tr.hero ? C.silverDark : C.mutedLight,
     });
   });
@@ -514,7 +593,8 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 }
 
 // =========================================================================
-// SLIDE 06 — TIER 3 OUTPUT DIFF (Zoomed SVG figures + 2 bold takeaways each!)
+// SLIDE 06 — TIER 3 OUTPUT DIFF (Vector-Sharp Giant Comparison — ZERO Blurry Screenshots!)
+// Reconstructs the EXACT verbatim Tier-3 Terra vs Astra outputs at 13pt–17pt lecture-hall scale!
 // =========================================================================
 {
   const s = addCleanSlide({
@@ -526,73 +606,131 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   });
 
   const colW = 5.80;
+
+  // ---------------- LEFT COLUMN: GPT-6.1 TERRA (MEDIUM) ----------------
   const lX = 0.65;
-  ruleH(s, lX, 1.18, colW, C.silverDark, 2.2);
-  txt(s, 'GPT-6.1 Terra (medium)', lX, 1.30, 3.60, 0.34, 14.0, {
+  ruleH(s, lX, 1.16, colW, C.silverDark, 2.2);
+  txt(s, 'GPT-6.1 Terra (medium)', lX, 1.28, 3.60, 0.36, 15.0, {
     fontFace: 'Bahnschrift', bold: true, color: C.white,
   });
-  txt(s, '17 ops · 87.5%', lX + 3.70, 1.34, 2.10, 0.28, 11.5, {
+  txt(s, '17 ops  ·  87.5%', lX + 3.70, 1.32, 2.10, 0.28, 12.0, {
     fontFace: 'Consolas', bold: true, color: C.crimsonSoft, align: 'right',
   });
 
-  const terraH = 2.048;
-  box(s, lX - 0.03, 1.78 - 0.03, colW + 0.06, terraH + 0.06, { fill: C.obsidian, border: C.darkRule, lineWidth: 0.9 });
-  s.addImage({ path: R('svg-terra-crop.png'), x: lX, y: 1.78, w: colW, h: terraH });
+  // Native vector reconstruction of Terra's actual Tier-3 output (BIG 13pt–14pt font!)
+  box(s, lX, 1.76, colW, 3.04, { fill: C.white, border: C.darkRule, lineWidth: 1.0 });
 
+  // Top flow: Ultrafilter f -> At arbitrary index i (with highlighted corrupted glyph!)
+  box(s, lX + 0.22, 1.98, 2.10, 1.38, { fill: C.alabaster, border: C.obsidian, lineWidth: 1.0 });
+  txt(s, 'Ultrafilter f', lX + 0.34, 2.10, 1.86, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+  txt(s, 'Product set\nbelongs to f', lX + 0.34, 2.50, 1.86, 0.68, 12.2, { color: C.ink, lineSpacingMultiple: 1.25 });
+
+  arrowH(s, lX + 2.38, 2.67, lX + 2.74, C.crimson, 2.0);
+
+  // Highlighted defect box with bright crimson frame & left stripe!
+  box(s, lX + 2.80, 1.98, 2.78, 1.38, { fill: C.white, border: C.crimsonBright, lineWidth: 1.8 });
+  box(s, lX + 2.80, 1.98, 0.08, 1.38, { fill: C.crimsonBright });
+  txt(s, 'At arbitrary index i', lX + 2.98, 2.08, 2.50, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+  txt(s, 'eval i maps f to X i', lX + 2.98, 2.46, 2.50, 0.30, 12.0, { color: C.ink });
+  box(s, lX + 2.96, 2.84, 2.50, 0.38, { fill: C.crimsonPale, border: C.crimsonBright, lineWidth: 0.9 });
+  txt(s, 'eval i??(s i)  ✗', lX + 3.04, 2.84, 2.34, 0.38, 12.5, {
+    fontFace: 'Consolas', bold: true, color: C.crimson, valign: 'mid',
+  });
+
+  // Terra's prose-only bottom band
+  box(s, lX + 0.22, 3.56, 5.36, 1.02, { fill: C.alabaster, border: C.ruleLight, lineWidth: 1.0 });
+  txt(s, 'choose: select x i for every i  (prose summary)', lX + 0.38, 3.68, 5.04, 0.34, 13.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
+  });
+  txt(s, 'All projections converge, hence f converges to x', lX + 0.38, 4.08, 5.04, 0.34, 12.0, {
+    color: C.mutedLight,
+  });
+
+  // 2 punchy takeaways under Terra
   const terraPts = [
-    'Corrupted glyph: eval i??(s i)',
-    'Missed expr_product_set · prose-only summary',
+    'Corrupted math token: emits eval i??(s i)',
+    'Dropped expr_product_set · skips inverse-image proof',
   ];
   terraPts.forEach((line, i) => {
-    const fy = 4.34 + i * 0.56;
-    dot(s, lX + 0.12, fy + 0.19, 0.10, C.crimsonBright);
-    txt(s, line, lX + 0.34, fy, colW - 0.36, 0.40, 13.8, {
+    const fy = 5.02 + i * 0.44;
+    dot(s, lX + 0.12, fy + 0.17, 0.10, C.crimsonBright);
+    txt(s, line, lX + 0.34, fy, colW - 0.36, 0.36, 13.5, {
       fontFace: 'Bahnschrift', color: C.crimsonSoft, valign: 'mid',
     });
   });
 
-  // Right: Astra
+  // ---------------- RIGHT COLUMN: GPT-6.2 ASTRA (XHIGH) ----------------
   const rX = 6.88;
-  ruleH(s, rX, 1.18, colW, C.crimsonBright, 2.5);
-  txt(s, 'GPT-6.2 Astra (xhigh)', rX, 1.30, 3.60, 0.34, 14.0, {
+  ruleH(s, rX, 1.16, colW, C.crimsonBright, 2.5);
+  txt(s, 'GPT-6.2 Astra (xhigh)', rX, 1.28, 3.60, 0.36, 15.0, {
     fontFace: 'Bahnschrift', bold: true, color: C.white,
   });
-  txt(s, '26 ops · 100%', rX + 3.70, 1.34, 2.10, 0.28, 11.5, {
+  txt(s, '26 ops  ·  100%', rX + 3.70, 1.32, 2.10, 0.28, 12.0, {
     fontFace: 'Consolas', bold: true, color: C.white, align: 'right',
   });
 
-  const astraH = 2.281;
-  box(s, rX - 0.03, 1.78 - 0.03, colW + 0.06, astraH + 0.06, { fill: C.obsidian, border: C.crimsonBright, lineWidth: 1.0 });
-  s.addImage({ path: R('svg-astra-crop.png'), x: rX, y: 1.78, w: colW, h: astraH });
+  // Native vector reconstruction of Astra's actual Tier-3 coordinate ledger (BIG 13pt–15pt math!)
+  box(s, rX, 1.76, colW, 3.04, { fill: C.white, border: C.crimsonBright, lineWidth: 1.2 });
 
+  // Top row: Product space P ⊆ C_i  -->  Factor X_i (exact inverse-image pushforward!)
+  box(s, rX + 0.22, 1.98, 2.30, 1.38, { fill: C.white, border: C.obsidian, lineWidth: 1.0 });
+  txt(s, 'Product space · f', rX + 0.34, 2.08, 2.08, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+  txt(s, 'P ⊆ Cᵢ = {u | u i ∈ s i}\n⇒ Cᵢ ∈ f (upward)', rX + 0.34, 2.48, 2.08, 0.74, 12.2, {
+    color: C.ink, lineSpacingMultiple: 1.32,
+  });
+
+  arrowH(s, rX + 2.58, 2.67, rX + 2.90, C.crimson, 2.0);
+
+  box(s, rX + 2.96, 1.98, 2.62, 1.38, { fill: C.alabaster, border: C.obsidian, lineWidth: 1.0 });
+  txt(s, 'Factor Xᵢ · gᵢ = map f', rX + 3.08, 2.08, 2.40, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+  txt(s, 'A ∈ gᵢ ⇔ evalᵢ⁻¹(A) ∈ f', rX + 3.08, 2.48, 2.40, 0.34, 12.5, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson,
+  });
+  txt(s, 'Compact sᵢ ⇒ ∃ a, Q(i, a)', rX + 3.08, 2.88, 2.40, 0.34, 12.0, { color: C.ink });
+
+  // Astra's signature crimson-framed Axiom of Choice jump band (GIANT 15pt math!)
+  box(s, rX + 0.22, 3.56, 5.36, 1.02, { fill: C.white, border: C.crimson, lineWidth: 1.8 });
+  box(s, rX + 0.22, 3.56, 0.09, 1.02, { fill: C.crimson });
+  txt(s, '∀ i, ∃ a, Q(i, a)', rX + 0.44, 3.78, 1.96, 0.56, 15.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid',
+  });
+  txt(s, 'choose', rX + 2.38, 3.64, 0.94, 0.30, 12.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson, align: 'center',
+  });
+  arrowH(s, 9.30, 4.10, 10.18, C.crimson, 2.0);
+  txt(s, 'hx : ∀ i, Q(i, x i)', rX + 3.44, 3.78, 2.04, 0.56, 15.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson, align: 'right', valign: 'mid',
+  });
+
+  // 2 punchy takeaways under Astra
   const astraPts = [
-    'Exact pushforward: A ∈ gᵢ ⇔ evalᵢ⁻¹(A) ∈ f',
-    'Explicit ∀i, ∃a → choose → hx jump (100% cov.)',
+    'Exact pushforward law: A ∈ gᵢ ⇔ evalᵢ⁻¹(A) ∈ f',
+    'Explicit ∀i, ∃a → choose → hx jump (100% Lean cov.)',
   ];
   astraPts.forEach((line, i) => {
-    const fy = 4.34 + i * 0.56;
-    dot(s, rX + 0.12, fy + 0.19, 0.10, C.white);
-    txt(s, line, rX + 0.34, fy, colW - 0.36, 0.40, 13.8, {
+    const fy = 5.02 + i * 0.44;
+    dot(s, rX + 0.12, fy + 0.17, 0.10, C.white);
+    txt(s, line, rX + 0.34, fy, colW - 0.36, 0.36, 13.5, {
       fontFace: 'Bahnschrift', color: C.white, valign: 'mid',
     });
   });
 
-  ruleV(s, 6.66, 1.22, 4.44, C.darkRule, 0.85);
-  ruleH(s, 0.65, 5.96, 12.03, C.darkRule, 0.85);
-  txt(s, 'All 6 runs invented 6 distinct visual metaphors — zero hard-coded templates.', 0.65, 6.14, 12.03, 0.36, 12.5, {
+  ruleV(s, 6.66, 1.20, 4.70, C.darkRule, 0.85);
+  ruleH(s, 0.65, 6.04, 12.03, C.darkRule, 0.85);
+  txt(s, 'Verbatim content from Tier 3 SVG runs  ·  All 6 runs invented 6 distinct visual metaphors (0 templates).', 0.65, 6.20, 12.03, 0.34, 12.0, {
     fontFace: 'Bahnschrift', color: C.silverDark, align: 'center', valign: 'mid',
   });
 
   s.addNotes(
     'SLIDE 06 — TIER 3 OUTPUT DIFF (1:15)\n' +
-    '- Left (Terra medium): stays at high-level prose, emits broken glyph eval i??(s i), and omits expr_product_set.\n' +
-    '- Right (Astra xhigh): writes the exact inverse-image pushforward law and visually isolates the Axiom of Choice quantifier jump from ∀i, ∃a to one chosen function hx.\n' +
-    '- Across all 6 runs, both models invented 6 completely distinct metaphors with zero templates.'
+    '- Reconstructed verbatim from both models’ actual Tier 3 Tychonoff SVG outputs so every symbol is readable from the back row.\n' +
+    '- Left (Terra medium): stays at prose summaries, corrupts the preimage symbol into eval i??(s i), and omits expr_product_set (87.5% coverage).\n' +
+    '- Right (Astra xhigh): proves the inverse-image pushforward identity A ∈ gᵢ ⇔ evalᵢ⁻¹(A) ∈ f and cleanly isolates the Axiom of Choice jump from ∀i, ∃a to one chosen function hx : ∀i.'
   );
 }
 
 // =========================================================================
-// SLIDE 07 — 2-PAGE MONOCHROME LATEX PDFs (Enlarged real pages, zero micro-captions!)
+// SLIDE 07 — 2-PAGE MONOCHROME LATEX PDFs (Readable Page Highlights + Authentic Spread!)
 // =========================================================================
 {
   const s = addCleanSlide({
@@ -602,32 +740,40 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: '2-page monochrome LaTeX PDF',
   });
 
-  // Slim left crimson pillar with big, effortless typography
-  box(s, 0.65, 1.18, 3.04, 5.56, { fill: C.crimsonDark, chamfer: 'one' });
-  box(s, 0.65, 1.18, 0.08, 5.56, { fill: C.crimsonBright });
+  // Left top crimson summary slab (compact & crisp)
+  box(s, 0.65, 1.16, 3.64, 2.38, { fill: C.crimsonDark, chamfer: 'one' });
+  box(s, 0.65, 1.16, 0.09, 2.38, { fill: C.crimsonBright });
 
-  txt(s, '9 lines', 0.92, 1.44, 2.58, 0.58, 34, { fontFace: 'Bahnschrift', bold: true, color: C.white });
-  txt(s, 'Mathlib4 Lean 4', 0.92, 2.04, 2.58, 0.30, 12.0, { fontFace: 'Consolas', color: C.crimsonSoft });
-
-  arrowV(s, 1.42, 2.48, 3.02, C.white, 2.0);
-
-  txt(s, '2 pp', 0.92, 3.04, 2.58, 1.00, 52, { fontFace: 'Bahnschrift', bold: true, color: C.white });
-  txt(s, '6 / 6 PDFs verified', 0.92, 4.08, 2.58, 0.34, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
-
-  ruleH(s, 0.92, 4.56, 2.48, C.crimsonBright, 0.9);
-  txt(s, 'KaTeX Computer Modern\nTheorem, Proof & Remarks\nVerbatim Lean line table', 0.92, 4.78, 2.58, 1.56, 12.8, {
-    color: C.white, lineSpacingMultiple: 1.50,
+  txt(s, '9 lines → 2 pp', 0.92, 1.40, 3.20, 0.64, 32, { fontFace: 'Bahnschrift', bold: true, color: C.white });
+  txt(s, '6 / 6 monochrome A4 PDFs verified', 0.92, 2.12, 3.20, 0.34, 13.0, {
+    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft,
+  });
+  txt(s, 'Compiled offline via KaTeX Computer Modern', 0.92, 2.64, 3.20, 0.64, 12.0, {
+    color: C.white, lineSpacingMultiple: 1.32,
   });
 
-  // Enlarged monochrome A4 Tychonoff spread (1407x1953 ratio 0.72043 -> 4.08" x 5.66"!)
-  const cardH = 5.66, cardW = 4.078;
-  s.addImage({ path: R('paper-gallery-p1.png'), x: 4.10, y: 1.12, w: cardW, h: cardH });
-  s.addImage({ path: R('paper-gallery-p2.png'), x: 8.60, y: 1.12, w: cardW, h: cardH });
+  // Left bottom: 2 BIG readable callout cards explaining what's inside the two real pages!
+  const pdfNotes = [
+    ['Page 1 · Derived Proof', 'States Theorem 1, proves projection Lemma 1, and closes Tychonoff with □.'],
+    ['Page 2 · Rigor & Source', 'Adds box-topology counterexample Remark + verbatim Lean line table (L1165–1171).'],
+  ];
+  pdfNotes.forEach(([head, body], i) => {
+    const ny = 3.78 + i * 1.54;
+    box(s, 0.65, ny, 3.64, 1.36, { fill: C.white, border: C.ruleLight, lineWidth: 0.85, chamfer: 'one' });
+    box(s, 0.65, ny, 0.08, 1.36, { fill: i === 0 ? C.obsidian : C.crimson });
+    txt(s, head, 0.90, ny + 0.16, 3.24, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: i === 0 ? C.obsidian : C.crimson });
+    txt(s, body, 0.90, ny + 0.54, 3.24, 0.72, 11.8, { color: C.ink, lineSpacingMultiple: 1.30 });
+  });
+
+  // Right: Authentic monochrome A4 Tychonoff spread (1407x1953 ratio 0.72043 -> 3.92" x 5.44")
+  const cardH = 5.44, cardW = 3.919;
+  s.addImage({ path: R('paper-gallery-p1.png'), x: 4.60, y: 1.14, w: cardW, h: cardH });
+  s.addImage({ path: R('paper-gallery-p2.png'), x: 8.76, y: 1.14, w: cardW, h: cardH });
 
   s.addNotes(
     'SLIDE 07 — 2-PAGE MONOCHROME LATEX PDFs (1:00)\n' +
-    '- For readers who prefer publication-grade prose, both Terra and Astra author formal manuscript JSONs compiled via offline KaTeX Computer Modern into pure monochrome A4 PDFs strictly <= 2 pages (6/6 verified via PyMuPDF).\n' +
-    '- Shown here: Astra’s 2-page Tychonoff paper with derived Lemma 1, continuous Proof, box-topology counterexample Remark, and booktabs Lean alignment table.'
+    '- Both Terra and Astra also author formal manuscripts compiled offline via KaTeX Computer Modern into pure monochrome A4 PDFs strictly <= 2 pages (6/6 verified via PyMuPDF).\n' +
+    '- The left callouts highlight the key parts of the real Tychonoff pages on the right: derived Lemma 1 and continuous proof on Page 1, plus the box-topology counterexample and Lean line-alignment table on Page 2.'
   );
 }
 
