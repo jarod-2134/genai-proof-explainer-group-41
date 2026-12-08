@@ -3,57 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Proof Explanation Studio — Lean 4 to Human Understanding</title>
+  <title>Proof Explanation Studio</title>
+  <link rel="modulepreload" href="/svg_renderer.js" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">⊢</div>
-      <div>
-        <h1>Proof Explanation Studio</h1>
-        <p class="brand-sub">Fixed Lean 4 mathematics · Open AI explanatory worlds</p>
-      </div>
+      <span class="brand-mark" aria-hidden="true">⊢</span>
+      <span class="brand-title">Proof Explanation Studio</span>
+      <span class="brand-tag">Group 41</span>
     </div>
+
     <nav class="mode-nav" role="tablist" aria-label="Workspace modes">
-      <button class="nav-btn active" data-view="explorer" role="tab" aria-selected="true">Studio Explorer</button>
-      <button class="nav-btn" data-view="compare" role="tab" aria-selected="false">Astra vs. Terra</button>
-      <button class="nav-btn" data-view="qwen" role="tab" aria-selected="false">Qwen3.5-0.8B Case</button>
+      <button class="nav-btn active" data-view="explorer" role="tab" aria-selected="true">Explorer</button>
+      <button class="nav-btn" data-view="compare" role="tab" aria-selected="false">Compare</button>
+      <button class="nav-btn" data-view="qwen" role="tab" aria-selected="false">0.8B Baseline</button>
       <button class="nav-btn" data-view="study" role="tab" aria-selected="false">Human Study</button>
     </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnShortcuts" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+    </div>
   </header>
 
-  <section class="proof-bar" id="proofBar" aria-label="Three-tier compact Lean 4 proof ladder"></section>
+  <section class="proof-strip" id="proofBar" aria-label="Three-tier Mathlib4 Lean 4 benchmark ladder"></section>
 
   <main class="workspace">
-    <!-- VIEW 1: STUDIO EXPLORER -->
     <section id="view-explorer" class="view active">
-      <div class="explorer-grid">
+      <div class="explorer-split">
         <aside class="formal-rail" id="formalRail"></aside>
-        <div class="visual-stage" id="visualStage"></div>
+        <div class="artifact-stage">
+          <div id="stageToolbarMount"></div>
+          <div class="paper-canvas" id="paperCanvas">
+            <div class="paper-sheet-host" id="paperSheetHost"></div>
+          </div>
+          <div id="visualStage" hidden></div>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 2: SIDE-BY-SIDE COMPARE -->
     <section id="view-compare" class="view">
-      <div id="compareRoot"></div>
+      <div class="container" id="compareRoot"></div>
     </section>
 
-    <!-- VIEW 3: QWEN FAILURE CASE -->
     <section id="view-qwen" class="view">
-      <div id="qwenRoot"></div>
+      <div class="container" id="qwenRoot"></div>
     </section>
 
-    <!-- VIEW 4: HUMAN STUDY MODE -->
     <section id="view-study" class="view">
-      <div id="studyRoot"></div>
+      <div class="container container-narrow" id="studyRoot"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <span id="footerCorpusMeta">Mathlib4 pinned corpus · deterministic SVG renderer (no generated code execution)</span>
-    <span>Course 4036GENAIY · Leiden University · Research Prototype</span>
+    <span id="footerCorpusMeta">Loading Mathlib4 corpus…</span>
+    <span>4036GENAIY Generative AI · Leiden University · Group 41</span>
   </footer>
+
+  <div class="shortcut-popover" id="shortcutPopover" hidden role="dialog" aria-label="Keyboard shortcuts">
+    <div class="shortcut-head">
+      <strong>Keyboard shortcuts</strong>
+      <button type="button" class="close-btn" id="btnCloseShortcuts" aria-label="Close">×</button>
+    </div>
+    <dl class="shortcut-list">
+      <div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Switch Tier 1 / 2 / 3 proof</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Toggle Terra / Astra (or Paper A / B)</dd></div>
+      <div><dt><kbd>V</kbd></dt><dd>Toggle Formal Paper / Interactive SVG</dd></div>
+      <div><dt><kbd>B</kbd></dt><dd>Toggle Blinded A/B evaluation mode</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step through proof events (SVG view)</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Toggle this shortcuts sheet</dd></div>
+    </dl>
+  </div>
 
   <script type="module" src="/app.js"></script>
 </body>

@@ -1,0 +1,164 @@
+{
+  "group": "Group 41",
+  "members": [
+    "Jarod de Graaf",
+    "Ula\u015f Kira\u00e7",
+    "Kevin Kruijthof",
+    "Can Nuri"
+  ],
+  "course": "4036GENAIY \u2014 Generative AI (Leiden University)",
+  "blindingDesign": {
+    "studentGroup1": [
+      "T1_DeMorgan_Paper_A.pdf",
+      "T2_Preconnected_IVT_Paper_A.pdf",
+      "T3_Tychonoff_Paper_A.pdf"
+    ],
+    "studentGroup2": [
+      "T1_DeMorgan_Paper_B.pdf",
+      "T2_Preconnected_IVT_Paper_B.pdf",
+      "T3_Tychonoff_Paper_B.pdf"
+    ],
+    "studentGroup1Models": [
+      "Terra (medium)",
+      "Astra (xhigh)",
+      "Terra (medium)"
+    ],
+    "studentGroup2Models": [
+      "Astra (xhigh)",
+      "Terra (medium)",
+      "Astra (xhigh)"
+    ],
+    "teacherOddOrder": "Paper A -> Paper B on all 3 tiers",
+    "teacherEvenOrder": "Paper B -> Paper A on all 3 tiers"
+  },
+  "papers": [
+    {
+      "runId": "tier1_compl_union__gpt-6.1-terra-medium",
+      "proofId": "tier1_compl_union",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "blindedLabel": "Paper A",
+      "paperTitle": "De Morgan's Law for the Complement of a Union",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "demo/blinded_pdfs/T1_DeMorgan_Paper_A.pdf",
+      "htmlPath": "demo/blinded_html/tier1_compl_union/paper-a.html",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true,
+      "slotKey": "paper-a",
+      "modelSlug": "gpt-6.1-terra-medium"
+    },
+    {
+      "runId": "tier1_compl_union__gpt-6.2-astra-xhigh",
+      "proofId": "tier1_compl_union",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "blindedLabel": "Paper B",
+      "paperTitle": "The Complement of a Union",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "demo/blinded_pdfs/T1_DeMorgan_Paper_B.pdf",
+      "htmlPath": "demo/blinded_html/tier1_compl_union/paper-b.html",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true,
+      "slotKey": "paper-b",
+      "modelSlug": "gpt-6.2-astra-xhigh"
+    },
+    {
+      "runId": "tier2_ivt_preconnected__gpt-6.2-astra-xhigh",
+      "proofId": "tier2_ivt_preconnected",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "blindedLabel": "Paper A",
+      "paperTitle": "Coincidence of Continuous Maps on a Preconnected Space",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "demo/blinded_pdfs/T2_Preconnected_IVT_Paper_A.pdf",
+      "htmlPath": "demo/blinded_html/tier2_ivt_preconnected/paper-a.html",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true,
+      "slotKey": "paper-a",
+      "modelSlug": "gpt-6.2-astra-xhigh"
+    },
+    {
+      "runId": "tier2_ivt_preconnected__gpt-6.1-terra-medium",
+      "proofId": "tier2_ivt_preconnected",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "blindedLabel": "Paper B",
+      "paperTitle": "An Intermediate Value Theorem from Preconnectedness",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "demo/blinded_pdfs/T2_Preconnected_IVT_Paper_B.pdf",
+      "htmlPath": "demo/blinded_html/tier2_ivt_preconnected/paper-b.html",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true,
+      "slotKey": "paper-b",
+      "modelSlug": "gpt-6.1-terra-medium"
+    },
+    {
+      "runId": "tier3_tychonoff_ultrafilter__gpt-6.1-terra-medium",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "modelId": "gpt-6.1-terra",
+      "reasoningEffort": "medium",
+      "blindedLabel": "Paper A",
+      "paperTitle": "Compactness of Products via Ultrafilters",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "demo/blinded_pdfs/T3_Tychonoff_Paper_A.pdf",
+      "htmlPath": "demo/blinded_html/tier3_tychonoff_ultrafilter/paper-a.html",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true,
+      "slotKey": "paper-a",
+      "modelSlug": "gpt-6.1-terra-medium"
+    },
+    {
+      "runId": "tier3_tychonoff_ultrafilter__gpt-6.2-astra-xhigh",
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "modelId": "gpt-6.2-astra",
+      "reasoningEffort": "xhigh",
+      "blindedLabel": "Paper B",
+      "paperTitle": "Coordinate Limits in the Ultrafilter Proof of Tychonoff\u2019s Theorem",
+      "hasDedicatedManuscript": true,
+      "pdfPath": "demo/blinded_pdfs/T3_Tychonoff_Paper_B.pdf",
+      "htmlPath": "demo/blinded_html/tier3_tychonoff_ultrafilter/paper-b.html",
+      "pageCount": 2,
+      "scaleUsed": 1.0,
+      "withinTwoPageLimit": true,
+      "slotKey": "paper-b",
+      "modelSlug": "gpt-6.2-astra-xhigh"
+    }
+  ],
+  "unblindedCopies": [
+    {
+      "proofId": "tier1_compl_union",
+      "modelSlug": "gpt-6.1-terra-medium",
+      "pdfPath": "demo/unblinded_pdfs/T1_DeMorgan_Terra_medium.pdf"
+    },
+    {
+      "proofId": "tier1_compl_union",
+      "modelSlug": "gpt-6.2-astra-xhigh",
+      "pdfPath": "demo/unblinded_pdfs/T1_DeMorgan_Astra_xhigh.pdf"
+    },
+    {
+      "proofId": "tier2_ivt_preconnected",
+      "modelSlug": "gpt-6.2-astra-xhigh",
+      "pdfPath": "demo/unblinded_pdfs/T2_Preconnected_IVT_Astra_xhigh.pdf"
+    },
+    {
+      "proofId": "tier2_ivt_preconnected",
+      "modelSlug": "gpt-6.1-terra-medium",
+      "pdfPath": "demo/unblinded_pdfs/T2_Preconnected_IVT_Terra_medium.pdf"
+    },
+    {
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "modelSlug": "gpt-6.1-terra-medium",
+      "pdfPath": "demo/unblinded_pdfs/T3_Tychonoff_Terra_medium.pdf"
+    },
+    {
+      "proofId": "tier3_tychonoff_ultrafilter",
+      "modelSlug": "gpt-6.2-astra-xhigh",
+      "pdfPath": "demo/unblinded_pdfs/T3_Tychonoff_Astra_xhigh.pdf"
+    }
+  ]
+}

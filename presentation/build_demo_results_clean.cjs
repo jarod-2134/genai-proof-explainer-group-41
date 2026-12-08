@@ -1,5 +1,5 @@
 /**
- * Clean Presenter-Aid Version of the 10-Slide Demo & Results Deck
+ * Clean 11-slide Demo & Results deck.
  * Saves to proof-explanation-studio-demo-results-clean.pptx (leaving the original deck intact).
  * Removes trivial micro-bubbles, top nav clutter, and tiny status pills while preserving
  * every integrated figure, 3D LLM visual, native chart, zoomed Studio/SVG spotlight, and 2-pp PDF.
@@ -31,7 +31,7 @@ const TOTAL_SLIDES = 11;
 const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
 pptx.title = 'Proof Explanation Studio — Clean Presenter Aid';
-pptx.author = '4036GENAIY Research Project Team';
+pptx.author = 'Group 41';
 pptx.subject = 'Clean Presenter-Aid Edition · Alabaster, Obsidian & Deep Lacquer Crimson';
 pptx.lang = 'en-GB';
 pptx.theme = { headFontFace: 'Bahnschrift', bodyFontFace: 'Segoe UI', lang: 'en-GB' };
@@ -211,6 +211,8 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   txt(s, 'GPT-6.1 Terra (medium)  vs.  GPT-6.2 Astra (xhigh)\n3 Mathlib4 proofs  ·  6 runs  ·  6 two-page PDFs', 0.65, 4.78, 5.05, 0.78, 13.0, {
     color: C.mutedLight, lineSpacingMultiple: 1.42,
   });
+  txt(s, 'Group 41\nJarod de Graaf · Ulaş Kiraç\nKevin Kruijthof · Can Nuri', 0.65, 5.62, 5.05, 0.91, 13,
+    { fontFace: 'Libron', bold: true, color: C.obsidian });
 
   s.addNotes(
     'SLIDE 01 — OPENING (0:35)\n' +
@@ -357,7 +359,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   s.addNotes(
     'SLIDE 02 — HOW THE LLM PIPELINE GROUNDS EVERY TOKEN (1:00)\n' +
     '- Four stages: pinned SHA-256 Mathlib4 tokens enter a Propose-Assess-Revise LLM loop, pass through our deterministic JSON validator gate, and output both declarative SVG and compiled 2-page monochrome LaTeX PDFs.\n' +
-    '- Left shows the actual verbatim Lean 4 declaration and ProofRecord IDs (including the opaque compression flag on compl_sup); right shows Astra’s actual grounded Theorem 1 and Lemma 1 output compiled by our zero-dependency Python Studio (7/7 tests passing).'
+    '- Left shows the verbatim Lean 4 declaration and ProofRecord IDs, including the opaque compression flag on compl_sup. Right shows Astra’s Theorem 1 and Lemma 1 from the compiled paper.'
   );
 }
 
@@ -476,7 +478,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   // Bottom half: Clean Controlled Replacement Pair (huge 18pt typography!)
   ruleH(s, 0.65, 4.42, 12.03, C.darkRule, 1.0);
-  txt(s, 'CONTROLLED REPLACEMENT · ISOLATING REASONING EFFORT', 0.65, 4.66, 10.0, 0.30, 11.5, {
+  txt(s, 'BENCHMARK CONFIGURATIONS', 0.65, 4.66, 10.0, 0.30, 11.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.0,
   });
 
@@ -499,7 +501,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   s.addNotes(
     'SLIDE 04 — WHY QWEN3.5-0.8B FAILS (0:55)\n' +
     '- The course brief suggested testing laptop-scale models like Qwen3.5-0.8B. On Tier 2 IVT, seeing "intermediate value" hijacked attention into memorized textbook bisection instead of Mathlib’s closed-cover proof, and Tier 3 collapsed structurally.\n' +
-    '- We disqualify it qualitatively (zero fabricated numbers) and run a controlled reasoning-effort comparison: GPT-6.1 Terra (medium) vs. GPT-6.2 Astra (xhigh).'
+    '- This is a qualitative baseline. The six-run benchmark compares GPT-6.1 Terra (medium) with GPT-6.2 Astra (xhigh).'
   );
 }
 
@@ -510,8 +512,8 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   const s = addCleanSlide({
     dark: false,
     num: 5,
-    title: 'Reasoning effort unlocks ',
-    accentTitle: 'LLM self-critique (v1 → v2)',
+    title: 'Astra added more ',
+    accentTitle: 'SVG operations after critique',
   });
 
   // Clean readable legend line (replaces tiny 7.6pt footer text!)
@@ -521,7 +523,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   const dials = [
     { y: 1.36, img: R('gauge-gate.png'), val: '3/3', lbl: 'Pass gate 1st try', sub: 'Terra: 2/3 (+1 repair)' },
-    { y: 3.18, img: R('gauge-depth.png'), val: '+92%', lbl: 'Self-critique gain', sub: 'Terra stalls (+10%)' },
+    { y: 3.18, img: R('gauge-depth.png'), val: '+92%', lbl: 'SVG growth', sub: 'Terra: +10%' },
     { y: 5.00, img: R('gauge-coverage.png'), val: '100%', lbl: 'Lean IDs covered', sub: 'Terra: 87.5% Tier 3' },
   ];
   dials.forEach((d) => {
@@ -587,7 +589,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   s.addNotes(
     'SLIDE 05 — QUANTITATIVE BENCHMARK RESULTS (1:15)\n' +
-    '- Both models start around 11-16 SVG elements in Draft v1, but only extra-high reasoning genuinely uses the self-critique pass: Astra doubles diagram depth (+92%, 11->24, 12->25, 16->26) while Terra stalls (+10%).\n' +
+    '- Initial drafts used 11–16 SVG operations. Counts rose by 92% for Astra (11 to 24, 12 to 25, 16 to 26) and 10% for Terra. Model family and effort both vary, and more operations do not establish better explanations.\n' +
     '- Right chart shows Astra also produces more explicit Lean-to-visual links (8.0 vs 6.0), mathematical claims (7.7 vs 5.7), walkthrough steps, and what-if probes.'
   );
 }
@@ -601,7 +603,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     bgImage: R('three-llm_dark_grid.jpg'),
     dark: true,
     num: 6,
-    title: 'Medium vs. xhigh reasoning: ',
+    title: 'Terra vs. Astra: ',
     accentTitle: 'Tier 3 output diff',
   });
 
@@ -755,7 +757,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   // Left bottom: 2 BIG readable callout cards explaining what's inside the two real pages!
   const pdfNotes = [
     ['Page 1 · Derived Proof', 'States Theorem 1, proves projection Lemma 1, and closes Tychonoff with □.'],
-    ['Page 2 · Rigor & Source', 'Adds box-topology counterexample Remark + verbatim Lean line table (L1165–1171).'],
+    ['Page 2 · Rigor & Source', 'Box-topology counterexample and Lean source listing (lines 1163–1171).'],
   ];
   pdfNotes.forEach(([head, body], i) => {
     const ny = 3.78 + i * 1.54;
@@ -852,7 +854,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     dark: false,
     num: 9,
     title: 'First pilot (n = 5): ',
-    accentTitle: 'reading all 6 PDFs in a row failed',
+    accentTitle: 'six PDFs in one sitting was impractical',
   });
 
   // Top visual strip: n = 5 anchor + 6 sequential PDF chain visibly escalating into overload
@@ -864,19 +866,19 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
   });
 
-  txt(s, 'Every reader got all 6 two-page PDFs sequentially (12 dense pages straight):', 3.10, 1.34, 9.30, 0.34, 13.5, {
+  txt(s, 'Every reader worked through all six two-page PDFs in one sitting.', 3.10, 1.34, 9.30, 0.34, 13.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
   });
 
   const seq = [
-    ['1', 'T1 · PDF A', C.alabaster, C.obsidian, C.ruleLight],
-    ['2', 'T1 · PDF B', C.alabaster, C.obsidian, C.ruleLight],
-    ['3', 'T2 · PDF A', C.stone, C.obsidian, C.obsidian],
-    ['4', 'T2 · PDF B', C.stone, C.obsidian, C.obsidian],
-    ['5', 'T3 · PDF A', C.crimsonDark, C.white, C.crimsonDark],
-    ['6', 'T3 · PDF B', C.crimson, C.white, C.crimson],
+    ['PDF 1', C.alabaster, C.obsidian, C.ruleLight],
+    ['PDF 2', C.alabaster, C.obsidian, C.ruleLight],
+    ['PDF 3', C.stone, C.obsidian, C.obsidian],
+    ['PDF 4', C.stone, C.obsidian, C.obsidian],
+    ['PDF 5', C.crimsonDark, C.white, C.crimsonDark],
+    ['PDF 6', C.crimson, C.white, C.crimson],
   ];
-  seq.forEach(([idx, lbl, fill, fg, bdr], i) => {
+  seq.forEach(([lbl, fill, fg, bdr], i) => {
     const sx = 3.10 + i * 1.58;
     box(s, sx, 1.84, 1.36, 0.68, { fill, border: bdr, lineWidth: 0.9 });
     txt(s, lbl, sx, 1.84, 1.36, 0.68, 11.2, {
@@ -887,9 +889,9 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   // Middle: 3 crystal-clear reasons why sequential all-6 reading proved unfeasible
   const problems = [
-    ['01 · Severe Reading Fatigue', '12 pages of formal proofs in one sitting exhausted readers long before Tier 3 Tychonoff.', C.obsidian],
-    ['02 · Carry-Over Learning', 'Seeing both PDFs for the same theorem leaked the core proof trick from Paper 1 into Paper 2.', C.crimson],
-    ['03 · Order & Anchoring Bias', 'Fixed sequential reading anchored judgments on whichever model appeared first per theorem.', C.obsidian],
+    ['Reading load', 'Twelve pages of formal proofs in one sitting were impractical for this pilot.', C.obsidian],
+    ['Carry-over risk', 'The first explanation can teach readers the key step before they read the second.', C.crimson],
+    ['Order effects', 'The first explanation can anchor comparisons. Fatigue may affect later papers.', C.obsidian],
   ];
   problems.forEach(([head, body, barCol], i) => {
     const px = 0.65 + i * 4.10;
@@ -918,7 +920,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   s.addNotes(
     'SLIDE 09 — FIRST PILOT (n = 5): WHY SEQUENTIAL 6-PDF READING FAILED (0:55)\n' +
     '- Before locking our evaluation design, we ran an initial pilot with 5 participants where everyone read all 6 PDFs sequentially (1 of each in a row = 12 pages of dense formal proofs).\n' +
-    '- In practice this was not feasible: reading fatigue hit hard before Tier 3, reading two explanations of the same theorem caused carry-over learning from Paper 1 into Paper 2, and sequential ordering anchored judgments.\n' +
+    '- The format proved impractical. Repeated theorems and a long session also create risks of carry-over, anchoring and fatigue.\n' +
     '- That pilot failure directly led us to redesign our methodology on the next slide.'
   );
 }
@@ -1009,15 +1011,15 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   });
 
   ruleH(s, rX + 0.23, pY + 1.88, 5.38, C.darkRule, 0.75);
-  txt(s, 'Flip AB / BA order per pair to cancel anchoring.\nAudit error count vs. Lean 4 + blinded preference.', rX + 0.23, pY + 2.02, 5.38, 0.72, 12.0, {
+  txt(s, 'Reverse the model order across reviewers.\nRate faithfulness to Lean 4 and record preference.', rX + 0.23, pY + 2.02, 5.38, 0.72, 12.0, {
     color: C.silverDark, lineSpacingMultiple: 1.34,
   });
 
   // Bottom 3 clean, readable small-N controls
   const controls = [
-    ['01 · Counterbalanced Order', 'Rotate tier order & AB / BA pairs so fatigue never hits one model.'],
-    ['02 · Within-Subject Pairing', 'Astra − Terra deltas per reader cancel skill variance at small N.'],
-    ['03 · Honest Small-N Stats', 'Report exact n, win/tie/loss & margin notes — no fake p-values.'],
+    ['Reading order', 'Rotate proof order and alternate which model appears first.'],
+    ['Per-theorem scores', 'Compare student scores by theorem. Pair the teachers’ ratings within each theorem.'],
+    ['Small sample', 'Report sample sizes, scores and reviewer notes.'],
   ];
   controls.forEach(([head, body], i) => {
     const cx = 0.65 + i * 4.14;
@@ -1029,11 +1031,11 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   s.addNotes(
     'SLIDE 10 — REDESIGNED HUMAN EVALUATION PLAN FOR THE 6 PDFs (1:15)\n' +
-    '- Directly fixes every issue observed in our n = 5 sequential pilot.\n' +
+    '- The student track reduces reading load and removes repeat exposure to the same theorem.\n' +
     '- First, blind all 6 monochrome PDFs by stripping model and effort headers into Paper A / Paper B.\n' +
     '- Students now read only 3 of the 6 PDFs (one per proof, cross-over T-A-T vs A-T-A) so session time stays ~20 minutes and reading one version never leaks the trick into the other, scored blindly on a 0-6 rubric separate from confidence.\n' +
-    '- Teachers already know these proofs, so they read all 6 PDFs in 3 blinded pairs with AB/BA order flipping to cancel anchoring, auditing directly against verbatim Lean 4.\n' +
-    '- We report within-subject paired deltas, exact n, win/tie/loss counts, and qualitative margin notes — zero fabricated scores.'
+    '- Teachers read three blinded pairs, reverse A/B order across reviewers, and rate faithfulness against the Lean source.\n' +
+    '- Compare student scores within each theorem across assignments. Compare teacher scores within reviewers and theorems. Report sample sizes and qualitative notes.'
   );
 }
 
@@ -1095,7 +1097,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   // Clean integrity closing strip
   box(s, 0.65, 5.76, 12.03, 0.68, { fill: C.crimsonDark, chamfer: 'one' });
   box(s, 0.65, 5.76, 0.09, 0.68, { fill: C.crimsonBright });
-  txt(s, 'Verbatim Mathlib4 c2eaf80   ·   Measured summary.json   ·   6 verified PDFs   ·   7/7 tests passing', 0.96, 5.88, 11.44, 0.44, 12.2, {
+  txt(s, 'Mathlib4 c2eaf80   ·   Run data in summary.json   ·   6 two-page manuscripts', 0.96, 5.88, 11.44, 0.44, 12.2, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, valign: 'mid', charSpacing: 0.3,
   });
 
@@ -1106,7 +1108,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-const outPath = path.join(__dirname, 'proof-explanation-studio-demo-results-clean.pptx');
+const outPath = path.resolve(process.argv[2] || path.join(__dirname, 'proof-explanation-studio-demo-results-clean.pptx'));
 pptx.writeFile({ fileName: outPath }).then(() => {
   console.log('Wrote 11-slide CLEAN presenter-aid deck:', outPath);
 });

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Compactness of Products via Ultrafilters</title>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css"/>
+<style>
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "CMUSerif";
+  src: url("/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+}
+@page {
+  size: A4 portrait;
+  margin: 13.5mm 16.5mm 13.5mm 16.5mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "CMUSerif", "Cambria", "Times New Roman", Georgia, serif;
+    font-size: 8pt;
+    color: #333333;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: "CMUSerif", "Cambria", "Times New Roman", Georgia, serif;
+  font-size: 9.6pt;
+  line-height: 1.38;
+  text-rendering: optimizeLegibility;
+}
+.manuscript {
+  max-width: 177mm;
+  margin: 0 auto;
+}
+@media screen {
+  body { padding: clamp(12px, 4vw, 36px); }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  .running-head { flex-wrap: wrap; gap: 4px; }
+}
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.4pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #444444;
+  border-bottom: 0.5pt solid #222222;
+  padding-bottom: 2.5pt;
+  margin-bottom: 10pt;
+}
+header.title-block {
+  text-align: center;
+  margin-bottom: 9pt;
+}
+header.title-block h1 {
+  margin: 0 0 4pt;
+  font-size: 14.6pt;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #000000;
+}
+.author-line {
+  font-size: 8.8pt;
+  color: #222222;
+  margin: 0 0 2pt;
+}
+.date-line {
+  font-size: 8.1pt;
+  color: #444444;
+  font-style: italic;
+  margin: 0;
+}
+.abstract {
+  margin: 7pt 12mm 9pt;
+  font-size: 8.64pt;
+  line-height: 1.34;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 8.4pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 3pt;
+}
+h2 {
+  margin: 9pt 0 4pt;
+  font-size: 10.6pt;
+  font-weight: 700;
+  color: #000000;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 4.5pt;
+  text-align: justify;
+  hyphens: auto;
+}
+.academic-sec p + p,
+.proof-block p:not(.first-para) {
+  text-indent: 1.4em;
+}
+.theorem-env {
+  margin: 6pt 0 5pt;
+  text-align: justify;
+  hyphens: auto;
+  break-inside: avoid;
+}
+.thm-head {
+  font-weight: 700;
+  font-style: normal;
+  color: #000000;
+}
+.thm-attr {
+  font-weight: 400;
+  font-style: normal;
+}
+.thm-body {
+  font-style: italic;
+}
+.thm-body .katex {
+  padding: 0 0.08em;
+}
+.display-math {
+  margin: 4pt 0 5pt;
+  text-align: center;
+  font-style: normal;
+}
+.proof-block {
+  margin: 5pt 0 7pt;
+}
+.lemma-proof {
+  margin: 0 0 6pt;
+  text-align: justify;
+  hyphens: auto;
+  font-size: 9.12pt;
+}
+.proof-head {
+  font-style: italic;
+  font-weight: 400;
+  color: #000000;
+}
+.qed-mark {
+  float: right;
+  font-size: 9.5pt;
+  line-height: 1.2;
+  margin-left: 8pt;
+}
+.qed-inline {
+  float: right;
+  font-size: 8.8pt;
+  margin-left: 6pt;
+}
+.remark-env {
+  margin: 4pt 0 5pt;
+  text-align: justify;
+  hyphens: auto;
+}
+.remark-head {
+  font-style: italic;
+  font-weight: 700;
+}
+.lean-appendix {
+  margin-top: 7pt;
+  break-inside: avoid;
+}
+.lean-caption {
+  font-size: 8.2pt;
+  font-weight: 700;
+  margin-bottom: 2.5pt;
+}
+pre.lean-listing {
+  margin: 0 0 5pt;
+  padding: 4.5pt 6pt;
+  border-top: 0.8pt solid #111111;
+  border-bottom: 0.8pt solid #111111;
+  background: #FFFFFF;
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: 7.3pt;
+  line-height: 1.36;
+  white-space: normal;
+}
+.lean-row {
+  display: grid;
+  grid-template-columns: 24pt 1fr;
+  column-gap: 7pt;
+  align-items: baseline;
+}
+.lean-ln {
+  text-align: right;
+  color: #666666;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  border-right: 0.4pt solid #CCCCCC;
+  padding-right: 5pt;
+}
+.lean-txt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.7pt;
+  line-height: 1.28;
+  border-top: 0.8pt solid #111111;
+  border-bottom: 0.8pt solid #111111;
+  margin-bottom: 6pt;
+}
+table.booktabs thead th {
+  text-align: left;
+  font-weight: 700;
+  padding: 2.5pt 4pt;
+  border-bottom: 0.45pt solid #222222;
+}
+table.booktabs tbody td {
+  padding: 2.2pt 4pt;
+  vertical-align: top;
+}
+.col-lines {
+  width: 11%;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.col-tactic {
+  width: 34%;
+}
+code {
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: 7.3pt;
+}
+.refs-list {
+  list-style: none;
+  margin: 2pt 0 6pt;
+  padding: 0;
+  font-size: 7.8pt;
+  line-height: 1.3;
+}
+.refs-list li {
+  display: grid;
+  grid-template-columns: 18pt 1fr;
+  margin-bottom: 2.2pt;
+  align-items: baseline;
+}
+.ref-num {
+  font-variant-numeric: tabular-nums;
+}
+.footnote-rule {
+  border: none;
+  border-top: 0.45pt solid #444444;
+  width: 38%;
+  margin: 6pt 0 3pt;
+}
+.footnote {
+  font-size: 7.1pt;
+  color: #333333;
+  line-height: 1.28;
+  text-align: justify;
+}
+.katex {
+  font-size: 1.0em;
+}
+.katex-display {
+  margin: 0.4em 0 !important;
+}
+</style>
+</head>
+<body>
+<article class="manuscript">
+  <div class="running-head">
+    <span>Products and Ultrafilters</span>
+    <span>Paper A · Tier 3 (General Topology)</span>
+  </div>
+
+  <header class="title-block">
+    <h1>Compactness of Products via Ultrafilters</h1>
+    <p class="author-line">Blinded Evaluation Manuscript — Paper A · Formal Exposition from Lean 4</p>
+    <p class="date-line">Source: <code>Mathlib/Topology/Compactness/Compact.lean</code> (lines 1163–1171, 9 lines) · Axioms: <code>propext, Classical.choice, Quot.sound</code></p>
+  </header>
+
+  <section class="abstract">
+    <div class="abstract-title">Abstract</div>
+    <p style="margin:0;">We give an ultrafilter proof that an arbitrary product of compact subsets is compact in the product topology. Coordinate projections carry a product ultrafilter to ultrafilters containing the corresponding factors. Compactness supplies coordinate limits, which choice assembles into a product limit. The argument makes explicit the filter identities used in the Mathlib4 proof.</p>
+  </section>
+
+  <section class="academic-sec"><h2>1. Introduction and Filter Preliminaries</h2><p>A filter on a set $X$ is a nonempty family of subsets closed under finite intersections and supersets, and not containing the empty set. An ultrafilter is a maximal proper filter; equivalently, for every $A\subseteq X$, it contains either $A$ or $X\setminus A$. We write $\mathcal F\leq\mathcal G$ when every member of $\mathcal G$ belongs to $\mathcal F$. Thus $\mathcal F\leq\mathcal N(x)$ expresses convergence to $x$, where $\mathcal N(x)$ is the neighbourhood filter.</p><p>A subset $K$ of a topological space is compact if and only if every ultrafilter containing $K$ converges to a point of $K$. This is the form of compactness used below. On a product $\prod_i X_i$, the product topology is generated by the coordinate projections $\pi_i$; its neighbourhood filter at $x$ is the infimum of the inverse-image neighbourhood filters of the points $x_i$.</p></section>
+
+  <section class="main-result">
+    <h2>2. Main Result and Proof</h2>
+    <div class="theorem-env">
+      <span class="thm-head">Theorem 1 <span class="thm-attr">(Tychonoff&#x27;s Theorem; Mathlib4, isCompact_pi_infinite)</span>.</span>
+      <span class="thm-body">Let $(X_i)_{i\in I}$ be an arbitrary family of topological spaces and let $s_i\subseteq X_i$ be compact for each $i$. Endow $\prod_{i\in I}X_i$ with the product topology. Then the product of the sets $s_i$ is compact.</span>
+      <div class="display-math">$$(\forall i\in I, \ s_i\text{ is compact})\Longrightarrow \prod_{i\in I}s_i\text{ is compact}.$$</div>
+    </div>
+    <div class="theorem-env"><span class="thm-head">Lemma 1 <span class="thm-attr">(Pushforward of an Ultrafilter and Product Convergence)</span>.</span> <span class="thm-body">For an ultrafilter $\mathcal U$ on $\prod_iX_i$, each pushforward $(\pi_i)_*\mathcal U$ is an ultrafilter on $X_i$. Moreover, $\mathcal U$ converges to $x$ in the product topology if and only if $(\pi_i)_*\mathcal U$ converges to $x_i$ for every $i$.</span></div><div class="lemma-proof"><span class="proof-head">Proof.</span> For a map $p:X\to Y$, define $p_*\mathcal U$ by $B\in p_*\mathcal U$ exactly when $p^{-1}(B)\in\mathcal U$. Inverse images preserve intersections, complements and the whole set, so this is a proper filter deciding every subset of $Y$; it is therefore an ultrafilter. For convergence, a product neighbourhood contains a finite intersection of inverse images of coordinate neighbourhoods. The filter axioms give convergence from coordinate convergence, while the converse follows from continuity of each projection.<span class="qed-inline">&#x25A1;</span></div>
+    <div class="proof-block">
+      <p class="first-para"><span class="proof-head">Proof.</span> The initial simplification in the formal proof translates the assertion into a statement about ultrafilters and their coordinate limits. The identity <code>isCompact_iff_ultrafilter_le_nhds</code> replaces compactness by the ultrafilter criterion. The identity <code>nhds_pi</code> expresses a product neighbourhood filter as an infimum of pulled-back coordinate neighbourhood filters; <code>le_pi</code> reduces the comparison with that infimum to one comparison per coordinate. Finally, <code>le_principal_iff</code> identifies a comparison with a principal filter with membership of its generating set. In particular, containment of the product set in the ultrafilter becomes the hypothesis needed below.</p><p class="">Put $P=\prod_i s_i$, and let $\mathcal U$ be an arbitrary ultrafilter on $\prod_i X_i$ such that $P\in\mathcal U$. Fix $i$ and set $\mathcal U_i=(\pi_i)_*\mathcal U$. By Lemma 1 this is an ultrafilter. Since $P\subseteq\pi_i^{-1}(s_i)$, upward closure gives $\pi_i^{-1}(s_i)\in\mathcal U$. By the definition of pushforward, $s_i\in\mathcal U_i$. These two steps are expressed by <code>mem_of_superset</code> and <code>mem_map</code> in the proof.</p><p class="">Compactness of $s_i$ now yields a point $x_i\in s_i$ such that $\mathcal U_i\leq\mathcal N(x_i)$. Equivalently, $\pi_i$ tends to $x_i$ along $\mathcal U$. This conclusion holds separately for every $i$. By the Axiom of Choice, we select these witnesses simultaneously, obtaining a dependent function $x$ with $$\forall i\in I,\qquad x_i\in s_i\quad\text{and}\quad (\pi_i)_*\mathcal U\leq\mathcal N(x_i).$$ The formal <code>choose</code> step produces precisely this function and its coordinatewise properties.</p><p class="">The first property states that $x\in P$. The second, by Lemma 1, implies $\mathcal U\leq\mathcal N(x)$ in the product topology. Thus every ultrafilter containing $P$ converges to a point of $P$, and the ultrafilter criterion proves that $P$ is compact. This also covers an empty index set or empty factors: the argument applies whenever the stipulated ultrafilter exists.<span class="qed-mark" aria-label="Q.E.D.">&#x25A1;</span></p>
+    </div>
+  </section>
+
+  <section class="remarks-sec">
+    <h2>3. Remarks on Hypotheses and Scope</h2>
+    <p class="remark-env"><span class="remark-head">Remark 1 (Ultrafilters and Choice).</span> The pushforward of a proper filter is proper, but an arbitrary filter need not decide every subset; coordinate compactness in the stated form therefore requires an ultrafilter. The complement argument proves that maximality is preserved by pushforward, even for a non-surjective map. Choice is used explicitly to select all coordinate limits in the <code>choose</code> step. The ultrafilter compactness criterion also uses an ultrafilter existence principle when derived from open-cover compactness; these are distinct uses of choice in the overall argument.</p><p class="remark-env"><span class="remark-head">Remark 2 (Failure in the Box Topology).</span> In the box topology, products of neighbourhoods may restrict every coordinate at once. Coordinatewise convergence controls only finitely many restrictions simultaneously and therefore need not imply convergence in the box topology. For example, on $\{0,1\}^{\mathbb N}$ with discrete factors, an ultrafilter containing all sets of sequences that vanish on a given finite set and also the complement of the zero sequence converges coordinatewise to zero but not in the box topology, where the singleton zero sequence is open.</p>
+  </section>
+
+  <section class="lean-appendix">
+    <h2>4. Formal Lean 4 Source and Alignment</h2>
+    <div class="lean-caption">Listing 1. Verbatim Lean 4 formalization (isCompact_pi_infinite, Mathlib4 commit <code>c2eaf807</code>).</div>
+    <pre class="lean-listing"><span class="lean-row"><span class="lean-ln">1163</span><span class="lean-txt">theorem isCompact_pi_infinite {s : ∀ i, Set (X i)} :</span></span>
+<span class="lean-row"><span class="lean-ln">1164</span><span class="lean-txt">    (∀ i, IsCompact (s i)) → IsCompact { x : ∀ i, X i | ∀ i, x i ∈ s i } := by</span></span>
+<span class="lean-row"><span class="lean-ln">1165</span><span class="lean-txt">  simp only [isCompact_iff_ultrafilter_le_nhds, nhds_pi, le_pi, le_principal_iff]</span></span>
+<span class="lean-row"><span class="lean-ln">1166</span><span class="lean-txt">  intro h f hfs</span></span>
+<span class="lean-row"><span class="lean-ln">1167</span><span class="lean-txt">  have : ∀ i : ι, ∃ x, x ∈ s i ∧ Tendsto (Function.eval i) f (𝓝 x) := by</span></span>
+<span class="lean-row"><span class="lean-ln">1168</span><span class="lean-txt">    refine fun i =&gt; h i (f.map _) (mem_map.2 ?_)</span></span>
+<span class="lean-row"><span class="lean-ln">1169</span><span class="lean-txt">    exact mem_of_superset hfs fun x hx =&gt; hx i</span></span>
+<span class="lean-row"><span class="lean-ln">1170</span><span class="lean-txt">  choose x hx using this</span></span>
+<span class="lean-row"><span class="lean-ln">1171</span><span class="lean-txt">  exact ⟨x, fun i =&gt; (hx i).left, fun i =&gt; (hx i).right⟩</span></span></pre>
+    <table class="booktabs">
+      <thead>
+        <tr><th>Lines</th><th>Lean 4 Tactic / Term</th><th>Correspondence in the Exposition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-lines">L1165</td><td class="col-tactic"><code>simp only [isCompact_iff_ultrafilter_le_nhds, nhds_pi, le_pi, le_principal_iff]</code></td><td>The compactness and product-convergence criteria reduce the theorem to coordinatewise ultrafilter limits.</td></tr><tr><td class="col-lines">L1166-1169</td><td class="col-tactic"><code>intro h f hfs; refine fun i =&gt; h i (f.map _) (mem_map.2 _); exact mem_of_superset hfs fun x hx =&gt; hx i</code></td><td>Each coordinate pushforward contains its compact factor and hence has a limit in that factor.</td></tr><tr><td class="col-lines">L1170-1171</td><td class="col-tactic"><code>choose x hx using this</code></td><td>Choice assembles the coordinate witnesses, whose membership and convergence establish the result.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="refs-sec">
+    <h2>References</h2>
+    <ul class="refs-list"><li><span class="ref-num">[1]</span> N. Bourbaki, General Topology, Chapters 1-4, Springer, 1989.</li><li><span class="ref-num">[2]</span> J. R. Munkres, Topology, 2nd ed., Prentice Hall, 2000.</li><li><span class="ref-num">[3]</span> The mathlib Community, Mathlib4, Mathlib/Topology/Compactness/Compact.lean, commit c2eaf807294d861704d89fbb9b72dba704741f0a.</li></ul>
+  </section>
+
+  <hr class="footnote-rule"/>
+  <footer class="footnote">
+    Compiled by Proof Explanation Studio (4036GENAIY Group 41 · immutable source hash <code>sha256:3ad48ebb34c132f…</code>). Formal correctness of the underlying theorem rests on the pinned Mathlib4 source; this anonymized natural-language exposition (Paper A) is prepared for blinded mathematical review and comprehension evaluation.
+  </footer>
+</article>
+
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/auto-render.min.js"></script>
+<script>
+if (typeof renderMathInElement === "function") {
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "\\[", right: "\\]", display: true }
+    ],
+    throwOnError: false,
+    strict: false
+  });
+}
+</script>
+</body>
+</html>
