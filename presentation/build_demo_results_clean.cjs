@@ -26,7 +26,7 @@ const aggAstra = summary.byModel['gpt-6.2-astra (xhigh)'];
 
 const RENDER_DIR = path.join(__dirname, 'assets', 'rendered');
 const R = (file) => path.join(RENDER_DIR, file);
-const TOTAL_SLIDES = 10;
+const TOTAL_SLIDES = 11;
 
 const pptx = new pptxgen();
 pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
@@ -843,37 +843,119 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 }
 
 // =========================================================================
-// SLIDE 09 — HUMAN EVALUATION PLAN (Clean, big-font visual design — zero micro-bubbles!)
+// SLIDE 09 — NEW: FIRST PILOT (n = 5) — WHY SEQUENTIAL 6-PDF READING FAILED
+// Light Alabaster visual breakdown directly motivating the Slide 10 methodology pivot!
+// (Zero fabricated numeric scores — purely honest pilot feasibility findings.)
 // =========================================================================
 {
   const s = addCleanSlide({
     dark: false,
     num: 9,
-    title: 'Human evaluation plan: ',
+    title: 'First pilot (n = 5): ',
+    accentTitle: 'reading all 6 PDFs in a row failed',
+  });
+
+  // Top visual strip: n = 5 anchor + 6 sequential PDF chain visibly escalating into overload
+  box(s, 0.65, 1.18, 12.03, 1.56, { fill: C.white, border: C.ruleLight, lineWidth: 0.9 });
+  box(s, 0.65, 1.18, 0.10, 1.56, { fill: C.crimson });
+
+  txt(s, 'n = 5', 0.94, 1.32, 2.00, 0.80, 44, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
+  txt(s, 'Initial pilot setup', 0.94, 2.18, 2.20, 0.34, 12.5, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
+  });
+
+  txt(s, 'Every reader got all 6 two-page PDFs sequentially (12 dense pages straight):', 3.10, 1.34, 9.30, 0.34, 13.5, {
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
+  });
+
+  const seq = [
+    ['1', 'T1 · PDF A', C.alabaster, C.obsidian, C.ruleLight],
+    ['2', 'T1 · PDF B', C.alabaster, C.obsidian, C.ruleLight],
+    ['3', 'T2 · PDF A', C.stone, C.obsidian, C.obsidian],
+    ['4', 'T2 · PDF B', C.stone, C.obsidian, C.obsidian],
+    ['5', 'T3 · PDF A', C.crimsonDark, C.white, C.crimsonDark],
+    ['6', 'T3 · PDF B', C.crimson, C.white, C.crimson],
+  ];
+  seq.forEach(([idx, lbl, fill, fg, bdr], i) => {
+    const sx = 3.10 + i * 1.58;
+    box(s, sx, 1.84, 1.36, 0.68, { fill, border: bdr, lineWidth: 0.9 });
+    txt(s, lbl, sx, 1.84, 1.36, 0.68, 11.2, {
+      fontFace: 'Consolas', bold: true, color: fg, align: 'center', valign: 'mid',
+    });
+    if (i < 5) arrowH(s, sx + 1.38, 2.18, sx + 1.56, i >= 3 ? C.crimson : C.mutedLight, 1.3);
+  });
+
+  // Middle: 3 crystal-clear reasons why sequential all-6 reading proved unfeasible
+  const problems = [
+    ['01 · Severe Reading Fatigue', '12 pages of formal proofs in one sitting exhausted readers long before Tier 3 Tychonoff.', C.obsidian],
+    ['02 · Carry-Over Learning', 'Seeing both PDFs for the same theorem leaked the core proof trick from Paper 1 into Paper 2.', C.crimson],
+    ['03 · Order & Anchoring Bias', 'Fixed sequential reading anchored judgments on whichever model appeared first per theorem.', C.obsidian],
+  ];
+  problems.forEach(([head, body, barCol], i) => {
+    const px = 0.65 + i * 4.10;
+    const pw = 3.83;
+    box(s, px, 3.04, pw, 2.26, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
+    box(s, px, 3.04, pw, 0.07, { fill: barCol });
+    txt(s, head, px + 0.22, 3.28, pw - 0.44, 0.38, 15.0, {
+      fontFace: 'Bahnschrift', bold: true, color: barCol === C.crimson ? C.crimson : C.obsidian,
+    });
+    txt(s, body, px + 0.22, 3.80, pw - 0.44, 1.28, 12.8, {
+      color: C.ink, lineSpacingMultiple: 1.38,
+    });
+  });
+
+  // Bottom pivot callout bridging directly into Slide 10's redesigned methodology
+  box(s, 0.65, 5.62, 12.03, 0.94, { fill: C.obsidian, chamfer: 'one' });
+  box(s, 0.65, 5.62, 0.11, 0.94, { fill: C.crimsonBright });
+  s.addText(
+    [
+      { text: 'Protocol pivot  →  ', options: { fontFace: 'Bahnschrift', fontSize: 15.5, bold: true, color: C.crimsonSoft } },
+      { text: 'Split Students (3 of 6 PDFs, cross-over) & Teachers (3 flipped AB / BA pairs)', options: { fontFace: 'Bahnschrift', fontSize: 15.5, bold: true, color: C.white } },
+    ],
+    { x: 0.98, y: 5.78, w: 11.46, h: 0.62, margin: 0, valign: 'mid' }
+  );
+
+  s.addNotes(
+    'SLIDE 09 — FIRST PILOT (n = 5): WHY SEQUENTIAL 6-PDF READING FAILED (0:55)\n' +
+    '- Before locking our evaluation design, we ran an initial pilot with 5 participants where everyone read all 6 PDFs sequentially (1 of each in a row = 12 pages of dense formal proofs).\n' +
+    '- In practice this was not feasible: reading fatigue hit hard before Tier 3, reading two explanations of the same theorem caused carry-over learning from Paper 1 into Paper 2, and sequential ordering anchored judgments.\n' +
+    '- That pilot failure directly led us to redesign our methodology on the next slide.'
+  );
+}
+
+// =========================================================================
+// SLIDE 10 — REDESIGNED HUMAN EVALUATION PLAN (Dark Obsidian — clean L/D alternation!)
+// =========================================================================
+{
+  const s = addCleanSlide({
+    bgImage: R('three-llm_dark_grid.jpg'),
+    dark: true,
+    num: 10,
+    title: 'Redesigned evaluation: ',
     accentTitle: 'testing the 6 PDFs at small N',
   });
 
-  // Clean top blinding bar (14pt readable — zero tiny A|B mini-cards!)
-  box(s, 0.65, 1.16, 12.03, 0.68, { fill: C.white, border: C.ruleLight, lineWidth: 0.85, chamfer: 'one' });
-  box(s, 0.65, 1.16, 0.09, 0.68, { fill: C.crimson });
+  // Clean top blinding banner
+  box(s, 0.65, 1.16, 12.03, 0.68, { fill: C.darkSurface, border: C.crimsonBright, lineWidth: 0.95, chamfer: 'one' });
+  box(s, 0.65, 1.16, 0.09, 0.68, { fill: C.crimsonBright });
   s.addText(
     [
-      { text: 'All 6 monochrome PDFs blinded as Paper A / Paper B  ', options: { fontFace: 'Bahnschrift', fontSize: 14.5, bold: true, color: C.obsidian } },
-      { text: '— model & effort headers stripped', options: { fontFace: 'Segoe UI', fontSize: 13.0, color: C.crimson } },
+      { text: 'All 6 monochrome PDFs blinded as Paper A / Paper B  ', options: { fontFace: 'Bahnschrift', fontSize: 14.5, bold: true, color: C.white } },
+      { text: '— model & effort headers stripped', options: { fontFace: 'Segoe UI', fontSize: 13.0, color: C.crimsonSoft } },
     ],
     { x: 0.92, y: 1.24, w: 11.50, h: 0.52, margin: 0, valign: 'mid' }
   );
 
-  // Middle two clean track cards (BIG 15.5pt headings + 11.5pt clear visual routing + 12pt bullets!)
+  // Middle two clean track cards
   const pY = 2.04, pH = 2.92, pW = 5.84;
 
   // Track A — Students
-  box(s, 0.65, pY, pW, pH, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
-  box(s, 0.65, pY, pW, 0.07, { fill: C.obsidian });
+  box(s, 0.65, pY, pW, pH, { fill: C.darkSurface, border: C.darkRule, lineWidth: 0.9 });
+  box(s, 0.65, pY, pW, 0.07, { fill: C.white });
 
-  txt(s, 'Students', 0.88, pY + 0.18, 2.20, 0.36, 16.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
+  txt(s, 'Students', 0.88, pY + 0.18, 2.20, 0.36, 16.5, { fontFace: 'Bahnschrift', bold: true, color: C.white });
   txt(s, '3 of 6 PDFs  ·  ~20 min', 3.24, pY + 0.24, 3.04, 0.28, 11.5, {
-    fontFace: 'Consolas', color: C.mutedLight, align: 'right',
+    fontFace: 'Consolas', color: C.silverDark, align: 'right',
   });
 
   const stuRows = [
@@ -882,31 +964,31 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   ];
   stuRows.forEach(([grp, seq], r) => {
     const ry = pY + 0.74 + r * 0.52;
-    txt(s, grp, 0.88, ry, 0.78, 0.38, 11.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid' });
+    txt(s, grp, 0.88, ry, 0.78, 0.38, 11.5, { fontFace: 'Bahnschrift', bold: true, color: C.silverDark, valign: 'mid' });
     seq.forEach((cell, c) => {
       const isA = cell.includes('Astra');
       const cx = 1.72 + c * 1.56;
-      box(s, cx, ry, 1.38, 0.38, { fill: isA ? C.crimson : C.alabaster, border: isA ? C.crimson : C.ruleLight, lineWidth: 0.8 });
+      box(s, cx, ry, 1.38, 0.38, { fill: isA ? C.crimson : C.obsidian, border: isA ? C.crimsonBright : C.silverDark, lineWidth: 0.85 });
       txt(s, cell, cx, ry, 1.38, 0.38, 10.5, {
-        fontFace: 'Consolas', bold: true, color: isA ? C.white : C.obsidian, align: 'center', valign: 'mid',
+        fontFace: 'Consolas', bold: true, color: C.white, align: 'center', valign: 'mid',
       });
-      if (c < 2) arrowH(s, cx + 1.40, ry + 0.19, cx + 1.54, C.mutedLight, 1.1);
+      if (c < 2) arrowH(s, cx + 1.40, ry + 0.19, cx + 1.54, C.silverDark, 1.1);
     });
   });
 
-  ruleH(s, 0.88, pY + 1.88, 5.38, C.ruleLight, 0.75);
+  ruleH(s, 0.88, pY + 1.88, 5.38, C.darkRule, 0.75);
   txt(s, '1 PDF per theorem (labels hidden) prevents carry-over.\nBlind 0–6 rubric kept separate from Confidence (1–5).', 0.88, pY + 2.02, 5.38, 0.72, 12.0, {
-    color: C.ink, lineSpacingMultiple: 1.34,
+    color: C.silverDark, lineSpacingMultiple: 1.34,
   });
 
   // Track B — Teachers / Faculty
   const rX = 6.84;
-  box(s, rX, pY, pW, pH, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
-  box(s, rX, pY, pW, 0.07, { fill: C.crimson });
+  box(s, rX, pY, pW, pH, { fill: C.darkSurface, border: C.crimsonBright, lineWidth: 0.95 });
+  box(s, rX, pY, pW, 0.07, { fill: C.crimsonBright });
 
-  txt(s, 'Teachers / Faculty', rX + 0.23, pY + 0.18, 2.80, 0.36, 16.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
+  txt(s, 'Teachers / Faculty', rX + 0.23, pY + 0.18, 2.80, 0.36, 16.5, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
   txt(s, 'All 6 PDFs  ·  3 pairs', rX + 3.16, pY + 0.24, 2.46, 0.28, 11.5, {
-    fontFace: 'Consolas', color: C.mutedLight, align: 'right',
+    fontFace: 'Consolas', color: C.silverDark, align: 'right',
   });
 
   const tchRows = [
@@ -915,23 +997,23 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   ];
   tchRows.forEach(([grp, seq], r) => {
     const ry = pY + 0.74 + r * 0.52;
-    txt(s, grp, rX + 0.23, ry, 0.74, 0.38, 11.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian, valign: 'mid' });
+    txt(s, grp, rX + 0.23, ry, 0.74, 0.38, 11.5, { fontFace: 'Bahnschrift', bold: true, color: C.silverDark, valign: 'mid' });
     seq.forEach((cell, c) => {
       const aFirst = cell.includes('A→T');
       const cx = rX + 1.06 + c * 1.56;
-      box(s, cx, ry, 1.42, 0.38, { fill: aFirst ? C.crimsonDark : C.obsidian, chamfer: 'one' });
+      box(s, cx, ry, 1.42, 0.38, { fill: aFirst ? C.crimson : C.obsidian, border: aFirst ? C.crimsonBright : C.silverDark, lineWidth: 0.85, chamfer: 'one' });
       txt(s, cell, cx, ry, 1.42, 0.38, 10.5, {
         fontFace: 'Consolas', bold: true, color: C.white, align: 'center', valign: 'mid',
       });
     });
   });
 
-  ruleH(s, rX + 0.23, pY + 1.88, 5.38, C.ruleLight, 0.75);
+  ruleH(s, rX + 0.23, pY + 1.88, 5.38, C.darkRule, 0.75);
   txt(s, 'Flip AB / BA order per pair to cancel anchoring.\nAudit error count vs. Lean 4 + blinded preference.', rX + 0.23, pY + 2.02, 5.38, 0.72, 12.0, {
-    color: C.ink, lineSpacingMultiple: 1.34,
+    color: C.silverDark, lineSpacingMultiple: 1.34,
   });
 
-  // Bottom 3 clean, readable small-N controls (13pt head + 11.5pt body — zero 8pt walls!)
+  // Bottom 3 clean, readable small-N controls
   const controls = [
     ['01 · Counterbalanced Order', 'Rotate tier order & AB / BA pairs so fatigue never hits one model.'],
     ['02 · Within-Subject Pairing', 'Astra − Terra deltas per reader cancel skill variance at small N.'],
@@ -940,37 +1022,36 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   controls.forEach(([head, body], i) => {
     const cx = 0.65 + i * 4.14;
     const cw = 3.74;
-    ruleH(s, cx, 5.26, 0.90, i === 1 ? C.crimson : C.obsidian, 2.2);
-    txt(s, head, cx, 5.42, cw, 0.32, 13.2, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
-    txt(s, body, cx, 5.80, cw, 0.80, 11.6, { color: C.ink, lineSpacingMultiple: 1.34 });
+    ruleH(s, cx, 5.26, 0.90, i === 1 ? C.crimsonBright : C.white, 2.2);
+    txt(s, head, cx, 5.42, cw, 0.32, 13.2, { fontFace: 'Bahnschrift', bold: true, color: C.white });
+    txt(s, body, cx, 5.80, cw, 0.80, 11.6, { color: C.silverDark, lineSpacingMultiple: 1.34 });
   });
 
   s.addNotes(
-    'SLIDE 09 — HUMAN EVALUATION PLAN FOR THE 6 PDFs (1:15)\n' +
-    '- With a small course sample (~6-12 students, ~2-4 teachers), controlling bias matters more than p-values.\n' +
+    'SLIDE 10 — REDESIGNED HUMAN EVALUATION PLAN FOR THE 6 PDFs (1:15)\n' +
+    '- Directly fixes every issue observed in our n = 5 sequential pilot.\n' +
     '- First, blind all 6 monochrome PDFs by stripping model and effort headers into Paper A / Paper B.\n' +
-    '- Students read only 3 of the 6 PDFs (one per proof, cross-over T-A-T vs A-T-A) so reading one version never leaks the trick into the other, scored blindly on a 0-6 rubric kept separate from self-rated confidence.\n' +
+    '- Students now read only 3 of the 6 PDFs (one per proof, cross-over T-A-T vs A-T-A) so session time stays ~20 minutes and reading one version never leaks the trick into the other, scored blindly on a 0-6 rubric separate from confidence.\n' +
     '- Teachers already know these proofs, so they read all 6 PDFs in 3 blinded pairs with AB/BA order flipping to cancel anchoring, auditing directly against verbatim Lean 4.\n' +
     '- We report within-subject paired deltas, exact n, win/tie/loss counts, and qualitative margin notes — zero fabricated scores.'
   );
 }
 
 // =========================================================================
-// SLIDE 10 — CLEAN DARK OBSIDIAN SOURCES & AI DISCLOSURE (Big, airy typography!)
+// SLIDE 11 — CLEAN ALABASTER SOURCES & AI DISCLOSURE (Perfect L/D Alternation!)
 // =========================================================================
 {
   const s = addCleanSlide({
-    bgImage: R('three-llm_dark_grid.jpg'),
-    dark: true,
-    num: 10,
+    dark: false,
+    num: 11,
     title: 'Sources & ',
     accentTitle: 'Generative AI disclosure',
   });
 
   // Left: Large readable clickable sources
-  ruleH(s, 0.65, 1.24, 1.10, C.white, 2.2);
+  ruleH(s, 0.65, 1.24, 1.10, C.obsidian, 2.2);
   txt(s, 'SOURCES', 0.65, 1.40, 4.00, 0.30, 11.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.1,
+    fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 1.1,
   });
 
   const refs = [
@@ -983,20 +1064,20 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   ];
   refs.forEach(([label, url], i) => {
     txt(s, label, 0.65, 1.88 + i * 0.48, 5.56, 0.36, 12.8, {
-      color: i === 0 ? C.white : C.crimsonPale, bold: i === 0, hyperlink: { url },
+      color: C.obsidian, bold: i === 0, hyperlink: { url },
     });
   });
 
   txt(s, 'CST & pedagogy literature cited in our Oct 26 proposal.', 0.65, 4.94, 5.50, 0.34, 11.0, {
-    italic: true, color: C.silverDark,
+    italic: true, color: C.mutedLight,
   });
 
-  ruleV(s, 6.48, 1.24, 4.10, C.darkRule, 0.9);
+  ruleV(s, 6.48, 1.24, 4.10, C.ruleLight, 0.9);
 
   // Right: Large, crystal-clear AI role matrix
-  ruleH(s, 6.84, 1.24, 1.10, C.crimsonBright, 2.2);
+  ruleH(s, 6.84, 1.24, 1.10, C.crimson, 2.2);
   txt(s, 'GENERATIVE AI ROLES', 6.84, 1.40, 4.50, 0.30, 11.5, {
-    fontFace: 'Bahnschrift', bold: true, color: C.white, charSpacing: 1.1,
+    fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
   });
 
   const roles = [
@@ -1006,20 +1087,20 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   ];
   roles.forEach(([role, detail], i) => {
     const y = 1.92 + i * 1.16;
-    if (i > 0) ruleH(s, 6.84, y - 0.16, 5.84, C.darkRule, 0.8);
-    txt(s, role, 6.84, y, 1.90, 0.36, 13.0, { fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft });
-    txt(s, detail, 8.80, y - 0.02, 3.88, 0.86, 11.8, { color: C.silverDark, lineSpacingMultiple: 1.30 });
+    if (i > 0) ruleH(s, 6.84, y - 0.16, 5.84, C.ruleLight, 0.8);
+    txt(s, role, 6.84, y, 1.90, 0.36, 13.0, { fontFace: 'Bahnschrift', bold: true, color: C.crimson });
+    txt(s, detail, 8.80, y - 0.02, 3.88, 0.86, 11.8, { color: C.ink, lineSpacingMultiple: 1.30 });
   });
 
   // Clean integrity closing strip
-  box(s, 0.65, 5.76, 12.03, 0.68, { fill: C.crimsonDark, border: C.crimsonBright, lineWidth: 0.85, chamfer: 'one' });
+  box(s, 0.65, 5.76, 12.03, 0.68, { fill: C.crimsonDark, chamfer: 'one' });
   box(s, 0.65, 5.76, 0.09, 0.68, { fill: C.crimsonBright });
   txt(s, 'Verbatim Mathlib4 c2eaf80   ·   Measured summary.json   ·   6 verified PDFs   ·   7/7 tests passing', 0.96, 5.88, 11.44, 0.44, 12.2, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, valign: 'mid', charSpacing: 0.3,
   });
 
   s.addNotes(
-    'SLIDE 10 — SOURCES & GENERATIVE AI DISCLOSURE\n' +
+    'SLIDE 11 — SOURCES & GENERATIVE AI DISCLOSURE\n' +
     '- Left: implementation and verification sources new since October (with foundational CST/pedagogy citations in our Oct 26 proposal).\n' +
     '- Right: explicit Generative AI role declaration separating experimental subject models, the disqualified 0.8B baseline, and engineering/slide assistance.'
   );
@@ -1027,5 +1108,5 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
 const outPath = path.join(__dirname, 'proof-explanation-studio-demo-results-clean.pptx');
 pptx.writeFile({ fileName: outPath }).then(() => {
-  console.log('Wrote 10-slide CLEAN presenter-aid deck:', outPath);
+  console.log('Wrote 11-slide CLEAN presenter-aid deck:', outPath);
 });
