@@ -31,7 +31,7 @@ python -m backend.paper_builder
 python -m unittest discover -s backend/tests -v
 ```
 
-[Runs](runs/) compare Terra and Astra on [Mathlib4](https://github.com/leanprover-community/mathlib4/tree/c2eaf807294d861704d89fbb9b72dba704741f0a) proofs (Apache-2.0). Codex and Gemini assisted with planning, code, slides, analysis and writing.
+[Runs](runs/) compare Terra and Astra on [Mathlib4](https://github.com/leanprover-community/mathlib4/tree/c2eaf807294d861704d89fbb9b72dba704741f0a) proofs (Apache-2.0). T3 Code with Gemini Neon and GPT-6.3 Astra assisted with planning, code, slides, analysis and writing.
 
 ## Milestones
 
