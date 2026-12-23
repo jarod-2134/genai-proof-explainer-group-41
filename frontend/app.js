@@ -16,7 +16,7 @@ const LEAN_KEYWORDS = /\b(theorem|lemma|def|by|intro|have|choose|exact|simp|only
 
 const state = {
   bootstrap: null,
-  activeView: "generate",
+  activeView: "explorer",
   selectedProofId: "tier1_compl_union",
   selectedModelKey: "gpt-6.2-astra|xhigh",
   blindedSlot: "paper-a",

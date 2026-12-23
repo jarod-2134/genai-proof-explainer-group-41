@@ -876,8 +876,7 @@ def build_demo_pack(runs: list[dict[str, Any]] | None = None) -> dict[str, Any]:
 
     blinded_pdf_dir = DEMO_DIR / "blinded_pdfs"
     blinded_html_dir = DEMO_DIR / "blinded_html"
-    unblinded_pdf_dir = DEMO_DIR / "unblinded_pdfs"
-    for d in (blinded_pdf_dir, blinded_html_dir, unblinded_pdf_dir):
+    for d in (blinded_pdf_dir, blinded_html_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     blinded_entries: list[dict[str, Any]] = []
@@ -899,15 +898,12 @@ def build_demo_pack(runs: list[dict[str, Any]] | None = None) -> dict[str, Any]:
             blinded_entries.append(meta)
 
             src_unblinded = PAPERS_DIR / proof_id / f"{slug}.pdf"
-            model_short = "Terra_medium" if "terra" in slug else "Astra_xhigh"
-            dst_unblinded = unblinded_pdf_dir / f"{prefix}_{model_short}.pdf"
             if src_unblinded.exists():
-                shutil.copy2(src_unblinded, dst_unblinded)
                 unblinded_entries.append(
                     {
                         "proofId": proof_id,
                         "modelSlug": slug,
-                        "pdfPath": str(dst_unblinded.relative_to(ROOT_DIR)).replace("\\", "/"),
+                        "pdfPath": str(src_unblinded.relative_to(ROOT_DIR)).replace("\\", "/"),
                     }
                 )
 

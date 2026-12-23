@@ -2,11 +2,11 @@
   "group": "Group 41",
   "members": [
     "Jarod de Graaf",
-    "Ula\u015f Kira\u00e7",
+    "Ulaş Kiraç",
     "Kevin Kruijthof",
     "Can Nuri"
   ],
-  "course": "4036GENAIY \u2014 Generative AI (Leiden University)",
+  "course": "4036GENAIY — Generative AI (Leiden University)",
   "blindingDesign": {
     "studentGroup1": [
       "T1_DeMorgan_Paper_A.pdf",
@@ -118,7 +118,7 @@
       "modelId": "gpt-6.2-astra",
       "reasoningEffort": "xhigh",
       "blindedLabel": "Paper B",
-      "paperTitle": "Coordinate Limits in the Ultrafilter Proof of Tychonoff\u2019s Theorem",
+      "paperTitle": "Coordinate Limits in the Ultrafilter Proof of Tychonoff’s Theorem",
       "hasDedicatedManuscript": true,
       "pdfPath": "demo/blinded_pdfs/T3_Tychonoff_Paper_B.pdf",
       "htmlPath": "demo/blinded_html/tier3_tychonoff_ultrafilter/paper-b.html",

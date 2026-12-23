@@ -38,7 +38,7 @@ from .schemas import (
 from .validator import validate_run_bundle
 
 FRONTEND_DIR = ROOT_DIR / "frontend"
-FONTS_DIR = ROOT_DIR / "presentation" / "assets" / "fonts"
+FONTS_DIR = FRONTEND_DIR / "fonts"
 
 COMPRESSIBLE_SUFFIXES = {".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".xml", ".md"}
 IMMUTABLE_PREFIXES = ("/vendor/", "/fonts/")

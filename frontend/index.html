@@ -16,9 +16,9 @@
     </div>
 
     <nav class="mode-nav" role="tablist" aria-label="Workspace modes">
-      <button class="nav-btn active" data-view="generate" role="tab" aria-selected="true">Generate</button>
+      <button class="nav-btn" data-view="generate" role="tab" aria-selected="false">Generate</button>
       <button class="nav-btn" data-view="examples" role="tab" aria-selected="false">Examples</button>
-      <button class="nav-btn" data-view="explorer" role="tab" aria-selected="false">Explorer</button>
+      <button class="nav-btn active" data-view="explorer" role="tab" aria-selected="true">Explorer</button>
       <button class="nav-btn" data-view="compare" role="tab" aria-selected="false">Compare</button>
       <button class="nav-btn" data-view="qwen" role="tab" aria-selected="false">0.8B Baseline</button>
       <button class="nav-btn" data-view="student" role="tab" aria-selected="false">Students</button>
@@ -35,7 +35,7 @@
   <section class="proof-strip" id="proofBar" aria-label="Three-tier Mathlib4 Lean 4 benchmark ladder" hidden></section>
 
   <main class="workspace">
-    <section id="view-generate" class="view active">
+    <section id="view-generate" class="view">
       <div class="container generate-layout">
         <form id="generationForm" class="generation-form">
           <h1>Explain a Lean proof</h1>
@@ -119,7 +119,7 @@
       </div>
     </section>
 
-    <section id="view-explorer" class="view">
+    <section id="view-explorer" class="view active">
       <div class="explorer-split">
         <aside class="formal-rail" id="formalRail"></aside>
         <div class="artifact-stage">
@@ -150,7 +150,7 @@
 
   <footer class="footer">
     <span id="footerCorpusMeta">Loading Mathlib4 corpus…</span>
-    <span>4036GENAIY Generative AI · Leiden University · Group 41</span>
+    <span>4036GENAIY Generative AI, Leiden University, Group 41</span>
   </footer>
 
   <div class="shortcut-popover" id="shortcutPopover" hidden role="dialog" aria-label="Keyboard shortcuts">
