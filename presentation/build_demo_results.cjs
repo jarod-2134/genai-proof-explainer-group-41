@@ -2,7 +2,6 @@ const pptxgen = require('pptxgenjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Real measured metrics from runs/summary.json
 const summaryPath = path.join(__dirname, '..', 'runs', 'summary.json');
 const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf-8'));
 
@@ -24,7 +23,7 @@ const R = (file) => path.join(RENDER_DIR, file);
 const TOTAL_SLIDES = 10;
 
 const pptx = new pptxgen();
-pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
+pptx.layout = 'LAYOUT_WIDE';
 pptx.title = 'Proof Explanation Studio — LLM Grounding Demo & Results';
 pptx.author = '4036GENAIY Research Project Team';
 pptx.subject = 'LLM-Themed Functional Demo & Results Deck · Alabaster, Obsidian & Deep Lacquer Crimson';
@@ -33,7 +32,6 @@ pptx.theme = { headFontFace: 'Bahnschrift', bodyFontFace: 'Segoe UI', lang: 'en-
 
 const S = pptx.ShapeType;
 
-// Preserved Alabaster + Obsidian + Deep Lacquer Crimson Palette (6-digit hex, no '#')
 const C = {
   alabaster: 'EFEFED',
   white: 'FFFFFF',
@@ -153,10 +151,8 @@ function addChrome(slide, { activeKey, num, statusPill = 'MATHLIB4 · C2EAF80', 
   const footerBorder = dark ? C.darkRule : C.ruleLight;
   const footerTxt = dark ? C.silverDark : C.mutedLight;
 
-  // Flush top-left crimson edge tab
   box(slide, 0, 0.28, 0.14, 0.54, { fill: accentEdge });
 
-  // Top horizontal navigation rail (10 items cleanly clearing status pill at x = 10.62)
   let nx = 0.65;
   NAV_ITEMS.forEach((item) => {
     const isAct = item.key === activeKey;
@@ -176,7 +172,6 @@ function addChrome(slide, { activeKey, num, statusPill = 'MATHLIB4 · C2EAF80', 
     nx += itemW + 0.032;
   });
 
-  // Top-right chamfered status pill
   box(slide, 10.62, 0.36, 2.06, 0.32, {
     fill: pillFill, border: pillBorder, lineWidth: 0.75, chamfer: 'diag',
   });
@@ -185,7 +180,6 @@ function addChrome(slide, { activeKey, num, statusPill = 'MATHLIB4 · C2EAF80', 
     fontFace: 'Consolas', color: C.white, valign: 'mid',
   });
 
-  // Bottom-left course badge
   box(slide, 0.65, 6.96, 2.46, 0.30, {
     fill: footerBg, border: footerBorder, lineWidth: 0.7, chamfer: 'one',
   });
@@ -194,13 +188,11 @@ function addChrome(slide, { activeKey, num, statusPill = 'MATHLIB4 · C2EAF80', 
     fontFace: 'Bahnschrift', bold: true, color: footerTxt, charSpacing: 0.8, valign: 'mid',
   });
 
-  // Bottom-center 4-phase dots
   const phase = num <= 3 ? 0 : num <= 6 ? 1 : num <= 8 ? 2 : 3;
   for (let d = 0; d < 4; d++) {
     dot(slide, 6.38 + d * 0.19, 7.11, d === phase ? 0.085 : 0.055, d === phase ? accentEdge : inactiveTxt);
   }
 
-  // Bottom-right slide index + crimson edge anchor
   txt(slide, `${String(num).padStart(2, '0')} / ${String(TOTAL_SLIDES).padStart(2, '0')}`, 11.42, 6.98, 1.04, 0.26, 9.5, {
     fontFace: 'Bahnschrift', bold: true, color: activeTxt, align: 'right', charSpacing: 1.0,
   });
@@ -234,20 +226,15 @@ function addSlideShell(opts) {
   return slide;
 }
 
-// =========================================================================
-// SLIDE 01 — COVER: FUNCTIONAL 3D LLM TOKEN -> ATTENTION -> GATE -> PDF HERO
-// =========================================================================
 {
   const s = pptx.addSlide();
   s.background = { color: C.alabaster };
 
-  // Right-side functional 3D LLM architecture visual (exact 1600x1400 ratio = 1.14286 -> 6.72" x 5.88")
   const pX = 5.96, pY = 0.88, pW = 6.72, pH = 5.88;
   box(s, pX - 0.05, pY - 0.05, pW + 0.10, pH + 0.10, { fill: C.crimsonDark });
   box(s, pX - 0.05, pY - 0.05, 1.80, 0.06, { fill: C.crimsonBright });
   s.addImage({ path: R('three-llm_cover_pipeline.jpg'), x: pX, y: pY, w: pW, h: pH });
 
-  // Clean bottom legend integrated neatly inside the bottom dark band of the 3D viewport (zero overlap!)
   box(s, pX + 0.22, pY + pH - 0.48, pW - 0.44, 0.34, {
     fill: C.obsidian, transparency: 16, border: C.darkRule, lineWidth: 0.7, chamfer: 'one',
   });
@@ -257,7 +244,6 @@ function addSlideShell(opts) {
 
   addChrome(s, { activeKey: 'COVER', num: 1, statusPill: 'DEC 7 · DEMO & RESULTS', dark: false });
 
-  // Left: Crisp condensed obsidian hero stack
   txt(s, 'PROOF', 0.65, 1.32, 5.05, 0.98, 52, {
     fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
   });
@@ -289,12 +275,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 02 — REBUILT: HOW THE LLM PIPELINE GROUNDS EVERY TOKEN (USE + SHOW!)
-// Replaces the cluttered full-page browser dump + 4-card soup with:
-//   Top: 4-Stage LLM Pipeline Rail
-//   Bottom: Zoomed Real Lean/ProofRecord Spotlight -> ID-Binding Bridge -> Zoomed Real Output Stage!
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -306,7 +286,6 @@ function addSlideShell(opts) {
     statusPill: '7 / 7 TESTS PASSING',
   });
 
-  // Top: Clean 4-stage horizontal LLM loop (thin hairline rails, ZERO bulky white boxes!)
   const stages = [
     ['01', 'PINNED LEAN TOKENS', 'SHA-256 Mathlib4 c2eaf80'],
     ['02', 'LLM CRITIQUE LOOP', 'Propose → Assess → Revise'],
@@ -325,8 +304,6 @@ function addSlideShell(opts) {
     if (i < 3) arrowH(s, sx + sw + 0.06, 1.77, sx + 3.09 - 0.06, C.crimsonBright, 1.5);
   });
 
-  // Bottom: TWO ZOOMED, ULTRA-LEGIBLE REAL STUDIO SPOTLIGHTS CONNECTED BY A LIVE TOKEN-BINDING BRIDGE
-  // Left Spotlight: zoom-lean-grounding.png (1128x1110 ratio 1.0162 -> 4.10" x 4.035")
   const lX = 0.65, lY = 2.66, lW = 4.10, lH = 4.035;
   txt(s, 'REAL INPUT · LEAN 4 SOURCE + PROOFRECORD IDS', lX, 2.38, lW, 0.24, 8.2, {
     fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 0.9,
@@ -334,7 +311,6 @@ function addSlideShell(opts) {
   box(s, lX - 0.04, lY - 0.04, lW + 0.08, lH + 0.08, { fill: C.obsidian, border: C.darkRule, lineWidth: 0.85 });
   s.addImage({ path: R('zoom-lean-grounding.png'), x: lX, y: lY, w: lW, h: lH });
 
-  // Center Functional LLM Grounding Bridge (x = 4.92..7.18, literally traces IDs from Left to Right!)
   const bX = 4.96, bW = 2.22;
   arrowH(s, bX, 3.30, bX + bW, C.crimsonBright, 2.0);
   txt(s, '100% ID-BOUND', bX, 2.98, bW, 0.26, 9.2, {
@@ -358,7 +334,6 @@ function addSlideShell(opts) {
     color: C.silverDark, align: 'center', lineSpacingMultiple: 1.3,
   });
 
-  // Right Spotlight: zoom-paper-stage.png (1752x1330 ratio 1.3173 -> 5.32" x 4.038")
   const rW = 5.32, rH = 4.038, rX = 7.36, rY = 2.66;
   txt(s, 'REAL OUTPUT · MODEL SWITCHER + COMPILED 2-PP PAPER', rX, 2.38, rW, 0.24, 8.2, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 0.9,
@@ -373,9 +348,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 03 — 3-TIER LLM REASONING LADDER (Functional 3D Math+LLM Visuals!)
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: null,
@@ -417,7 +389,7 @@ function addSlideShell(opts) {
   tiers.forEach((tr, i) => {
     const x = 0.65 + i * 4.055;
     const cardW = 3.92;
-    const imgW = 3.92, imgH = 2.576; // exact 1400x920 ratio 1.52174
+    const imgW = 3.92, imgH = 2.576;
 
     box(s, x, 1.38, cardW, 5.34, {
       fill: tr.hero ? C.crimsonDark : C.white,
@@ -428,7 +400,6 @@ function addSlideShell(opts) {
 
     s.addImage({ path: tr.img, x, y: 1.44, w: imgW, h: imgH });
 
-    // Clean unobstructed card header below the 3D diagram (zero stickers over 3D labels!)
     txt(s, `${tr.num} · ${tr.lvl}`, x + 0.16, 4.10, 2.50, 0.20, 7.6, {
       fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.crimsonSoft : C.crimson, charSpacing: 0.9,
     });
@@ -443,7 +414,6 @@ function addSlideShell(opts) {
       fontFace: 'Consolas', color: tr.hero ? C.silverDark : C.mutedLight,
     });
 
-    // Single crisp verbatim Lean line
     box(s, x + 0.14, 4.90, cardW - 0.28, 0.46, {
       fill: tr.hero ? C.obsidian : C.alabaster, border: tr.hero ? C.darkRule : C.ruleLight, lineWidth: 0.65,
     });
@@ -451,7 +421,6 @@ function addSlideShell(opts) {
       fontFace: 'Consolas', color: tr.hero ? C.white : C.obsidian, valign: 'mid',
     });
 
-    // Explicit LLM reasoning task
     txt(s, 'LLM REASONING CHALLENGE', x + 0.16, 5.50, cardW - 0.32, 0.20, 7.4, {
       fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.crimsonSoft : C.crimson, charSpacing: 0.9,
     });
@@ -470,10 +439,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 04 — REBUILT: WHY QWEN3.5-0.8B FAILS (MECHANISTIC LLM PRIOR HIJACK!)
-// Kills random floating cubes & stacked card soup; shows real token-routing failure!
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -485,7 +450,6 @@ function addSlideShell(opts) {
     statusPill: 'QUALITATIVE DISQUALIFICATION',
   });
 
-  // Left: Real Lean 4 Input Token Block (anchored cleanly on left)
   const inX = 0.65, inY = 2.52, inW = 3.04, inH = 2.46;
   box(s, inX, inY, inW, inH, { fill: C.darkSurface, border: C.silverDark, lineWidth: 0.9 });
   box(s, inX, inY, 0.08, inH, { fill: C.white });
@@ -499,13 +463,11 @@ function addSlideShell(opts) {
     color: C.crimsonSoft,
   });
 
-  // Forking routing lines from Input -> TOP (0.8B Failure) and BOTTOM (Controlled Frontier Pair)
   ruleH(s, 3.69, 3.75, 0.34, C.silverDark, 1.4);
   ruleV(s, 4.03, 2.66, 2.74, C.silverDark, 1.4);
   arrowH(s, 4.03, 2.66, 4.46, C.crimsonBright, 1.8);
   arrowH(s, 4.03, 5.40, 4.46, C.white, 1.8);
 
-  // TOP BRANCH: 0.8B PRIOR HIJACK & COLLAPSE (clean architectural split panel)
   const bX = 4.54, bW = 8.14;
   box(s, bX, 1.48, bW, 2.52, { fill: C.darkSurface, transparency: 8, border: C.crimsonBright, lineWidth: 0.95 });
   box(s, bX, 1.48, bW, 0.06, { fill: C.crimsonBright });
@@ -518,7 +480,6 @@ function addSlideShell(opts) {
     color: C.silverDark,
   });
 
-  // 3-column inline failure trace inside top panel (clean vertical hairlines, zero extra boxes!)
   const failCols = [
     ['TIER 1 · SETS', 'Drops Lean proofRef IDs\n& breaks SVG layout'],
     ['TIER 2 · IVT (HIJACK)', 'Locks onto "IVT" name →\nhallucinates [a,b] bisection'],
@@ -533,7 +494,6 @@ function addSlideShell(opts) {
     txt(s, v, cx, 2.94, 2.42, 0.84, 10.2, { color: C.white, lineSpacingMultiple: 1.32 });
   });
 
-  // BOTTOM BRANCH: CONTROLLED FRONTIER REASONING-EFFORT PAIR
   box(s, bX, 4.36, bW, 2.26, { fill: C.darkSurface, transparency: 10, border: C.darkRule, lineWidth: 0.9 });
   box(s, bX, 4.36, bW, 0.05, { fill: C.white });
 
@@ -541,7 +501,6 @@ function addSlideShell(opts) {
     fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 0.9,
   });
 
-  // Terra vs Astra side-by-side clean architectural blocks
   box(s, bX + 0.24, 4.94, 3.56, 1.42, { fill: C.obsidian, border: C.silverDark, lineWidth: 0.85, chamfer: 'one' });
   txt(s, 'GPT-6.1 Terra  ·  medium', bX + 0.42, 5.10, 3.24, 0.34, 13.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.white,
@@ -569,9 +528,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 05 — QUANTITATIVE LLM REASONING BENCHMARK (Runs/Summary.json)
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: null,
@@ -659,11 +615,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 06 — REBUILT: SURGICAL ZOOMED LLM OUTPUT DIFF (ZERO BOX-SOUP SLOP!)
-// Kills cramped full-canvas multi-box flowcharts AND kills the 3 bottom cards!
-// Shows zoomed, crystal-clear Tier 3 crops + direct diagnostic takeaways!
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -675,7 +626,6 @@ function addSlideShell(opts) {
     statusPill: 'ZOOMED SVG DIFF · TIER 3',
   });
 
-  // LEFT COLUMN: GPT-6.1 TERRA (MEDIUM) — zoomed middle + choice band (1164x411 ratio 2.8321 -> 5.80" x 2.048")
   const colW = 5.80;
   const lX = 0.65;
   ruleH(s, lX, 1.44, colW, C.silverDark, 2.2);
@@ -690,7 +640,6 @@ function addSlideShell(opts) {
   box(s, lX - 0.03, 1.92 - 0.03, colW + 0.06, terraH + 0.06, { fill: C.obsidian, border: C.darkRule, lineWidth: 0.85 });
   s.addImage({ path: R('svg-terra-crop.png'), x: lX, y: 1.92, w: colW, h: terraH });
 
-  // Clean borderless LLM defect findings underneath Terra crop (ZERO extra boxes!)
   const terraFindings = [
     ['Corrupted math token:', 'emits broken glyph eval i??(s i)'],
     ['Dropped Lean binding:', 'misses expr_product_set (87.5% cov.)'],
@@ -708,7 +657,6 @@ function addSlideShell(opts) {
     );
   });
 
-  // RIGHT COLUMN: GPT-6.2 ASTRA (XHIGH) — zoomed coordinate ledger + choose bridge (1152x453 ratio 2.5430 -> 5.80" x 2.281")
   const rX = 6.88;
   ruleH(s, rX, 1.44, colW, C.crimsonBright, 2.5);
   txt(s, 'GPT-6.2 ASTRA (XHIGH)', rX, 1.54, 3.80, 0.26, 10.5, {
@@ -739,10 +687,8 @@ function addSlideShell(opts) {
     );
   });
 
-  // Subtle vertical separator between left and right diff columns
   ruleV(s, 6.66, 1.46, 4.44, C.darkRule, 0.8);
 
-  // Clean bottom single-line open-world summary (replaces 3 noisy white cards!)
   ruleH(s, 0.65, 6.14, 12.03, C.darkRule, 0.8);
   txt(s, 'OPEN-WORLD TEST (0 TEMPLATES):  6 runs invented 6 distinct metaphors  ·  Sets [Desk / Catalogue]  ·  IVT [Park / Register]  ·  Tychonoff [Workbench / Ledger]', 0.65, 6.28, 12.03, 0.28, 8.6, {
     fontFace: 'Consolas', color: C.silverDark, align: 'center',
@@ -757,9 +703,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 07 — SAME LLM GROUNDING -> 2-PAGE MONOCHROME LATEX PDFs
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: null,
@@ -771,7 +714,6 @@ function addSlideShell(opts) {
     statusPill: '6 / 6 VERIFIED ≤ 2 PP',
   });
 
-  // Slim left crimson pipeline monolith (clearly traces Lean -> LLM JSON -> 2 pp PDF)
   box(s, 0.65, 1.38, 3.04, 5.32, { fill: C.crimsonDark, chamfer: 'one' });
   box(s, 0.65, 1.38, 0.08, 5.32, { fill: C.crimsonBright });
 
@@ -790,7 +732,6 @@ function addSlideShell(opts) {
     color: C.white, lineSpacingMultiple: 1.44,
   });
 
-  // Enlarged real monochrome Computer Modern 2-page Tychonoff spread (1407x1953 ratio 0.72043 -> 3.934" x 5.46")
   const cardH = 5.46, cardW = 3.934;
   s.addImage({ path: R('paper-gallery-p1.png'), x: 4.24, y: 1.26, w: cardW, h: cardH });
   s.addImage({ path: R('paper-gallery-p2.png'), x: 8.74, y: 1.26, w: cardW, h: cardH });
@@ -809,10 +750,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 08 — REBUILT: REAL LLM SAFETY GATE JSON DIFF & BOUNDARIES!
-// Kills Tron mountains + kills 8-box soup! Shows verbatim Tier-1 JSON bug & repair + 4 ToolRequests!
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -828,7 +765,6 @@ function addSlideShell(opts) {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.0,
   });
 
-  // LEFT CODE BLOCK: Real raw Terra JSON bug (plural proofRefs!)
   box(s, 0.65, 1.76, 4.46, 2.24, { fill: C.darkCode, border: C.crimsonBright, lineWidth: 0.9 });
   box(s, 0.65, 1.76, 0.08, 2.24, { fill: C.crimsonBright });
   txt(s, 'RAW v1 / v2 OUTPUT  ·  BLOCKED', 0.88, 1.88, 4.08, 0.24, 8.4, {
@@ -841,13 +777,11 @@ function addSlideShell(opts) {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft,
   });
 
-  // CENTER GATE ARROW: 1-step bounded schema repair
   arrowH(s, 5.20, 2.86, 6.26, C.white, 1.8);
   txt(s, '1-step\nrepair', 5.18, 2.26, 1.12, 0.50, 8.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', lineSpacingMultiple: 1.12,
   });
 
-  // RIGHT CODE BLOCK: Real repaired JSON accepted at 0 errors
   box(s, 6.34, 1.76, 4.18, 2.24, { fill: C.darkCode, border: C.silverDark, lineWidth: 0.85 });
   box(s, 6.34, 1.76, 0.08, 2.24, { fill: C.white });
   txt(s, 'REPAIRED DRAFT  ·  0 ERRORS · 100% COV.', 6.56, 1.88, 3.82, 0.24, 8.4, {
@@ -860,7 +794,6 @@ function addSlideShell(opts) {
     color: C.silverDark,
   });
 
-  // FAR-RIGHT REAL TOOL REQUESTS LOGGED BY LLMS
   box(s, 10.68, 1.76, 2.00, 2.24, { fill: C.crimsonDark, border: C.crimsonBright, lineWidth: 0.9, chamfer: 'one' });
   txt(s, '4', 10.84, 1.84, 0.56, 0.56, 30, { fontFace: 'Bahnschrift', bold: true, color: C.white });
   txt(s, 'LLM Tool\nRequests', 11.42, 1.90, 1.16, 0.48, 10.0, {
@@ -871,7 +804,6 @@ function addSlideShell(opts) {
     fontFace: 'Consolas', color: C.crimsonPale, lineSpacingMultiple: 1.48,
   });
 
-  // BOTTOM HALF: CLEAN BORDERLESS 3-COLUMN TECHNICAL BOUNDARIES (ZERO BOX SOUP!)
   ruleH(s, 0.65, 4.44, 12.03, C.darkRule, 0.85);
   txt(s, 'OBSERVED TECHNICAL BOUNDARIES', 0.65, 4.58, 8.0, 0.24, 8.6, {
     fontFace: 'Bahnschrift', bold: true, color: C.silverDark, charSpacing: 1.2,
@@ -898,10 +830,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 09 — NEW: SMALL-N HUMAN EVALUATION METHODOLOGY (STUDENTS & TEACHERS READING THE 6 PDFs)
-// Light Alabaster visual-first experimental design slide — zero fabricated scores!
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: null,
@@ -913,7 +841,6 @@ function addSlideShell(opts) {
     statusPill: 'BLINDED · SMALL-N DESIGN',
   });
 
-  // TOP BAR: THE 6 BLINDED MONOCHROME PDFs (model labels stripped -> Paper A / Paper B!)
   box(s, 0.65, 1.36, 12.03, 0.80, { fill: C.white, border: C.ruleLight, lineWidth: 0.8, chamfer: 'one' });
   box(s, 0.65, 1.36, 0.08, 0.80, { fill: C.crimson });
   txt(s, '6 BLINDED 2-PAGE PDFs', 0.88, 1.46, 3.60, 0.24, 9.2, {
@@ -937,8 +864,6 @@ function addSlideShell(opts) {
     txt(s, ab, px + 1.36, 1.59, 0.52, 0.34, 8.0, { fontFace: 'Consolas', bold: true, color: C.white, align: 'center', valign: 'mid' });
   });
 
-  // MIDDLE SPLIT: TRACK A (STUDENTS) vs TRACK B (TEACHERS / FACULTY)
-  // Left Card: TRACK A — STUDENTS (3 of 6 PDFs, cross-over T-A-T / A-T-A, never same proof twice!)
   const pY = 2.34, pH = 2.66, pW = 5.84;
   box(s, 0.65, pY, pW, pH, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
   box(s, 0.65, pY, pW, 0.06, { fill: C.obsidian });
@@ -947,7 +872,6 @@ function addSlideShell(opts) {
   txt(s, '3 of 6 PDFs / reader  ·  ~20 min', 3.56, pY + 0.21, 2.74, 0.24, 8.4, { fontFace: 'Consolas', color: C.mutedLight, align: 'right' });
   txt(s, '1 PDF per theorem (labels hidden) — prevents carry-over learning across versions', 0.86, pY + 0.50, 5.42, 0.26, 9.0, { color: C.mutedLight });
 
-  // Visual cross-over sequence strips
   const stuRows = [
     ['Group 1', ['T1: Terra', 'T2: Astra', 'T3: Terra']],
     ['Group 2', ['T1: Astra', 'T2: Terra', 'T3: Astra']],
@@ -971,7 +895,6 @@ function addSlideShell(opts) {
     color: C.ink, lineSpacingMultiple: 1.28,
   });
 
-  // Right Card: TRACK B — TEACHERS / MATH FACULTY (All 6 PDFs in AB / BA counterbalanced pairs!)
   const rX = 6.84;
   box(s, rX, pY, pW, pH, { fill: C.white, border: C.ruleLight, lineWidth: 0.85 });
   box(s, rX, pY, pW, 0.06, { fill: C.crimson });
@@ -1002,7 +925,6 @@ function addSlideShell(opts) {
     color: C.ink, lineSpacingMultiple: 1.28,
   });
 
-  // BOTTOM STRIP: 4 CLEAN HAIRLINE BIAS & SMALL-N RIGOR CONTROLS (ZERO extra heavy boxes!)
   txt(s, 'BIAS & SMALL-N CONTROLS  (TARGET PILOT: ~6–12 STUDENTS · 2–4 TEACHERS · NO FABRICATED SCORES)', 0.65, 5.20, 12.03, 0.22, 8.2, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 0.9,
   });
@@ -1031,9 +953,6 @@ function addSlideShell(opts) {
   );
 }
 
-// =========================================================================
-// SLIDE 10 — CLEAN BORDERLESS DARK OBSIDIAN SOURCES & AI DISCLOSURE (L/D Alternation!)
-// =========================================================================
 {
   const s = addSlideShell({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -1045,7 +964,6 @@ function addSlideShell(opts) {
     statusPill: 'DEC 23 FINAL REPORT',
   });
 
-  // Left column (clean borderless dark typography)
   ruleH(s, 0.65, 1.54, 1.10, C.white, 2.2);
   txt(s, 'IMPLEMENTATION & BENCHMARK SOURCES', 0.65, 1.68, 5.50, 0.24, 8.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.1,
@@ -1072,7 +990,6 @@ function addSlideShell(opts) {
 
   ruleV(s, 6.48, 1.54, 3.92, C.darkRule, 0.9);
 
-  // Right column: Transparent LLM Role Separation
   ruleH(s, 6.82, 1.54, 1.10, C.crimsonBright, 2.2);
   txt(s, 'GENERATIVE AI ROLE DISCLOSURE', 6.82, 1.68, 5.80, 0.24, 8.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, charSpacing: 1.1,
@@ -1090,7 +1007,6 @@ function addSlideShell(opts) {
     txt(s, detail, 8.62, y - 0.02, 4.06, 0.78, 10.0, { color: C.silverDark, lineSpacingMultiple: 1.28 });
   });
 
-  // Slim crimson bottom integrity bar
   box(s, 0.65, 5.82, 12.03, 0.60, { fill: C.crimsonDark, border: C.crimsonBright, lineWidth: 0.8, chamfer: 'one' });
   box(s, 0.65, 5.82, 0.09, 0.60, { fill: C.crimsonBright });
   txt(s, 'Verbatim Mathlib4 c2eaf80   ·   Measured runs/summary.json   ·   6 verified ≤ 2 pp PDFs   ·   7/7 automated tests passing', 0.94, 5.94, 11.46, 0.36, 10.0, {

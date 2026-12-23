@@ -176,7 +176,6 @@ class StudioHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, format: str, *args: Any) -> None:
-        # Keep console quiet for static assets to avoid Windows terminal I/O blocking
         if args and isinstance(args[0], str) and ("/vendor/" in args[0] or "/fonts/" in args[0]):
             return
         print(f"[Studio] {self.address_string()} - {format % args}")
@@ -499,13 +498,11 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"count": study.counts(STUDY_RESPONSES_DIR)["total"]})
                 return
 
-            # Serve bundled fonts with long-lived immutable cache headers
             if path.startswith("/fonts/"):
                 fname = Path(path.replace("/fonts/", "", 1)).name
                 self._send_file(FONTS_DIR / fname, cache_control="public, max-age=31536000, immutable")
                 return
 
-            # Static frontend files
             rel = "index.html" if path in ("/", "") else path.lstrip("/")
             candidate = (FRONTEND_DIR / rel).resolve()
             if not str(candidate).startswith(str(FRONTEND_DIR.resolve())):

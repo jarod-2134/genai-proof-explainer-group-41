@@ -36,7 +36,6 @@ class PaperBuilderTests(unittest.TestCase):
                 self.assertIn("Proof.", full_text)
                 self.assertIn("References", full_text)
                 self.assertIn("[1]", full_text)
-                # Ensure KaTeX actually rendered all display math (no raw $$ delimiters left behind)
                 self.assertNotIn("$$", full_text, f"Unrendered $$ math found in {pdf_file}")
 
     def test_all_six_blinded_demo_pdfs_have_zero_model_leakage(self) -> None:
@@ -85,7 +84,6 @@ class PaperBuilderTests(unittest.TestCase):
                 self.assertIn("Theorem 1", body)
                 self.assertIn("Proof.", body)
 
-            # Blinded PDF & HTML endpoints + zero leak
             with urllib.request.urlopen(
                 f"http://127.0.0.1:{port}/api/blinded-paper/tier3_tychonoff_ultrafilter/paper-b.pdf",
                 timeout=5,

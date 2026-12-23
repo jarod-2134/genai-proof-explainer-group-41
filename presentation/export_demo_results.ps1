@@ -16,7 +16,6 @@ $originalAlerts = $powerPoint.DisplayAlerts
 try {
     $powerPoint.DisplayAlerts = 1
     $presentation = $powerPoint.Presentations.Open($resolvedDeck, 0, 0, 0)
-    # Save clean OOXML presentation and PDF (Office-safe Arial & Consolas; no watercolor background override)
     $presentation.SaveAs($resolvedDeck, 24)
     $presentation.SaveAs($pdfPath, 32)
 

@@ -14,7 +14,6 @@
   font-display: swap;
 }
 
-/* Archival Swiss Research Workbench — Minimal Alabaster, Ink & Surgical Crimson */
 :root {
   --bg: #fafafa;
   --rail-bg: #f8f8f7;
@@ -186,7 +185,6 @@ code {
   border-color: var(--border-strong);
 }
 
-/* Flat Architectural 3-Tier Proof Selector Strip */
 .proof-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -260,7 +258,6 @@ code {
   flex-shrink: 0;
 }
 
-/* Workspace Containers */
 .workspace {
   min-height: calc(100vh - var(--header-h) - var(--strip-h) - 44px);
 }
@@ -283,7 +280,6 @@ code {
   max-width: 920px;
 }
 
-/* Architectural Split-Pane Explorer */
 .explorer-split {
   display: grid;
   grid-template-columns: minmax(340px, 34%) minmax(0, 66%);
@@ -331,7 +327,6 @@ code {
   color: var(--ink-2);
 }
 
-/* Clean Lean 4 Formal Source Block */
 .lean-block {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -392,7 +387,6 @@ code {
   line-height: 1.5;
 }
 
-/* Compact Inline Status Strip */
 .gate-strip {
   display: flex;
   align-items: center;
@@ -432,7 +426,6 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-/* Native Progressive-Disclosure Accordions */
 details.disclosure {
   border-top: 1px solid var(--border);
   padding-top: 0.75rem;
@@ -518,7 +511,6 @@ details.disclosure[open] summary::after {
   background: var(--accent-soft);
 }
 
-/* Right Artifact Reading Stage */
 .artifact-stage {
   background: var(--surface);
   display: flex;
@@ -630,7 +622,6 @@ details.disclosure[open] summary::after {
   color: #ffffff;
 }
 
-/* Archival Paper Reading Stage (The Memorable Focal Element) */
 .paper-canvas {
   flex: 1;
   background: var(--paper-stage);
@@ -659,7 +650,6 @@ details.disclosure[open] summary::after {
   background: #ffffff;
 }
 
-/* Interactive Visuals Stage */
 .svg-workspace {
   padding: 1.35rem 1.5rem 2.5rem;
   display: flex;
@@ -768,7 +758,6 @@ details.disclosure[open] summary::after {
   color: var(--ink-2);
 }
 
-/* Clean Typographic Tables & Secondary Sections */
 .section-block {
   border-top: 1px solid var(--border);
   padding-top: 1.25rem;
@@ -852,7 +841,6 @@ details.disclosure[open] summary::after {
   color: #ffffff;
 }
 
-/* Compare, Qwen & Study Views */
 .compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -939,7 +927,6 @@ details.disclosure[open] summary::after {
   color: var(--ink);
 }
 
-/* Study Forms */
 .study-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1018,7 +1005,6 @@ details.disclosure[open] summary::after {
   border-radius: var(--radius);
 }
 
-/* Shortcuts Popover */
 .shortcut-popover {
   position: fixed;
   top: 62px;
@@ -1082,7 +1068,6 @@ kbd {
   background: var(--bg);
 }
 
-/* Quiet Archival Footer */
 .footer {
   height: 44px;
   border-top: 1px solid var(--border);
@@ -1232,7 +1217,6 @@ kbd {
   .generation-empty { min-height: 14rem; }
 }
 
-/* Blinded reading sessions */
 .participant :is(.track-picker,.study-shell .tag) { display:none; }
 .study-shell h2 { font: 700 1.55rem var(--font-display); }
 .evaluation fieldset { border:0; margin:0 0 1.35rem; padding:0; min-width:0; }
@@ -1248,7 +1232,6 @@ kbd {
 .study-shell input { accent-color:var(--accent); }
 .evaluation .study-paper-embed { height:66vh; }
 
-/* Transcription of paper responses */
 #entryRoot { max-width: 1140px; }
 #entryRoot .subtle-text { margin: 0 0 1.15rem; font-size: 13px; }
 .entry-profile, .entry-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }

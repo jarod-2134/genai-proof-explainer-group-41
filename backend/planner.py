@@ -286,7 +286,6 @@ def generate_or_replay(
                 last_errors = [{"code": "LIVE_PROVIDER_ERROR", "message": str(exc)}]
                 break
 
-        # Disclosed fallback after bounded retry failure
         fallback_note = f"Live API call failed validation/transport after {attempts} attempt(s); serving verified cached replay with disclosure."
     else:
         fallback_note = (
@@ -297,7 +296,6 @@ def generate_or_replay(
     slug = f"{model_id}-{reasoning_effort}.json"
     candidate_path = RUNS_DIR / proof_id / slug
     if not candidate_path.exists():
-        # Pick any available run for that proof
         matches = sorted((RUNS_DIR / proof_id).glob("*.json"))
         if not matches:
             return {

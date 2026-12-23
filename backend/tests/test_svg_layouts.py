@@ -31,7 +31,6 @@ class SvgPlanSanityTests(unittest.TestCase):
             self.assertGreaterEqual(len(plan["steps"]), 3)
             self.assertGreaterEqual(len(plan["probes"]), 2)
 
-            # Verify every probe option has a non-empty label & valid proofRef
             for pr in plan["probes"]:
                 self.assertGreaterEqual(len(pr["options"]), 2)
                 for opt in pr["options"]:

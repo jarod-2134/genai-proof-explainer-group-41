@@ -12,13 +12,12 @@ from PIL import Image, ImageDraw, ImageFilter
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 RENDER_DIR = ASSETS_DIR / "rendered"
 
-# Alabaster + Obsidian + Deep Lacquer Crimson Palette (inspired by Demon Awaken)
-RING_TRACK_LIGHT = (214, 212, 208, 220)   # crisp recessed groove on #EFEFED canvas
+RING_TRACK_LIGHT = (214, 212, 208, 220)
 RING_INNER_TRACK = (224, 222, 218, 210)
-CRIMSON = (158, 24, 30, 255)              # #9E181E Astra primary lacquer crimson
+CRIMSON = (158, 24, 30, 255)
 CRIMSON_GLOW = (158, 24, 30, 65)
-OBSIDIAN = (24, 22, 24, 245)              # crisp obsidian tip / accent
-SILVER_DARK = (118, 114, 118, 235)        # Terra comparison inner ring
+OBSIDIAN = (24, 22, 24, 245)
+SILVER_DARK = (118, 114, 118, 235)
 
 
 def _draw_light_gauge(
@@ -89,11 +88,8 @@ def _draw_light_gauge(
 
 def build_gauges() -> None:
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
-    # 1. 1st-pass Gate (Astra 3/3 = 100%, Terra 2/3 = 66.7%)
     _draw_light_gauge(640, outer_frac=1.0, inner_frac=2.0 / 3.0).save(RENDER_DIR / "gauge-gate.png")
-    # 2. Revision Depth Surge (Astra +92%, Terra +10%)
     _draw_light_gauge(640, outer_frac=0.92, inner_frac=0.10).save(RENDER_DIR / "gauge-depth.png")
-    # 3. Tier-3 Lean Coverage (Astra 100%, Terra 87.5%)
     _draw_light_gauge(640, outer_frac=1.0, inner_frac=0.875).save(RENDER_DIR / "gauge-coverage.png")
     print("Generated 3 Alabaster/Crimson radial telemetry gauges in", RENDER_DIR)
 
@@ -106,13 +102,12 @@ def build_gallery_paper_cards() -> None:
         if not src_path.exists():
             continue
         page = Image.open(src_path).convert("RGBA")
-        pw, ph = page.size  # 1323 x 1871 (exact A4)
+        pw, ph = page.size
         pad_x, pad_top, pad_bot = 42, 24, 58
         cw, ch = pw + pad_x * 2, ph + pad_top + pad_bot
 
         canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
 
-        # Soft architectural gallery drop shadow
         shadow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         sdraw = ImageDraw.Draw(shadow)
         sdraw.rectangle([pad_x + 10, pad_top + 18, pad_x + pw + 10, pad_top + ph + 20], fill=(16, 12, 14, 96))

@@ -24,7 +24,6 @@ def counts(directory):
         if path.name in FILES.values():
             track = next(key for key, name in FILES.items() if name == path.name)
             rows = json.loads(path.read_text(encoding="utf-8"))
-            # Only assigned sessions advance the next participant's rotation.
             result[track] = sum(row.get("counterbalanceArm") != "Manual" for row in rows)
             result["total"] += len(rows)
         else:

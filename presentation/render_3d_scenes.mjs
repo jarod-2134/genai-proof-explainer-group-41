@@ -1,9 +1,3 @@
-/**
- * Headless Chrome + Three.js WebGL 2x Retina Render Pipeline
- * Serves presentation/ locally on an ephemeral port, captures all bespoke
- * Obsidian & Lacquer-Crimson 3D mathematical sculptures and atmospheric backdrops
- * into assets/rendered/ as crisp 4:4:4 JPEGs.
- */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';

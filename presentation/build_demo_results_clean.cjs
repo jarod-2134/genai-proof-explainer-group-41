@@ -1,9 +1,3 @@
-/**
- * Clean 11-slide Demo & Results deck.
- * Saves to proof-explanation-studio-demo-results-clean.pptx (leaving the original deck intact).
- * Removes trivial micro-bubbles, top nav clutter, and tiny status pills while preserving
- * every integrated figure, 3D LLM visual, native chart, zoomed Studio/SVG spotlight, and 2-pp PDF.
- */
 const pptxgen = require('pptxgenjs');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,7 +23,7 @@ const R = (file) => path.join(RENDER_DIR, file);
 const TOTAL_SLIDES = 11;
 
 const pptx = new pptxgen();
-pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
+pptx.layout = 'LAYOUT_WIDE';
 pptx.title = 'Proof Explanation Studio — Clean Presenter Aid';
 pptx.author = 'Group 41';
 pptx.subject = 'Clean Presenter-Aid Edition · Alabaster, Obsidian & Deep Lacquer Crimson';
@@ -134,17 +128,14 @@ function dot(slide, cx, cy, d, fill = C.crimson) {
   });
 }
 
-// Ultra-clean perimeter chrome: zero micro-pills, zero 10-item 7pt nav bar, zero boxes!
 function addCleanChrome(slide, { num, dark = false }) {
   const accentEdge = dark ? C.crimsonBright : C.crimson;
   const footerTxt = dark ? C.silverDark : C.mutedLight;
   const numTxt = dark ? C.white : C.obsidian;
 
-  // Signature crimson edge tabs (keeps the exact aesthetic without visual noise)
   box(slide, 0, 0.38, 0.14, 0.56, { fill: accentEdge });
   box(slide, 12.64, 6.84, 0.16, 0.66, { fill: accentEdge });
 
-  // Quiet borderless footer
   txt(slide, 'Proof Explanation Studio  ·  4036GENAIY', 0.65, 7.00, 4.20, 0.28, 9.8, {
     fontFace: 'Bahnschrift', color: footerTxt, valign: 'mid',
   });
@@ -179,14 +170,10 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   return slide;
 }
 
-// =========================================================================
-// SLIDE 01 — COVER (Zero micro-pills, giant 3D LLM hero, crisp typography)
-// =========================================================================
 {
   const s = pptx.addSlide();
   s.background = { color: C.alabaster };
 
-  // Enlarged unobstructed 3D LLM Token -> Attention -> Gate -> PDF visual (ratio 1600/1400 = 1.14286)
   const pX = 5.92, pY = 0.68, pW = 6.76, pH = 5.915;
   box(s, pX - 0.05, pY - 0.05, pW + 0.10, pH + 0.10, { fill: C.crimsonDark });
   box(s, pX - 0.05, pY - 0.05, 1.80, 0.06, { fill: C.crimsonBright });
@@ -221,11 +208,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 02 — HOW THE LLM PIPELINE GROUNDS EVERY TOKEN (Vector-Sharp, Giant & Legible!)
-// Rebuilt with crisp native vector Lean 4 code + grounded IDs -> compiled Theorem 1 & Lemma 1
-// (zero blurry miniature browser screenshots!)
-// =========================================================================
 {
   const s = addCleanSlide({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -235,7 +217,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'grounds every token',
   });
 
-  // Clean borderless 4-stage horizontal LLM loop (BIG 14pt labels)
   const stages = [
     ['01', 'Lean 4 Tokens'],
     ['02', 'LLM Critique'],
@@ -256,7 +237,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     if (i < 3) arrowH(s, sx + sw + 0.08, 1.45, sx + 3.12 - 0.08, C.crimsonBright, 1.7);
   });
 
-  // LEFT CARD: Crisp Native Verbatim Lean 4 Source + Grounded ProofRecord IDs (100% readable!)
   const lX = 0.65, lY = 2.04, lW = 4.92, lH = 4.60;
   box(s, lX, lY, lW, lH, { fill: C.white, border: C.ruleLight, lineWidth: 0.9 });
   box(s, lX, lY, lW, 0.07, { fill: C.obsidian });
@@ -268,7 +248,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Consolas', color: C.mutedLight, align: 'right',
   });
 
-  // Verbatim Lean 4 block (BIG 12pt Consolas!)
   box(s, lX + 0.24, lY + 0.68, lW - 0.48, 1.24, { fill: C.alabaster, border: C.ruleLight, lineWidth: 0.8 });
   box(s, lX + 0.24, lY + 0.68, 0.08, 1.24, { fill: C.obsidian });
   txt(s, '118  theorem compl_union (s t : Set α) :\n       (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=\n119    compl_sup', lX + 0.44, lY + 0.80, lW - 0.78, 1.00, 11.8, {
@@ -300,18 +279,15 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     });
   });
 
-  // CENTER CLEAN BRIDGE
   txt(s, 'SHA-256 &\nID-bound', 5.66, 3.60, 1.54, 0.68, 13.0, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, align: 'center', lineSpacingMultiple: 1.2,
   });
   arrowH(s, 5.74, 4.44, 7.12, C.crimsonBright, 2.2);
 
-  // RIGHT CARD: Crisp Native Monochrome Paper Output Stage (100% readable serif!)
   const rX = 7.22, rY = 2.04, rW = 5.46, rH = 4.60;
   box(s, rX, rY, rW, rH, { fill: C.white, border: C.crimsonBright, lineWidth: 1.1 });
   box(s, rX, rY, rW, 0.07, { fill: C.crimsonBright });
 
-  // Clean model/mode header strip
   box(s, rX + 0.24, rY + 0.22, 2.22, 0.36, { fill: C.crimson });
   txt(s, 'GPT-6.2 Astra (xhigh)', rX + 0.24, rY + 0.22, 2.22, 0.36, 10.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
@@ -321,7 +297,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', valign: 'mid',
   });
 
-  // Monochrome LaTeX-style Theorem 1 + Lemma 1 excerpt (BIG 13pt Georgia serif!)
   ruleH(s, rX + 0.24, rY + 0.74, rW - 0.48, C.ruleLight, 0.85);
   txt(s, 'The Complement of a Union', rX + 0.24, rY + 0.86, rW - 0.48, 0.42, 17.5, {
     fontFace: 'Georgia', bold: true, color: C.obsidian, align: 'center',
@@ -363,9 +338,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 03 — THREE LEAN 4 BENCHMARKS (Huge 3D visuals, ONLY 3 clean lines below!)
-// =========================================================================
 {
   const s = addCleanSlide({
     dark: false,
@@ -401,7 +373,7 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   tiers.forEach((tr, i) => {
     const x = 0.65 + i * 4.055;
     const cardW = 3.92;
-    const imgW = 3.92, imgH = 2.576; // exact 1400x920 ratio
+    const imgW = 3.92, imgH = 2.576;
 
     box(s, x, 1.18, cardW, 5.48, {
       fill: tr.hero ? C.crimsonDark : C.white,
@@ -410,10 +382,8 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     });
     box(s, x, 1.18, cardW, 0.06, { fill: tr.hero ? C.crimsonBright : C.obsidian });
 
-    // Full-bleed unobstructed 3D LLM mathematical visual
     s.addImage({ path: tr.img, x, y: 1.24, w: imgW, h: imgH });
 
-    // ONLY 3 big, effortless presenter-aid lines below each visual!
     txt(s, `${tr.num} · ${tr.title}`, x + 0.20, 4.02, 2.66, 0.42, 18.5, {
       fontFace: 'Bahnschrift', bold: true, color: tr.hero ? C.white : C.obsidian,
     });
@@ -438,9 +408,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 04 — WHY QWEN3.5-0.8B FAILS (Huge, scannable contrast — zero box clutter!)
-// =========================================================================
 {
   const s = addCleanSlide({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -450,7 +417,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'textbook prior hijack',
   });
 
-  // Top half: Giant 0.8B anchor + 3 clean hairline-separated failure points (BIG 14.5pt font!)
   txt(s, '0.8B', 0.65, 1.32, 3.30, 1.18, 66, { fontFace: 'Bahnschrift', bold: true, color: C.white });
   txt(s, 'Qwen3.5-0.8B · Disqualified', 0.65, 2.52, 3.55, 0.36, 15.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft,
@@ -476,7 +442,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     });
   });
 
-  // Bottom half: Clean Controlled Replacement Pair (huge 18pt typography!)
   ruleH(s, 0.65, 4.42, 12.03, C.darkRule, 1.0);
   txt(s, 'BENCHMARK CONFIGURATIONS', 0.65, 4.66, 10.0, 0.30, 11.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimsonSoft, charSpacing: 1.0,
@@ -505,9 +470,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 05 — QUANTITATIVE BENCHMARK (Integrated dials + native PowerPoint charts!)
-// =========================================================================
 {
   const s = addCleanSlide({
     dark: false,
@@ -516,7 +478,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'SVG operations after critique',
   });
 
-  // Clean readable legend line (replaces tiny 7.6pt footer text!)
   txt(s, '6 isolated runs (runs/summary.json)   ·   Outer crimson ring: Astra (xhigh)   ·   Inner gray ring: Terra (med)', 0.65, 0.96, 12.03, 0.28, 11.2, {
     color: C.mutedLight,
   });
@@ -536,7 +497,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     txt(s, d.sub, 2.24, d.y + 0.82, 1.68, 0.44, 10.5, { color: C.mutedLight, lineSpacingMultiple: 1.2 });
   });
 
-  // Integrated native PowerPoint charts (preserved & enlarged!)
   box(s, 4.18, 1.36, 4.34, 5.30, { fill: C.white, border: C.ruleLight, lineWidth: 0.85, chamfer: 'one' });
   s.addChart(
     pptx.ChartType.bar,
@@ -594,10 +554,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 06 — TIER 3 OUTPUT DIFF (Vector-Sharp Giant Comparison — ZERO Blurry Screenshots!)
-// Reconstructs the EXACT verbatim Tier-3 Terra vs Astra outputs at 13pt–17pt lecture-hall scale!
-// =========================================================================
 {
   const s = addCleanSlide({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -609,7 +565,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   const colW = 5.80;
 
-  // ---------------- LEFT COLUMN: GPT-6.1 TERRA (MEDIUM) ----------------
   const lX = 0.65;
   ruleH(s, lX, 1.16, colW, C.silverDark, 2.2);
   txt(s, 'GPT-6.1 Terra (medium)', lX, 1.28, 3.60, 0.36, 15.0, {
@@ -619,17 +574,14 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Consolas', bold: true, color: C.crimsonSoft, align: 'right',
   });
 
-  // Native vector reconstruction of Terra's actual Tier-3 output (BIG 13pt–14pt font!)
   box(s, lX, 1.76, colW, 3.04, { fill: C.white, border: C.darkRule, lineWidth: 1.0 });
 
-  // Top flow: Ultrafilter f -> At arbitrary index i (with highlighted corrupted glyph!)
   box(s, lX + 0.22, 1.98, 2.10, 1.38, { fill: C.alabaster, border: C.obsidian, lineWidth: 1.0 });
   txt(s, 'Ultrafilter f', lX + 0.34, 2.10, 1.86, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
   txt(s, 'Product set\nbelongs to f', lX + 0.34, 2.50, 1.86, 0.68, 12.2, { color: C.ink, lineSpacingMultiple: 1.25 });
 
   arrowH(s, lX + 2.38, 2.67, lX + 2.74, C.crimson, 2.0);
 
-  // Highlighted defect box with bright crimson frame & left stripe!
   box(s, lX + 2.80, 1.98, 2.78, 1.38, { fill: C.white, border: C.crimsonBright, lineWidth: 1.8 });
   box(s, lX + 2.80, 1.98, 0.08, 1.38, { fill: C.crimsonBright });
   txt(s, 'At arbitrary index i', lX + 2.98, 2.08, 2.50, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
@@ -639,7 +591,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Consolas', bold: true, color: C.crimson, valign: 'mid',
   });
 
-  // Terra's prose-only bottom band
   box(s, lX + 0.22, 3.56, 5.36, 1.02, { fill: C.alabaster, border: C.ruleLight, lineWidth: 1.0 });
   txt(s, 'choose: select x i for every i  (prose summary)', lX + 0.38, 3.68, 5.04, 0.34, 13.0, {
     fontFace: 'Bahnschrift', bold: true, color: C.obsidian,
@@ -648,7 +599,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     color: C.mutedLight,
   });
 
-  // 2 punchy takeaways under Terra
   const terraPts = [
     'Corrupted math token: emits eval i??(s i)',
     'Dropped expr_product_set · skips inverse-image proof',
@@ -661,7 +611,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     });
   });
 
-  // ---------------- RIGHT COLUMN: GPT-6.2 ASTRA (XHIGH) ----------------
   const rX = 6.88;
   ruleH(s, rX, 1.16, colW, C.crimsonBright, 2.5);
   txt(s, 'GPT-6.2 Astra (xhigh)', rX, 1.28, 3.60, 0.36, 15.0, {
@@ -671,10 +620,8 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Consolas', bold: true, color: C.white, align: 'right',
   });
 
-  // Native vector reconstruction of Astra's actual Tier-3 coordinate ledger (BIG 13pt–15pt math!)
   box(s, rX, 1.76, colW, 3.04, { fill: C.white, border: C.crimsonBright, lineWidth: 1.2 });
 
-  // Top row: Product space P ⊆ C_i  -->  Factor X_i (exact inverse-image pushforward!)
   box(s, rX + 0.22, 1.98, 2.30, 1.38, { fill: C.white, border: C.obsidian, lineWidth: 1.0 });
   txt(s, 'Product space · f', rX + 0.34, 2.08, 2.08, 0.32, 13.5, { fontFace: 'Bahnschrift', bold: true, color: C.obsidian });
   txt(s, 'P ⊆ Cᵢ = {u | u i ∈ s i}\n⇒ Cᵢ ∈ f (upward)', rX + 0.34, 2.48, 2.08, 0.74, 12.2, {
@@ -690,7 +637,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   });
   txt(s, 'Compact sᵢ ⇒ ∃ a, Q(i, a)', rX + 3.08, 2.88, 2.40, 0.34, 12.0, { color: C.ink });
 
-  // Astra's signature crimson-framed Axiom of Choice jump band (GIANT 15pt math!)
   box(s, rX + 0.22, 3.56, 5.36, 1.02, { fill: C.white, border: C.crimson, lineWidth: 1.8 });
   box(s, rX + 0.22, 3.56, 0.09, 1.02, { fill: C.crimson });
   txt(s, '∀ i, ∃ a, Q(i, a)', rX + 0.44, 3.78, 1.96, 0.56, 15.0, {
@@ -704,7 +650,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     fontFace: 'Bahnschrift', bold: true, color: C.crimson, align: 'right', valign: 'mid',
   });
 
-  // 2 punchy takeaways under Astra
   const astraPts = [
     'Exact pushforward law: A ∈ gᵢ ⇔ evalᵢ⁻¹(A) ∈ f',
     'Explicit ∀i, ∃a → choose → hx jump (100% Lean cov.)',
@@ -731,9 +676,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 07 — 2-PAGE MONOCHROME LATEX PDFs (Readable Page Highlights + Authentic Spread!)
-// =========================================================================
 {
   const s = addCleanSlide({
     dark: false,
@@ -742,7 +684,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: '2-page monochrome LaTeX PDF',
   });
 
-  // Left top crimson summary slab (compact & crisp)
   box(s, 0.65, 1.16, 3.64, 2.38, { fill: C.crimsonDark, chamfer: 'one' });
   box(s, 0.65, 1.16, 0.09, 2.38, { fill: C.crimsonBright });
 
@@ -754,7 +695,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     color: C.white, lineSpacingMultiple: 1.32,
   });
 
-  // Left bottom: 2 BIG readable callout cards explaining what's inside the two real pages!
   const pdfNotes = [
     ['Page 1 · Derived Proof', 'States Theorem 1, proves projection Lemma 1, and closes Tychonoff with □.'],
     ['Page 2 · Rigor & Source', 'Box-topology counterexample and Lean source listing (lines 1163–1171).'],
@@ -767,7 +707,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     txt(s, body, 0.90, ny + 0.54, 3.24, 0.72, 11.8, { color: C.ink, lineSpacingMultiple: 1.30 });
   });
 
-  // Right: Authentic monochrome A4 Tychonoff spread (1407x1953 ratio 0.72043 -> 3.92" x 5.44")
   const cardH = 5.44, cardW = 3.919;
   s.addImage({ path: R('paper-gallery-p1.png'), x: 4.60, y: 1.14, w: cardW, h: cardH });
   s.addImage({ path: R('paper-gallery-p2.png'), x: 8.76, y: 1.14, w: cardW, h: cardH });
@@ -779,9 +718,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 08 — SAFETY GATE & BOUNDARIES (Big readable JSON diff + 3 crisp boundaries!)
-// =========================================================================
 {
   const s = addCleanSlide({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -791,7 +727,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'real catch & boundaries',
   });
 
-  // Enlarged verbatim JSON diff (11.2pt Consolas — effortless to read from back row!)
   box(s, 0.65, 1.24, 5.26, 2.66, { fill: C.darkCode, border: C.crimsonBright, lineWidth: 1.0 });
   box(s, 0.65, 1.24, 0.09, 2.66, { fill: C.crimsonBright });
   txt(s, 'RAW TERRA v2  ·  BLOCKED (6 ERRORS)', 0.90, 1.38, 4.86, 0.30, 11.2, {
@@ -802,13 +737,11 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   });
   txt(s, 'Raw errors preserved in JSON', 0.90, 3.48, 4.86, 0.28, 10.8, { color: C.crimsonSoft });
 
-  // Center arrow
   txt(s, '1-step\nrepair', 5.96, 1.86, 1.16, 0.62, 11.8, {
     fontFace: 'Bahnschrift', bold: true, color: C.white, align: 'center', lineSpacingMultiple: 1.14,
   });
   arrowH(s, 6.04, 2.62, 7.04, C.white, 2.0);
 
-  // Right repaired JSON block
   box(s, 7.14, 1.24, 5.54, 2.66, { fill: C.darkCode, border: C.silverDark, lineWidth: 0.95 });
   box(s, 7.14, 1.24, 0.09, 2.66, { fill: C.white });
   txt(s, 'REPAIRED DRAFT  ·  0 ERRORS · 100% COV.', 7.38, 1.38, 5.14, 0.30, 11.2, {
@@ -821,7 +754,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     color: C.silverDark,
   });
 
-  // Bottom 3 clean, big-font boundaries (zero paragraphs!)
   ruleH(s, 0.65, 4.34, 12.03, C.darkRule, 0.9);
   const lims = [
     ['01 · Pinned Corpus', 'Verbatim Mathlib4 today;\nlive Lean InfoTree is next.'],
@@ -844,11 +776,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 09 — NEW: FIRST PILOT (n = 5) — WHY SEQUENTIAL 6-PDF READING FAILED
-// Light Alabaster visual breakdown directly motivating the Slide 10 methodology pivot!
-// (Zero fabricated numeric scores — purely honest pilot feasibility findings.)
-// =========================================================================
 {
   const s = addCleanSlide({
     dark: false,
@@ -857,7 +784,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'six PDFs in one sitting was impractical',
   });
 
-  // Top visual strip: n = 5 anchor + 6 sequential PDF chain visibly escalating into overload
   box(s, 0.65, 1.18, 12.03, 1.56, { fill: C.white, border: C.ruleLight, lineWidth: 0.9 });
   box(s, 0.65, 1.18, 0.10, 1.56, { fill: C.crimson });
 
@@ -887,7 +813,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     if (i < 5) arrowH(s, sx + 1.38, 2.18, sx + 1.56, i >= 3 ? C.crimson : C.mutedLight, 1.3);
   });
 
-  // Middle: 3 crystal-clear reasons why sequential all-6 reading proved unfeasible
   const problems = [
     ['Reading load', 'Twelve pages of formal proofs in one sitting were impractical for this pilot.', C.obsidian],
     ['Carry-over risk', 'The first explanation can teach readers the key step before they read the second.', C.crimson],
@@ -906,7 +831,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     });
   });
 
-  // Bottom pivot callout bridging directly into Slide 10's redesigned methodology
   box(s, 0.65, 5.62, 12.03, 0.94, { fill: C.obsidian, chamfer: 'one' });
   box(s, 0.65, 5.62, 0.11, 0.94, { fill: C.crimsonBright });
   s.addText(
@@ -925,9 +849,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 10 — REDESIGNED HUMAN EVALUATION PLAN (Dark Obsidian — clean L/D alternation!)
-// =========================================================================
 {
   const s = addCleanSlide({
     bgImage: R('three-llm_dark_grid.jpg'),
@@ -937,7 +858,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'testing the 6 PDFs at small N',
   });
 
-  // Clean top blinding banner
   box(s, 0.65, 1.16, 12.03, 0.68, { fill: C.darkSurface, border: C.crimsonBright, lineWidth: 0.95, chamfer: 'one' });
   box(s, 0.65, 1.16, 0.09, 0.68, { fill: C.crimsonBright });
   s.addText(
@@ -948,10 +868,8 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     { x: 0.92, y: 1.24, w: 11.50, h: 0.52, margin: 0, valign: 'mid' }
   );
 
-  // Middle two clean track cards
   const pY = 2.04, pH = 2.92, pW = 5.84;
 
-  // Track A — Students
   box(s, 0.65, pY, pW, pH, { fill: C.darkSurface, border: C.darkRule, lineWidth: 0.9 });
   box(s, 0.65, pY, pW, 0.07, { fill: C.white });
 
@@ -983,7 +901,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     color: C.silverDark, lineSpacingMultiple: 1.34,
   });
 
-  // Track B — Teachers / Faculty
   const rX = 6.84;
   box(s, rX, pY, pW, pH, { fill: C.darkSurface, border: C.crimsonBright, lineWidth: 0.95 });
   box(s, rX, pY, pW, 0.07, { fill: C.crimsonBright });
@@ -1015,7 +932,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     color: C.silverDark, lineSpacingMultiple: 1.34,
   });
 
-  // Bottom 3 clean, readable small-N controls
   const controls = [
     ['Reading order', 'Rotate proof order and alternate which model appears first.'],
     ['Per-theorem scores', 'Compare student scores by theorem. Pair the teachers’ ratings within each theorem.'],
@@ -1039,9 +955,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
   );
 }
 
-// =========================================================================
-// SLIDE 11 — CLEAN ALABASTER SOURCES & AI DISCLOSURE (Perfect L/D Alternation!)
-// =========================================================================
 {
   const s = addCleanSlide({
     dark: false,
@@ -1050,7 +963,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     accentTitle: 'Generative AI disclosure',
   });
 
-  // Left: Large readable clickable sources
   ruleH(s, 0.65, 1.24, 1.10, C.obsidian, 2.2);
   txt(s, 'SOURCES', 0.65, 1.40, 4.00, 0.30, 11.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.crimson, charSpacing: 1.1,
@@ -1076,7 +988,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
 
   ruleV(s, 6.48, 1.24, 4.10, C.ruleLight, 0.9);
 
-  // Right: Large, crystal-clear AI role matrix
   ruleH(s, 6.84, 1.24, 1.10, C.crimson, 2.2);
   txt(s, 'GENERATIVE AI ROLES', 6.84, 1.40, 4.50, 0.30, 11.5, {
     fontFace: 'Bahnschrift', bold: true, color: C.obsidian, charSpacing: 1.1,
@@ -1094,7 +1005,6 @@ function addCleanSlide({ bgImage = null, dark = false, num, title, accentTitle =
     txt(s, detail, 8.80, y - 0.02, 3.88, 0.86, 11.8, { color: C.ink, lineSpacingMultiple: 1.30 });
   });
 
-  // Clean integrity closing strip
   box(s, 0.65, 5.76, 12.03, 0.68, { fill: C.crimsonDark, chamfer: 'one' });
   box(s, 0.65, 5.76, 0.09, 0.68, { fill: C.crimsonBright });
   txt(s, 'Mathlib4 c2eaf80   ·   Run data in summary.json   ·   6 two-page manuscripts', 0.96, 5.88, 11.44, 0.44, 12.2, {

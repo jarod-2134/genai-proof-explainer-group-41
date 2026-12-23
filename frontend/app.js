@@ -19,27 +19,24 @@ const state = {
   activeView: "generate",
   selectedProofId: "tier1_compl_union",
   selectedModelKey: "gpt-6.2-astra|xhigh",
-  blindedSlot: "paper-a", // "paper-a" | "paper-b"
+  blindedSlot: "paper-a",
   blindedMode: false,
-  selectedDraft: "revised", // "initial" | "revised" | "repaired"
-  stageFormat: "paper", // "paper" | "interactive"
+  selectedDraft: "revised",
+  stageFormat: "paper",
   stepIndex: -1,
   probeSelections: {},
   hoveredProofRef: null,
   pinnedProofRef: null,
   liveResult: null,
   validatorDemoResult: null,
-  // Cached view fingerprints to avoid redundant DOM rebuilds
   renderedCompareProofId: null,
   renderedQwen: false,
   paperFrames: new Map(),
-  // Pre-indexed proof lookup maps for O(1) hover highlighting
   eventsByProof: new Map(),
-  // Human study state (supports redesigned 6-PDF blinded protocol + interactive SVG arm)
   study: {
     started: false,
     finished: false,
-    track: "student_pdf", // "student_pdf" | "teacher_pdf" | "interactive_svg"
+    track: "student_pdf",
     participantCode: "S01",
     groupOrArm: "Group 1",
     rotation: 0,
@@ -133,8 +130,6 @@ function getCurrentPaperUrls(proof) {
   };
 }
 
-/* ---------- Navigation & Proof Strip ---------- */
-
 function initNav() {
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -155,7 +150,6 @@ function initNav() {
     pop.hidden = true;
   });
 
-  // Fast keyboard shortcuts (ignored while typing inside inputs/textareas)
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -212,7 +206,6 @@ function initNav() {
 function switchView(viewName) {
   const studyView = isRole(viewName) || viewName === "study";
   if (studyView && viewName !== currentStudy) {
-    // Keep each form and its unsent answers when switching roles.
     const root = document.getElementById("studyRoot");
     studyTabs.set(currentStudy, {session: state.study, form: root.firstElementChild});
     const saved = studyTabs.get(viewName);
@@ -231,7 +224,6 @@ function switchView(viewName) {
   document.querySelectorAll(".view").forEach((v) => {
     v.classList.toggle("active", v.id === `view-${state.activeView}`);
   });
-  // Hide proof strip on Qwen / Study views where it isn't needed for a calmer UI
   document.getElementById("proofBar").hidden = viewName !== "explorer" && viewName !== "compare";
   renderActiveView();
 }
@@ -277,8 +269,6 @@ function updateProofBarActive() {
     btn.classList.toggle("active", btn.dataset.proofId === state.selectedProofId);
   });
 }
-
-/* ---------- Explorer Left Rail (Minimal + Progressive Disclosure) ---------- */
 
 function renderFormalRail() {
   const rail = document.getElementById("formalRail");
@@ -538,8 +528,6 @@ async function runLivePlanner(proof) {
   state.liveResult = await res.json();
   renderFormalRail();
 }
-
-/* ---------- Explorer Right Stage (Instant Paper Pool + Fast Interactive SVG) ---------- */
 
 function buildToolbarHtml(proof, run) {
   const paperInfo = getCurrentPaperUrls(proof);
@@ -962,8 +950,6 @@ function initExamples(loadExample) {
   }
 }
 
-/* ---------- View 2: Controlled Comparison (Astra vs. Terra) ---------- */
-
 function renderCompareView() {
   const proof = getSelectedProof();
   if (state.renderedCompareProofId === proof.proofId) return;
@@ -1060,8 +1046,6 @@ function renderCompareView() {
   }
 }
 
-/* ---------- View 3: Qwen3.5-0.8B Failure Case ---------- */
-
 function renderQwenView() {
   if (state.renderedQwen) return;
   state.renderedQwen = true;
@@ -1087,8 +1071,6 @@ function renderQwenView() {
     </table></div>
   `;
 }
-
-/* ---------- View 4: Human Study (Blinded 6-PDF Crossover + Teacher Paired + SVG Arm) ---------- */
 
 function getSvgStudyCondition(arm, trialIdx) {
   const table = {
@@ -1432,7 +1414,6 @@ function renderStudyView() {
 
   if (st.track !== "interactive_svg") return renderPaperTrial(root, st, proof);
 
-  // Track 3: Interactive SVG vs. Reviewed Text
   const condition = getSvgStudyCondition(st.groupOrArm, st.trialIndex);
   const isText = condition === "reviewed_text";
   const run = isText ? null : getRun(proof.proofId, condition);
@@ -1563,7 +1544,6 @@ async function main() {
   selectTrack("student_pdf");
   if (isRole(studyRole) || studyRole === "entry") switchView(studyRole);
 
-  // Pre-index events by proofId -> Map(eventId -> event) for O(1) hover highlighting
   for (const p of state.bootstrap.proofs) {
     state.eventsByProof.set(p.proofId, new Map(p.events.map((e) => [e.id, e])));
   }

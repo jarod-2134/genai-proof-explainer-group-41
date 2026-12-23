@@ -1,8 +1,3 @@
-/**
- * Deterministic RenderPlan -> SVG renderer (v1.0.0).
- * Purely declarative: translates validated JSON primitives into SVG DOM elements.
- * Never evaluates generated code.
- */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -15,9 +10,6 @@ const BADGE_STYLE = {
   warning: { fill: "#FFFFFF", stroke: "#9E181E", text: "#8C161B" },
 };
 
-// Cohesive Alabaster / Obsidian / Lacquer-Crimson palette mapper:
-// Normalizes legacy pastel blue/pink/lavender/sage/peach fills from saved runs
-// without ever altering the immutable runs/*.json files.
 const LEGACY_FOCAL_FILLS = new Set(["#eeebf4", "#e9e6ef", "#f3eef8", "#fbeaea", "#f8e8ec", "#f2edf7"]);
 
 function normalizeHex(raw) {
@@ -32,17 +24,11 @@ function mapSurfaceFill(raw, fallback = "#FFFFFF") {
   const c = normalizeHex(raw);
   if (!c) return fallback;
   if (c === "none" || c === "transparent") return c;
-  // Legacy pastel blues -> crisp pure architectural white
   if (["#dde8ef", "#eef2f4", "#dcebf2", "#e8eff4", "#dbe8f0", "#e6eef5", "#f0f4f8"].includes(c)) return "#FFFFFF";
-  // Legacy pastel sage/greens -> quiet warm alabaster stone
   if (["#e3ecdf", "#e8f0e6", "#edf4ea", "#e6efe2", "#f7f8f5", "#f6f7f4"].includes(c)) return "#F3F2EE";
-  // Legacy pastel pinks/lavenders/plums -> crisp pure white (paired with crimson frame & left bar)
   if (LEGACY_FOCAL_FILLS.has(c)) return "#FFFFFF";
-  // Legacy pastel peach/ochre/tan -> clean architectural warm stone
   if (["#f6ebe3", "#ece5dc", "#f7efe6", "#f5ece2", "#f2f1ed"].includes(c)) return "#EFECE8";
-  // Pure/near-white stays crisp white
   if (["#ffffff", "#fff", "#fcfcfa", "#fafaf8", "#f9faf8"].includes(c)) return "#FFFFFF";
-  // Dark fills -> obsidian or lacquer crimson
   if (["#265d70", "#3d6273", "#1f2d36", "#25343d"].includes(c)) return "#141215";
   if (["#5b527a", "#a45b2a", "#b85a3a", "#9f2d2d", "#854318"].includes(c)) return "#8C161B";
   return raw;
@@ -51,9 +37,7 @@ function mapSurfaceFill(raw, fallback = "#FFFFFF") {
 function mapStrokeColor(raw, isAccent = false) {
   const c = normalizeHex(raw);
   if (!c) return isAccent ? "#8C161B" : "#1E1C20";
-  // Legacy accent tones (ochre, terracotta, plum, danger) -> deep lacquer crimson
   if (["#b85a3a", "#a45b2a", "#9f2d2d", "#854318", "#5b527a", "#853d22", "#7f2020"].includes(c)) return "#8C161B";
-  // Legacy teal/slate structural borders -> crisp dark obsidian/charcoal
   if (["#265d70", "#3d6273", "#1f4b5b", "#25343d", "#1f2d36", "#2c6745", "#205035"].includes(c)) {
     return isAccent ? "#8C161B" : "#1E1C20";
   }
@@ -151,7 +135,6 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
     "aria-label": renderPlan.planId || "Mathematical proof visualization",
   });
 
-  // Arrowhead markers
   const defs = el("defs");
   const markerId = `arrow-${uniqueSuffix}`;
   const marker = el("marker", {
@@ -167,11 +150,9 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
   defs.appendChild(marker);
   svg.appendChild(defs);
 
-  // Crisp alabaster architectural stage
   const bg = el("rect", { x: 0, y: 0, width, height, fill: "#FAFAF8" });
   svg.appendChild(bg);
 
-  // Determine visibility and highlights from step + probes
   const steps = Array.isArray(renderPlan.steps) ? renderPlan.steps : [];
   const visSets = steps.map((s) => new Set(Array.isArray(s.visibleIds) ? s.visibleIds : [])).filter((s) => s.size > 0);
   const allStepVis = new Set();
@@ -180,7 +161,6 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
 
   let activeStep = stepIndex >= 0 && stepIndex < steps.length ? steps[stepIndex] : null;
   if (!activeStep && isMultipage && steps.length > 0) {
-    // Prevent overlapping stacked pages when in overview mode for multipage registers
     activeStep = steps[steps.length - 1];
   }
 
@@ -207,20 +187,17 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
     (opt.highlightIds || []).forEach((id) => highlightIds.add(id));
   }
 
-  // Build group lookup for semantic highlighting
   const groupMembers = new Map();
   for (const op of renderPlan.operations) {
     if (op.tool === "group" && Array.isArray(op.memberIds)) {
       groupMembers.set(op.id, op.memberIds);
     }
   }
-  // Expand highlighted group IDs to members
   for (const gid of [...highlightIds]) {
     const members = groupMembers.get(gid);
     if (members) members.forEach((m) => highlightIds.add(m));
   }
 
-  // Render operations in stable z-order: frame -> region -> curve -> arrow -> point -> badge -> text
   const layerOrder = { frame: 1, region: 2, curve: 3, arrow: 4, point: 5, badge: 6, text: 7, group: 99 };
   const sortedOps = [...renderPlan.operations].sort(
     (a, b) => (layerOrder[a.tool] || 50) - (layerOrder[b.tool] || 50)
@@ -430,7 +407,6 @@ export function renderPlanToSvg(container, renderPlan, options = {}) {
       });
     }
 
-    // Native SVG tooltip + interactive cross-highlighting
     const title = el("title");
     title.textContent = `${op.id} (${op.tool}) → Lean ref: ${op.proofRef || "none"}`;
     g.appendChild(title);

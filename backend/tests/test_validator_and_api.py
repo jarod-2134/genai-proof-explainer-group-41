@@ -121,7 +121,6 @@ class ProofExplanationStudioTests(unittest.TestCase):
         self.assertEqual(summary["totalRuns"], 6)
         self.assertIn("gpt-6.2-astra (xhigh)", summary["byModel"])
         self.assertIn("gpt-6.1-terra (medium)", summary["byModel"])
-        # Astra passed 3/3 cleanly on both initial and revised drafts
         self.assertEqual(summary["byModel"]["gpt-6.2-astra (xhigh)"]["revisedPassCount"], 3)
 
     def test_http_server_endpoints(self) -> None:
@@ -141,7 +140,6 @@ class ProofExplanationStudioTests(unittest.TestCase):
                 html = resp.read().decode("utf-8")
                 self.assertIn("Proof Explanation Studio", html)
 
-            # Test replay planner endpoint
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/generate",
                 data=json.dumps({"proofId": "tier3_tychonoff_ultrafilter", "learnerBrief": "Test", "mode": "replay"}).encode("utf-8"),
@@ -153,7 +151,6 @@ class ProofExplanationStudioTests(unittest.TestCase):
                 self.assertEqual(out["modeUsed"], "cached_replay")
                 self.assertTrue(out["validation"]["acceptedForRender"])
 
-            # Test consent enforcement on study submit
             req_no_consent = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/study/submit",
                 data=json.dumps({"consentGiven": False}).encode("utf-8"),

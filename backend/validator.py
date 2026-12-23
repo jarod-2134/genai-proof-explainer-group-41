@@ -69,7 +69,6 @@ def validate_run_bundle(
     ancestors = _scope_ancestors(proof)
     hyp_scope = _hyp_scope_map(proof)
 
-    # 1. Schema version & proof hash binding
     schema_ok = (
         proposal.get("schemaVersion") == SCHEMA_VERSION
         and plan.get("schemaVersion") == SCHEMA_VERSION
@@ -95,7 +94,6 @@ def validate_run_bundle(
         })
     checks["proofHashMatch"] = hash_ok
 
-    # 2. Proposal required fields
     req_prop_fields = [
         "proposalId", "modelId", "reasoningEffort", "world", "medium",
         "narrativeSummary", "coreInsight", "correspondence", "claims", "limits", "alternatives",
@@ -108,7 +106,6 @@ def validate_run_bundle(
         })
     checks["proposalFieldsComplete"] = len(missing_prop) == 0
 
-    # 3. Correspondence IDs, kinds, provenance, and scope discipline
     corr_list = proposal.get("correspondence", [])
     corr_refs_ok = True
     corr_scope_ok = True
@@ -165,7 +162,6 @@ def validate_run_bundle(
     checks["correspondenceRefsValid"] = corr_refs_ok
     checks["scopeDisciplineValid"] = corr_scope_ok
 
-    # 4. Claims check (formalRefIds, provenance, quantifier preservation)
     claims_list = proposal.get("claims", [])
     claims_ok = True
     quantifier_preserved_count = 0
@@ -210,7 +206,6 @@ def validate_run_bundle(
                 })
     checks["claimsGroundedValid"] = claims_ok
 
-    # 5. RenderPlan operations, canvas bounds, and references
     canvas = plan.get("canvas", {})
     canvas_ok = canvas.get("width") == CANVAS_WIDTH and canvas.get("height") == CANVAS_HEIGHT
     if not canvas_ok:
@@ -291,7 +286,6 @@ def validate_run_bundle(
                         warnings.append({"code": "PARAM_OUT_OF_BOUNDS", "message": f"Operation '{oid}' param '{k}'={op[k]} outside [{lo}, {hi}]."})
     checks["renderOperationsValid"] = ops_ok
 
-    # 6. Steps & Probes check
     steps = plan.get("steps", [])
     steps_ok = True
     if not isinstance(steps, list) or len(steps) == 0:
@@ -331,7 +325,6 @@ def validate_run_bundle(
                     errors.append({"code": "UNKNOWN_PROBE_OP_ID", "message": f"Probe[{idx}].options[{oidx}] unknown op ID '{oid}'."})
     checks["probesValid"] = probes_ok
 
-    # 7. Check ToolRequests structure
     tr_ok = True
     for idx, tr in enumerate(tool_requests):
         for req_k in ["requestId", "capabilityName", "intendedOperation", "whyNeeded", "requiredMathChecks", "fallbackUsed"]:
@@ -340,7 +333,6 @@ def validate_run_bundle(
                 warnings.append({"code": "INCOMPLETE_TOOL_REQUEST", "message": f"ToolRequest[{idx}] missing '{req_k}'."})
     checks["toolRequestsWellFormed"] = tr_ok
 
-    # 8. Opaque compression disclosure check
     opaque_events = [ev["id"] for ev in proof.get("events", []) if ev.get("opaqueCompression")]
     opaque_covered = all(eid in covered_event_ids for eid in opaque_events)
     if opaque_events and not opaque_covered:
@@ -350,13 +342,11 @@ def validate_run_bundle(
         })
     checks["opaqueCompressionAddressed"] = opaque_covered
 
-    # 9. Limits and alternatives disclosure
     if len(proposal.get("limits", [])) == 0:
         warnings.append({"code": "NO_LIMITS_STATED", "message": "Analogy limits list is empty."})
     if len(proposal.get("alternatives", [])) == 0:
         warnings.append({"code": "NO_ALTERNATIVES_STATED", "message": "No alternative explanatory worlds proposed."})
 
-    # Compute deterministic metrics
     expr_coverage = round(len(covered_expr_ids) / max(1, len(expr_ids)), 3)
     event_coverage = round(len(covered_event_ids) / max(1, len(event_ids)), 3)
     quantifier_rate = round(quantifier_preserved_count / max(1, len(claims_list)), 3)

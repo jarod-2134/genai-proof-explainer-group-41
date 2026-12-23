@@ -30,8 +30,6 @@ DEMO_PROOF_PREFIX: dict[str, str] = {
     "tier3_tychonoff_ultrafilter": "T3_Tychonoff",
 }
 
-# Balanced deterministic blinding assignment matching Student Group 1 (T-A-T) & Group 2 (A-T-A)
-# and Teacher Odd (A->B) & Even (B->A) counterbalancing.
 BLINDING_MAP: dict[str, dict[str, str]] = {
     "tier1_compl_union": {
         "paper-a": "gpt-6.1-terra-medium",
@@ -83,7 +81,6 @@ def _e(val: Any) -> str:
 def _format_prose(val: Any) -> str:
     """Escape HTML while preserving LaTeX $...$ / $$...$$ for KaTeX and converting `code` ticks."""
     text = _e(val)
-    # Convert markdown inline code `foo` outside math cleanly to monospace <code>
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     return text
 
@@ -193,13 +190,11 @@ def build_paper_html(
         cm_ital = "/vendor/katex/fonts/KaTeX_Main-Italic.woff2"
         cm_bi = "/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2"
 
-    # Sections before main theorem
     intro_sections_html = []
     for sec in paper.get("sections", []):
         paras = "".join(f"<p>{_format_prose(p)}</p>" for p in sec.get("paragraphs", []))
         intro_sections_html.append(f'<section class="academic-sec"><h2>{_format_prose(sec.get("heading", ""))}</h2>{paras}</section>')
 
-    # Theorem block
     thm = paper.get("theorem") or {}
     thm_attr = f' <span class="thm-attr">({_format_prose(thm["attribution"])})</span>' if thm.get("attribution") else ""
     thm_disp = (
@@ -208,7 +203,6 @@ def build_paper_html(
         else ""
     )
 
-    # Lemmas
     lemmas_html = []
     for lem in paper.get("lemmas", []) or []:
         ltitle = f' <span class="thm-attr">({_format_prose(lem["title"])})</span>' if lem.get("title") else ""
@@ -225,7 +219,6 @@ def build_paper_html(
             f"</div>{lproof}"
         )
 
-    # Main proof paragraphs
     proof_paras = (paper.get("proof") or {}).get("paragraphs", []) or []
     proof_html_parts = []
     for idx, para in enumerate(proof_paras):
@@ -237,7 +230,6 @@ def build_paper_html(
     if is_submission:
         _insert_paper_figure(paper, proof_html_parts)
 
-    # Remarks
     remarks_html = []
     for rem in paper.get("remarks", []) or []:
         rtitle = f' ({_format_prose(rem["title"])})' if rem.get("title") else ""
@@ -246,7 +238,6 @@ def build_paper_html(
             f'{_format_prose(rem.get("body", ""))}</p>'
         )
 
-    # Formal alignment booktabs table
     align_rows = []
     for row in paper.get("formalAlignment", []) or []:
         align_rows.append(
@@ -257,7 +248,6 @@ def build_paper_html(
             f"</tr>"
         )
 
-    # Numbered References
     refs_html = "".join(
         f'<li><span class="ref-num">[{i}]</span> {_format_prose(ref)}</li>'
         for i, ref in enumerate(paper.get("references", []) or [], start=1)
@@ -803,7 +793,6 @@ def _write_demo_study_packets() -> None:
         lines.append("")
         return "\n".join(lines)
 
-    # Student Group 1: T1 Paper A, T2 Paper A, T3 Paper A (unblinded: Terra -> Astra -> Terra)
     g1 = [
         "# Student Study Packet — Group 1 (Blinded Crossover)",
         "",
@@ -822,7 +811,6 @@ def _write_demo_study_packets() -> None:
     ]
     (packets_dir / "student_group_1_packet.md").write_text("\n".join(g1), encoding="utf-8")
 
-    # Student Group 2: T1 Paper B, T2 Paper B, T3 Paper B (unblinded: Astra -> Terra -> Astra)
     g2 = [
         "# Student Study Packet — Group 2 (Blinded Crossover)",
         "",
@@ -841,7 +829,6 @@ def _write_demo_study_packets() -> None:
     ]
     (packets_dir / "student_group_2_packet.md").write_text("\n".join(g2), encoding="utf-8")
 
-    # Teacher / Expert Paired Evaluation Packet (Odd: A -> B, Even: B -> A)
     teacher = [
         "# Teacher / Mathematician Paired Review Packet (Blinded A vs. B)",
         "",
@@ -911,7 +898,6 @@ def build_demo_pack(runs: list[dict[str, Any]] | None = None) -> dict[str, Any]:
             meta["modelSlug"] = slug
             blinded_entries.append(meta)
 
-            # Copy clean unblinded PDF into demo/unblinded_pdfs/ for instructor inspection
             src_unblinded = PAPERS_DIR / proof_id / f"{slug}.pdf"
             model_short = "Terra_medium" if "terra" in slug else "Astra_xhigh"
             dst_unblinded = unblinded_pdf_dir / f"{prefix}_{model_short}.pdf"

@@ -1,9 +1,3 @@
-/**
- * Captures authentic high-DPI zoomed spotlights of:
- *   1. Real Studio Lean 4 Source + ProofRecord Grounding rail (zoom-lean-grounding.png)
- *   2. Real Studio Model Switcher + Compiled 2-page Paper stage (zoom-paper-stage.png)
- *   3. Surgical zoomed crops of Terra vs. Astra Tier-3 Tychonoff SVG worlds (svg-terra-crop.png, svg-astra-crop.png)
- */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -73,7 +67,6 @@ const pyServer = spawn('python', ['-m', 'backend.server', '--host', '127.0.0.1',
   stdio: 'pipe',
 });
 
-// Auxiliary harness serving exact zoomed SVG viewBox crops via real frontend/svg_renderer.js + runs/
 const harnessServer = http.createServer((req, res) => {
   const u = new URL(req.url || '/', 'http://127.0.0.1');
   if (u.pathname === '/svg_renderer.js') {
@@ -133,7 +126,6 @@ try {
   await waitForServer(`http://127.0.0.1:${PORT}/api/bootstrap`);
   console.log(`Local Studio server ready on :${PORT}; SVG harness on :${hPort}`);
 
-  // 1. Capture live Studio at 2x Retina (1600x940 -> 3200x1880) and extract two crisp, zoomed spotlights
   const rawStudio = path.join(OUT_DIR, '_raw_studio_2x.png');
   await captureViewport(tmpProfile, `http://127.0.0.1:${PORT}/`, 1600, 940, 2, rawStudio, 16, 130);
 
@@ -159,7 +151,6 @@ print('zoom-paper-stage:', Image.open(r'${zoomRightOut}').size)
   await execFileAsync('python', ['-c', pyCropStudio], { timeout: 15000 });
   fs.unlinkSync(rawStudio);
 
-  // 2. Surgical zoomed crops of Terra vs. Astra Tier-3 Tychonoff SVG worlds (zero dead header/footer slop!)
   const crops = [
     { proof: 'tier3_tychonoff_ultrafilter', model: 'gpt-6.1-terra-medium', vb: '12 136 776 274', w: 1164, h: 411, out: 'svg-terra-crop.png' },
     { proof: 'tier3_tychonoff_ultrafilter', model: 'gpt-6.2-astra-xhigh',  vb: '16 68 768 302',  w: 1152, h: 453, out: 'svg-astra-crop.png' },
