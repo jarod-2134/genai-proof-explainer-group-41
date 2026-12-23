@@ -14,7 +14,7 @@ cd genai-proof-explainer-group-41
 python -m backend.server --host 127.0.0.1 --port 8000
 ```
 
-Open [the Studio](http://127.0.0.1:8000) to explore proofs or compare models. [Demo](demo/README.md)
+Open [the Studio](http://127.0.0.1:8000) to explore proofs or compare models. [Demo](demo/)
 
 For live generation, set `OPENAI_API_KEY` or `$env:STUDIO_USE_CODEX = '1'` (PowerShell, signed-in Codex CLI) before startup. Generate sends your Lean code and learner brief to the selected provider without compiling the code.
 
