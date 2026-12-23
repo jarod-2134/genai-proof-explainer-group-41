@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from . import live, study
 from .paper_builder import (
     BLINDING_MAP,
     DEMO_DIR,
@@ -99,9 +100,7 @@ class _ResponseCache:
                 "blindingMap": BLINDING_MAP,
                 "qwenBaseline": load_qwen_baseline(),
                 "studyProtocol": load_reviewed_baselines(),
-                "studyResponseCount": (
-                    len(list(STUDY_RESPONSES_DIR.glob("*.json"))) if STUDY_RESPONSES_DIR.exists() else 0
-                ),
+                "studyCounts": study.counts(STUDY_RESPONSES_DIR),
             }
             self._bootstrap_obj = obj
             self._json_entries.clear()
@@ -275,6 +274,15 @@ class StudioHandler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length)
         return json.loads(raw.decode("utf-8"))
 
+    def _local_live_request(self) -> bool:
+        host = self.headers.get("Host", "")
+        origin = self.headers.get("Origin")
+        return (
+            self.client_address[0] in {"127.0.0.1", "::1"}
+            and bool(re.fullmatch(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?", host, re.IGNORECASE))
+            and (origin is None or origin == f"http://{host}")
+        )
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
@@ -282,6 +290,31 @@ class StudioHandler(BaseHTTPRequestHandler):
         force_refresh = qs.get("refresh", ["0"])[0] == "1"
 
         try:
+            if path == "/api/live" or path.startswith("/api/live/"):
+                if not self._local_live_request():
+                    self._send_json({"error": "Live generation is available from the local Studio."}, HTTPStatus.FORBIDDEN)
+                    return
+                if path == "/api/live":
+                    self._send_json(live.generation_settings())
+                    return
+                match = re.fullmatch(r"/api/live/([a-f0-9]{32})(?:/(paper\.(?:html|pdf)))?", path)
+                if not match:
+                    self._send_json({"error": "Unknown generated result."}, HTTPStatus.NOT_FOUND)
+                    return
+                run_id, filename = match.groups()
+                folder = live.LIVE_DIR / run_id
+                if not (folder / "result.json").is_file():
+                    self._send_json({"error": "Generated result was not found on this computer."}, HTTPStatus.NOT_FOUND)
+                    return
+                headers = None
+                if filename == "paper.pdf":
+                    headers = {"Content-Disposition": 'attachment; filename="proof-explanation.pdf"'}
+                if filename == "paper.html":
+                    headers = {"Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                               "script-src 'self' 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'"}
+                self._send_file(folder / (filename or "result.json"), cache_control="no-store", extra_headers=headers)
+                return
+
             if path == "/api/health":
                 self._send_json({"ok": True, "codexCliAvailable": codex_cli_available()})
                 return
@@ -463,12 +496,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/study/responses":
-                STUDY_RESPONSES_DIR.mkdir(parents=True, exist_ok=True)
-                items = [
-                    json.loads(f.read_text(encoding="utf-8"))
-                    for f in sorted(STUDY_RESPONSES_DIR.glob("*.json"))
-                ]
-                self._send_json({"count": len(items), "responses": items})
+                self._send_json({"count": study.counts(STUDY_RESPONSES_DIR)["total"]})
                 return
 
             # Serve bundled fonts with long-lived immutable cache headers
@@ -501,7 +529,21 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = parsed.path
 
         try:
+            if path == "/api/live" and (
+                not self._local_live_request() or self.headers.get_content_type() != "application/json"
+            ):
+                self._send_json({"error": "Send generation requests from the local Studio."}, HTTPStatus.FORBIDDEN)
+                return
             body = self._read_json_body()
+
+            if path == "/api/live":
+                if not isinstance(body, dict):
+                    raise ValueError("Expected a JSON object with Lean code and model settings.")
+                result = live.generate_explanation(
+                    body.get("source"), body.get("model"), body.get("effort"), body.get("audience", ""),
+                )
+                self._send_json(result, HTTPStatus.CREATED)
+                return
 
             if path == "/api/validate":
                 proof_id = body.get("proofId")
@@ -534,7 +576,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/study/submit":
-                if not body.get("consentGiven"):
+                if body.get("consentGiven") is not True:
                     self._send_json(
                         {"error": "Explicit informed consent is required before saving responses."},
                         HTTPStatus.BAD_REQUEST,
@@ -544,22 +586,25 @@ class StudioHandler(BaseHTTPRequestHandler):
                 code = _sanitize_participant_code(body.get("participantCode", ""))
                 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
                 record = {
-                    "schemaVersion": "1.1.0",
+                    "schemaVersion": "2.0.0",
                     "participantCode": code,
                     "submittedAt": datetime.now(timezone.utc).isoformat(),
                     "consentGiven": True,
-                    "studyTrack": body.get("studyTrack", "student_pdf"),
+                    "studyTrack": body["studyTrack"],
                     "background": body.get("background", {}),
                     "counterbalanceArm": body.get("counterbalanceArm", "Group 1"),
                     "trials": body.get("trials", []),
                 }
-                out_path = STUDY_RESPONSES_DIR / f"{stamp}_{code}.json"
-                out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                if record["studyTrack"] == "interactive_svg":
+                    out_path = STUDY_RESPONSES_DIR / f"{stamp}_{code}.json"
+                    out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                else:
+                    out_path = study.save(STUDY_RESPONSES_DIR, record)
                 _CACHE.invalidate_dynamic()
                 self._send_json(
                     {
                         "saved": True,
-                        "file": str(out_path.relative_to(ROOT_DIR)).replace("\\", "/"),
+                        "file": f"runs/study_responses/{out_path.name}",
                         "participantCode": code,
                     },
                     HTTPStatus.CREATED,
@@ -567,11 +612,14 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return
 
             self._send_json({"error": "Unknown POST endpoint"}, HTTPStatus.NOT_FOUND)
+        except live.GenerationError as exc:
+            self._send_json({"error": str(exc)}, HTTPStatus.BAD_GATEWAY)
         except Exception as exc:
             self._send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
 
 
 def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:
+    study.initialize(STUDY_RESPONSES_DIR)
     return ThreadingHTTPServer((host, port), StudioHandler)
 
 

@@ -27,3 +27,4 @@ node_modules/
 /models/
 /hw/
 /runs/study_responses/*.json
+/runs/study_responses/*.tmp

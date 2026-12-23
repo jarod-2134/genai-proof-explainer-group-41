@@ -1,4 +1,5 @@
 import { renderPlanToSvg } from "/svg_renderer.js";
+import { initGenerator, LEAN_EXAMPLES } from "/generate.js";
 
 const MODEL_ORDER = [
   { key: "gpt-6.1-terra|medium", modelId: "gpt-6.1-terra", effort: "medium", shortLabel: "Terra (medium)", label: "GPT-6.1 Terra (medium)", accent: false },
@@ -15,7 +16,7 @@ const LEAN_KEYWORDS = /\b(theorem|lemma|def|by|intro|have|choose|exact|simp|only
 
 const state = {
   bootstrap: null,
-  activeView: "explorer",
+  activeView: "generate",
   selectedProofId: "tier1_compl_union",
   selectedModelKey: "gpt-6.2-astra|xhigh",
   blindedSlot: "paper-a", // "paper-a" | "paper-b"
@@ -42,10 +43,10 @@ const state = {
     participantCode: "S01",
     groupOrArm: "Group 1",
     rotation: 0,
-    background: { mathLevel: "undergrad", leanExperience: "none" },
+    background: { mathLevel: "undergrad" },
     trialIndex: 0,
     trialStartedAt: null,
-    teacherTab: "first",
+    firstReview: null,
     trials: [],
     saveResult: null,
   },
@@ -137,7 +138,12 @@ function getCurrentPaperUrls(proof) {
 function initNav() {
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      switchView(btn.dataset.view);
+      const view = btn.dataset.view;
+      const url = new URL(location.href);
+      if (isRole(view) || view === "entry") url.searchParams.set("study", view);
+      else url.searchParams.delete("study");
+      history.replaceState(null, "", url);
+      switchView(view);
     });
   });
 
@@ -204,18 +210,29 @@ function initNav() {
 }
 
 function switchView(viewName) {
-  state.activeView = viewName;
+  const studyView = isRole(viewName) || viewName === "study";
+  if (studyView && viewName !== currentStudy) {
+    // Keep each form and its unsent answers when switching roles.
+    const root = document.getElementById("studyRoot");
+    studyTabs.set(currentStudy, {session: state.study, form: root.firstElementChild});
+    const saved = studyTabs.get(viewName);
+    currentStudy = viewName;
+    state.study = saved?.session ?? structuredClone(emptyStudy);
+    if (!saved) selectTrack(viewName === "teacher" ? "teacher_pdf" : "student_pdf");
+    root.replaceChildren(...(saved?.form ? [saved.form] : []));
+    root.classList.toggle("participant", isRole(viewName));
+  }
+  state.activeView = studyView ? "study" : viewName;
   document.querySelectorAll(".nav-btn").forEach((b) => {
     const on = b.dataset.view === viewName;
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", String(on));
   });
   document.querySelectorAll(".view").forEach((v) => {
-    v.classList.toggle("active", v.id === `view-${viewName}`);
+    v.classList.toggle("active", v.id === `view-${state.activeView}`);
   });
   // Hide proof strip on Qwen / Study views where it isn't needed for a calmer UI
-  document.getElementById("proofBar").style.display =
-    viewName === "explorer" || viewName === "compare" ? "" : "none";
+  document.getElementById("proofBar").hidden = viewName !== "explorer" && viewName !== "compare";
   renderActiveView();
 }
 
@@ -925,6 +942,26 @@ function renderExplorer() {
   renderVisualStage();
 }
 
+function initExamples(loadExample) {
+  for (const [index, example] of LEAN_EXAMPLES.entries()) {
+    const list = document.getElementById(example.brief ? "figureExamples" : "coreExamples");
+    const code = example.source.split("\n").map(highlightLeanLine).join("\n");
+    list.insertAdjacentHTML("beforeend", `
+      <article class="example">
+        <div class="example-header">
+          <h3 id="example-${index}">${esc(example.title)}</h3>
+          <button type="button" class="btn" aria-describedby="example-${index}">Load in Generate</button>
+        </div>
+        <pre class="lean-block" tabindex="0" aria-labelledby="example-${index}">${code}</pre>
+      </article>
+    `);
+    list.lastElementChild.querySelector("button").addEventListener("click", () => {
+      switchView("generate");
+      loadExample(example.source, example.brief ?? "");
+    });
+  }
+}
+
 /* ---------- View 2: Controlled Comparison (Astra vs. Terra) ---------- */
 
 function renderCompareView() {
@@ -977,7 +1014,7 @@ function renderCompareView() {
       <tr>
         <td>T${r.tier}</td>
         <td><strong>${esc(r.modelLabel)}</strong></td>
-        <td>${esc(r.revisedWorld)}</td>
+        <td>${esc(SHORT_PROOF_TITLES[r.proofId] || r.proofTitle || r.proofId)}</td>
         <td class="mono-meta">${r.initialErrors} → ${r.revisedErrors}</td>
         <td>
           <div class="metric-bar-wrap">
@@ -1002,12 +1039,12 @@ function renderCompareView() {
         <h2>Cross-Tier Measured Matrix (${summary.totalRuns} Isolated Runs)</h2>
         <span class="mono-meta">Deterministic output of backend.analyze_runs</span>
       </div>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead>
-          <tr><th>Tier</th><th>Model</th><th>Explanatory World (v2)</th><th>Errors</th><th>Expr Cov.</th><th>Event Cov.</th><th>SVG Ops (v1→v2)</th><th>ToolReqs</th></tr>
+          <tr><th>Tier</th><th>Model</th><th>Proof</th><th>Errors</th><th>Expr Cov.</th><th>Event Cov.</th><th>SVG Ops (v1→v2)</th><th>ToolReqs</th></tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
-      </table>
+      </table></div>
     </div>
   `;
 
@@ -1032,18 +1069,7 @@ function renderQwenView() {
   const q = state.bootstrap.qwenBaseline;
 
   root.innerHTML = `
-    <div class="section-heading">
-      <h2>Disqualified Small Baseline: ${esc(q.modelName)} (${esc(q.parameterCount)})</h2>
-      <span class="tag tag-warn">Qualitative Disqualification</span>
-    </div>
-
-    <div class="callout">
-      <div><strong>Why tested first:</strong> ${esc(q.courseContext)}</div>
-      <div style="margin-top:0.5rem;"><strong>Observed failure mode:</strong> ${esc(q.failureSummary)}</div>
-      <div style="margin-top:0.5rem;"><strong>Methodological decision:</strong> ${esc(q.whyDisqualifiedForStudy)}</div>
-    </div>
-
-    <table class="data-table" style="margin-bottom:1.5rem;">
+    <div class="table-scroll"><table class="data-table" aria-label="${esc(q.modelName)} baseline observations">
       <thead><tr><th>Tier</th><th>Proof</th><th>Outcome</th><th>Qualitative Observation</th></tr></thead>
       <tbody>
         ${q.tierObservations
@@ -1058,21 +1084,7 @@ function renderQwenView() {
           )
           .join("")}
       </tbody>
-    </table>
-
-    <div class="split-two">
-      <div class="compare-col">
-        <h3 style="margin:0; font-size:14.5px;">Controlled Replacement Design</h3>
-        <p class="subtle-text" style="margin:0;">${esc(q.replacementDesign.rationale)}</p>
-        <ul class="clean-list">
-          ${q.replacementDesign.models.map((m) => `<li><strong>${esc(m.modelId)} (${esc(m.reasoningEffort)}):</strong> ${esc(m.role)}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="compare-col">
-        <h3 style="margin:0; font-size:14.5px;">Scientific Honesty</h3>
-        <p class="subtle-text" style="margin:0;">${esc(q.disclosureNote)}</p>
-      </div>
-    </div>
+    </table></div>
   `;
 }
 
@@ -1085,6 +1097,180 @@ function getSvgStudyCondition(arm, trialIdx) {
     C: ["gpt-6.2-astra|xhigh", "gpt-6.1-terra|medium", "reviewed_text"],
   };
   return (table[arm] || table.A)[trialIdx % 3];
+}
+
+const studyRole = new URLSearchParams(location.search).get("study");
+const isRole = view => view === "student" || view === "teacher";
+const studyTabs = new Map();
+const emptyStudy = structuredClone(state.study);
+let currentStudy = "study";
+const questions = {
+  tier1_compl_union: [
+    "An element belongs to A but not to B. Does it belong to the complement of their union?",
+    "Yes, because it is absent from B.", "Yes, because it belongs to exactly one set.",
+    "No, because it must be absent from both sets.", "It depends on whether A and B overlap."
+  ],
+  tier2_ivt_preconnected: [
+    "Why must the two closed sets in the proof intersect?",
+    "Continuous functions always intersect.", "They are nonempty and together cover a preconnected space.",
+    "Both sets contain the same starting point.", "Every pair of closed sets intersects."
+  ],
+  tier3_tychonoff_ultrafilter: [
+    "Why is convergence in each coordinate sufficient for convergence in the product topology?",
+    "The product contains finitely many coordinates.", "Every coordinate has the same limit.",
+    "Compactness guarantees a unique limit.", "Each basic neighbourhood restricts only finitely many coordinates at once."
+  ]
+};
+
+function choices(name, label, values, labels = values, hint = "") {
+  return `<fieldset class="rating"><legend>${label}</legend><div>
+    ${values.map((v, i) => `<label><input required type="radio" name="${name}" value="${v}"><span>${labels[i]}</span></label>`).join("")}
+    </div>${hint}</fieldset>`;
+}
+
+function renderEntry() {
+  const {proofs, blindingMap} = state.bootstrap;
+  const root = document.getElementById("entryRoot");
+  const scale = [1,2,3,4,5];
+  root.innerHTML = `
+    <form class="study-shell evaluation" autocomplete="off">
+      <h2>Enter responses</h2>
+      <p class="subtle-text">One participant per entry. Select the paper they read for each proof. Ratings run from 1 (low) to 5 (high).</p>
+      <div class="entry-profile">
+        <div class="field"><label for="entryRole">Participant</label>
+          <select id="entryRole" name="role"><option value="student_pdf">Student</option><option value="teacher_pdf">Teacher</option></select></div>
+        <div class="field"><label for="entryCode">Participant code</label>
+          <input type="text" name="code" id="entryCode" maxlength="24" pattern="[A-Za-z0-9_\\-]+" placeholder="Auto-generated if blank"></div>
+        <div class="field"><label for="entryMath">Academic background</label>
+          <select id="entryMath" name="mathLevel"><option value="">Not recorded</option><option value="undergrad">Undergraduate</option><option value="grad">Master's / PhD</option><option value="faculty">Teacher / Lecturer</option></select></div>
+        <div class="field"><label for="entryFamiliarity">Experience with proofs</label>
+          <select id="entryFamiliarity" name="familiarity"><option value="">Not recorded</option><option>New to proofs</option><option>Some experience</option><option>Very familiar</option></select></div>
+      </div>
+      ${proofs.map(({proofId, tier}) => {
+        const [question, ...answers] = questions[proofId];
+        const slots = ["paper-a", "paper-b"];
+        const labels = slots.map((slot, i) => `${"AB"[i]} · ${blindingMap[proofId][slot].includes("terra") ? "Terra" : "Astra"}`);
+        return `<section class="entry-proof">
+          <div class="entry-row">
+            <h3>${tier}. ${SHORT_PROOF_TITLES[proofId].split(" (")[0]}</h3>
+            ${choices("slot"+tier, "Paper", slots, labels)}
+            ${choices("enjoyment"+tier, "Enjoyment", scale)}
+            ${choices("clarity"+tier, "Clarity", scale)}
+            ${choices("answer"+tier, "Answer", [..."ABCD"])}
+          </div>
+          <div class="entry-notes">
+            <details><summary>View question</summary><p>${question}</p>
+              <ol type="A">${answers.map(a => `<li>${a}</li>`).join("")}</ol>
+            </details>
+            <div class="field teacher-rating" hidden><label for="faith${tier}">Faithfulness</label>
+              <select name="faith${tier}" id="faith${tier}"><option value="">Not recorded</option>${scale.map(n => `<option>${n}</option>`).join("")}</select></div>
+            <div class="field"><textarea rows="1" name="feedback${tier}" maxlength="3000" aria-label="Proof ${tier} feedback" placeholder="Written feedback (optional)"></textarea></div>
+          </div>
+        </section>`;
+      }).join("")}
+      <div class="entry-actions">
+        <label><input type="checkbox" required name="consent"> The participant consented to use of these responses.</label>
+        <button class="btn-primary">Save entry</button>
+      </div>
+      <div role="status"></div>
+    </form>`;
+  const form = root.querySelector("form");
+  const status = form.querySelector('[role="status"]');
+  const button = form.querySelector("button");
+  const role = form.elements.role;
+  form.oninput = () => { status.textContent = ""; };
+  role.onchange = () => {
+    form.querySelectorAll(".teacher-rating").forEach(field => field.hidden = role.value !== "teacher_pdf");
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const teacher = data.role === "teacher_pdf";
+    const trials = proofs.map(({proofId, tier}) => {
+      const review = {slot: data["slot"+tier], enjoyment: +data["enjoyment"+tier], clarity: +data["clarity"+tier],
+        feedback: data["feedback"+tier].trim()};
+      if (teacher && data["faith"+tier]) review.faithfulness = +data["faith"+tier];
+      return {proofId, tier, reviews: [review], answer: data["answer"+tier]};
+    });
+    button.disabled = true;
+    status.textContent = "Saving…";
+    try {
+      const saved = await postStudy({
+        studyTrack: data.role, counterbalanceArm: "Manual", trials, consentGiven: data.consent === "on",
+        participantCode: data.code || (teacher ? "T" : "S") + crypto.randomUUID().slice(0, 8),
+        background: {mathLevel: data.mathLevel || null, familiarity: data.familiarity || null}
+      });
+      form.reset();
+      role.value = data.role;
+      state.bootstrap.studyCounts.total++;
+      status.textContent = `Saved ${saved.participantCode} to ${saved.file.split("/").pop()}. Ready for the next entry.`;
+    } catch {
+      status.textContent = "Save not confirmed. Your answers are still here. Check the server before retrying.";
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+function selectTrack(track) {
+  const st = state.study;
+  st.track = track;
+  const teacher = track === "teacher_pdf";
+  st.groupOrArm = teacher ? "Odd (A->B)" : track === "student_pdf" ? "Group 1" : "A";
+  st.participantCode = (teacher ? "T" : "S") + crypto.randomUUID().slice(0, 8);
+  st.background = {mathLevel: teacher ? "faculty" : "undergrad"};
+  const count = state.bootstrap.studyCounts[track] || 0;
+  if (count % 2) st.groupOrArm = teacher ? "Even (B->A)" : "Group 2";
+  st.rotation = count % 3;
+}
+
+function renderPaperTrial(root, st, proof) {
+  const teacher = st.track === "teacher_pdf";
+  const second = !!st.firstReview;
+  const firstA = ["Group 1", "Odd (A->B)"].includes(st.groupOrArm);
+  const slot = firstA !== second ? "paper-a" : "paper-b";
+  const base = `/api/blinded-paper/${proof.proofId}/${slot}`;
+  const [question, ...options] = questions[proof.proofId];
+  const rating = (name, label, low, high) =>
+    choices(name, label, [1,2,3,4,5], undefined, `<small>${low}<span>${high}</span></small>`);
+  root.innerHTML = `
+    <form class="study-shell evaluation">
+      <div class="section-heading"><h2>Proof ${st.trialIndex + 1} of 3 · Paper ${slot === "paper-a" ? "A" : "B"}</h2>
+        <a class="btn" href="${base}.pdf" target="_blank" rel="noreferrer">Open PDF ↗</a></div>
+      <p class="subtle-text">${teacher ? (second ? "Second version. " : "First version. ") : ""}You can refer to the paper while answering.</p>
+      <iframe class="study-paper-embed" src="${base}.html" title="Blinded manuscript"></iframe>
+      <div class="split-two">
+        ${rating("enjoyment","How enjoyable was this paper to read?", "Not at all", "Very enjoyable")}
+        ${rating("clarity","How easy was the explanation to follow?", "Very difficult", "Very easy")}
+      </div>
+      ${teacher ? rating("faithfulness","How faithfully does the explanation follow the mathematical argument?", "Not at all", "Very faithfully") : ""}
+      <div class="field"><label for="feedback">What made the explanation particularly easy or difficult to understand?</label>
+        <textarea required id="feedback" name="feedback" maxlength="3000" placeholder="Please omit names and personal details."></textarea></div>
+      ${!second ? `<fieldset class="answers"><legend>${question}</legend>
+        ${options.map((option,i) => `<label><input type="radio" required name="answer" value="${"ABCD"[i]}">${option}</label>`).join("")}
+      </fieldset>` : `<div class="field"><label for="preference">Which version would you prefer to teach from?</label>
+        <select required name="preference" id="preference"><option value="">Choose one</option><option value="paper-a">Paper A</option><option value="paper-b">Paper B</option><option value="tie">No preference</option></select></div>
+        <div class="field"><label for="rationale">Why? (optional)</label><input type="text" name="rationale" id="rationale" maxlength="1000"></div>`}
+      <button class="btn-primary" id="btnNextTrial">${teacher && !second ? "Read second version →" : st.trialIndex === 2 ? "Submit evaluation" : "Next proof →"}</button>
+    </form>`;
+  window.scrollTo(0,0);
+  root.querySelector("form").onsubmit = event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.target));
+    if (!data.feedback.trim()) return alert("Please enter a comment.");
+    const review = {slot, enjoyment: +data.enjoyment, clarity: +data.clarity, feedback: data.feedback.trim()};
+    if (teacher) review.faithfulness = +data.faithfulness;
+    if (teacher && !second) {
+      st.firstReview = review;
+      st.firstAnswer = data.answer;
+      return renderStudyView();
+    }
+    submitOrAdvanceTrial({
+      proofId: proof.proofId, tier: proof.tier, elapsedSeconds: Math.round((Date.now() - st.trialStartedAt) / 1000),
+      reviews: teacher ? [st.firstReview, review] : [review], answer: teacher ? st.firstAnswer : data.answer,
+      preferredSlot: data.preference, rationale: data.rationale
+    });
+  };
 }
 
 function renderStudyView() {
@@ -1104,17 +1290,18 @@ function renderStudyView() {
            <option value="B" ${st.groupOrArm === "B" ? "selected" : ""}>Arm B (Model 2 → Text → Model 1)</option>
            <option value="C" ${st.groupOrArm === "C" ? "selected" : ""}>Arm C (Model 1 → Model 2 → Text)</option>`;
 
+    window.scrollTo(0,0);
     root.innerHTML = `
       <div class="study-shell">
         <div class="section-heading" style="margin-bottom:0.45rem;">
-          <h2>Blinded Human Evaluation Protocol</h2>
-          <span class="tag">${state.bootstrap.studyResponseCount} saved session(s)</span>
+          <h2>${isRole(currentStudy) ? (currentStudy === "teacher" ? "Teacher evaluation" : "Student evaluation") : "Human evaluation"}</h2>
+          <span class="tag">${state.bootstrap.studyCounts.total} saved session(s)</span>
         </div>
         <p class="subtle-text" style="margin-top:0;">
-          The five-person pilot found six PDFs in one sitting impractical. Students now read one paper per proof. Teachers review both versions.
+          ${st.track === "interactive_svg" ? "Compare visual and written explanations." : (st.track === "teacher_pdf" ? "Read both versions of each proof. Answer the question after the first version and rate each paper separately." : "Read one paper per proof. Rate each explanation and answer one question.")} Submit at the end to save your responses. Avoid refreshing during the session.
         </p>
 
-        <div class="field">
+        <div class="field track-picker">
           <label>Study track</label>
           <div class="segmented" style="width:100%; display:grid; grid-template-columns:repeat(3,1fr);">
             <button type="button" class="seg-btn ${st.track === "student_pdf" ? "active accent-mark" : ""}" data-track="student_pdf">Students · 3 of 6 Blinded PDFs</button>
@@ -1124,15 +1311,15 @@ function renderStudyView() {
         </div>
 
         <div class="split-two">
-          <div class="field">
+          <div class="field track-picker">
             <label for="studyCode">Pseudonymous Participant ID (no real names)</label>
             <input type="text" id="studyCode" value="${esc(st.participantCode)}" />
           </div>
-          <div class="field">
+          <div class="field track-picker">
             <label for="studyGroup">Counterbalanced Assignment</label>
             <select id="studyGroup">${groupOptions}</select>
           </div>
-          ${st.track !== "interactive_svg" ? `<div class="field">
+          ${st.track !== "interactive_svg" ? `<div class="field track-picker">
             <label for="studyRotation">Proof order</label>
             <select id="studyRotation">
               <option value="0">1 → 2 → 3</option>
@@ -1144,27 +1331,23 @@ function renderStudyView() {
 
         <div class="split-two">
           <div class="field">
-            <label for="studyMath">Mathematics Background</label>
+            <label for="studyMath">Academic background</label>
             <select id="studyMath">
               <option value="undergrad" ${st.background.mathLevel === "undergrad" ? "selected" : ""}>Undergraduate student</option>
               <option value="grad" ${st.background.mathLevel === "grad" ? "selected" : ""}>Master's / PhD student</option>
-              <option value="faculty" ${st.background.mathLevel === "faculty" ? "selected" : ""}>Professor / Lecturer</option>
+              <option value="faculty" ${st.background.mathLevel === "faculty" ? "selected" : ""}>Teacher / Lecturer</option>
             </select>
           </div>
           <div class="field">
-            <label for="studyLean">Prior Lean 4 / Proof Assistant Experience</label>
-            <select id="studyLean">
-              <option value="none" ${st.background.leanExperience === "none" ? "selected" : ""}>None</option>
-              <option value="basic" ${st.background.leanExperience === "basic" ? "selected" : ""}>Basic familiarity</option>
-              <option value="experienced" ${st.background.leanExperience === "experienced" ? "selected" : ""}>Regular user</option>
-            </select>
+            <label for="studyFamiliarity">How familiar are you with mathematical proofs?</label>
+            <select id="studyFamiliarity"><option value="">Choose one</option><option>New to proofs</option><option>Some experience</option><option>Very familiar</option></select>
           </div>
         </div>
 
         <div class="field">
           <label style="display:flex; align-items:center; gap:0.5rem; font-weight:400; cursor:pointer;">
             <input type="checkbox" id="studyConsent" />
-            <span>I consent to participate in this anonymized Proof Explanation Studio study (responses stored locally without identifying data).</span>
+            <span>I consent to Group 41 storing my responses locally under my participant code for this study. I will omit identifying details.</span>
           </label>
         </div>
 
@@ -1172,11 +1355,10 @@ function renderStudyView() {
       </div>
     `;
 
+    if (st.track !== "interactive_svg") document.getElementById("studyRotation").value = String(st.rotation);
     root.querySelectorAll("[data-track]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        st.track = btn.dataset.track;
-        st.groupOrArm = st.track === "student_pdf" ? "Group 1" : st.track === "teacher_pdf" ? "Odd (A->B)" : "A";
-        st.participantCode = st.track === "teacher_pdf" ? "T01" : "S01";
+        selectTrack(btn.dataset.track);
         renderStudyView();
       });
     });
@@ -1186,17 +1368,19 @@ function renderStudyView() {
         alert("Please tick the informed consent checkbox before beginning.");
         return;
       }
-      st.participantCode = document.getElementById("studyCode").value.trim() || "P01";
+      const familiarity = document.getElementById("studyFamiliarity").value;
+      if (!familiarity) return alert("Please select your familiarity with proofs.");
+      st.participantCode = document.getElementById("studyCode").value.trim() || st.participantCode;
       st.groupOrArm = document.getElementById("studyGroup").value;
       st.rotation = Number(document.getElementById("studyRotation")?.value || 0);
       st.background = {
+        familiarity,
         mathLevel: document.getElementById("studyMath").value,
-        leanExperience: document.getElementById("studyLean").value,
       };
       st.started = true;
       st.finished = false;
       st.trialIndex = 0;
-      st.teacherTab = "first";
+      st.firstReview = null;
       st.trials = [];
       st.trialStartedAt = Date.now();
       renderStudyView();
@@ -1205,13 +1389,14 @@ function renderStudyView() {
   }
 
   if (st.finished) {
+    window.scrollTo(0,0);
     root.innerHTML = `
       <div class="study-shell">
         <h2>Session Complete</h2>
         <p class="subtle-text">Participant <code>${esc(st.participantCode)}</code> completed all 3 proofs under <code>${esc(st.track)}</code> (${esc(st.groupOrArm)}).</p>
-        ${st.saveResult ? `<div class="callout" style="margin:1rem 0;">Saved anonymized JSON to <code>${esc(st.saveResult.file)}</code>.</div>` : ""}
+        ${st.saveResult ? `<div class="callout" style="margin:1rem 0;">Responses saved to <code>${esc(st.saveResult.file)}</code>.</div>` : ""}
         <div class="pill-row">
-          <button class="btn-primary" id="btnDownloadJson" type="button">Download anonymized JSON</button>
+          <button class="btn-primary" id="btnDownloadJson" type="button">Download my responses</button>
           <button class="btn" id="btnResetStudy" type="button">Start another session</button>
         </div>
       </div>
@@ -1236,6 +1421,7 @@ function renderStudyView() {
       st.started = false;
       st.finished = false;
       st.saveResult = null;
+      selectTrack(st.track);
       renderStudyView();
     });
     return;
@@ -1244,157 +1430,7 @@ function renderStudyView() {
   const proof = state.bootstrap.proofs[(st.trialIndex + st.rotation) % 3];
   const spec = proto.proofs[proof.proofId];
 
-  // Track 1: Student 3-of-6 Blinded PDF Crossover
-  if (st.track === "student_pdf") {
-    const slot = st.groupOrArm === "Group 1" ? "paper-a" : "paper-b";
-    const paperLabel = slot === "paper-a" ? "Paper A" : "Paper B";
-    const htmlUrl = `/api/blinded-paper/${encodeURIComponent(proof.proofId)}/${slot}.html`;
-    const pdfUrl = `/api/blinded-paper/${encodeURIComponent(proof.proofId)}/${slot}.pdf`;
-
-    root.innerHTML = `
-      <div class="study-shell">
-        <div class="section-heading">
-          <h2>Task ${st.trialIndex + 1} of 3 · ${esc(SHORT_PROOF_TITLES[proof.proofId] || proof.title)}</h2>
-          <div class="pill-row">
-            <span class="tag">${esc(paperLabel)} (blinded)</span>
-            <a class="btn" href="${pdfUrl}" target="_blank" rel="noreferrer">Open PDF ↗</a>
-          </div>
-        </div>
-        <iframe class="study-paper-embed" src="${htmlUrl}" title="Blinded evaluation manuscript"></iframe>
-
-        <h3 style="margin:0.5rem 0 0.65rem; font-size:15px;">Comprehension Assessment (blind-scored 0–2 each; total 0–6)</h3>
-        ${spec.rubricQuestions
-          .map(
-            (q, idx) => `
-          <div class="field">
-            <label for="ans_${idx}">${idx + 1}. [${esc(q.dimension)}] ${esc(q.prompt)}</label>
-            <textarea id="ans_${idx}" placeholder="Concise mathematical answer…"></textarea>
-          </div>`
-          )
-          .join("")}
-
-        <div class="split-two">
-          <div class="field">
-            <label for="rateConf">Self-reported confidence (1–5)</label>
-            <div class="range-row"><input type="range" id="rateConf" min="1" max="5" value="3" /><strong id="valConf">3</strong></div>
-          </div>
-          <div class="field">
-            <label for="rateClar">Perceived clarity (1–5)</label>
-            <div class="range-row"><input type="range" id="rateClar" min="1" max="5" value="3" /><strong id="valClar">3</strong></div>
-          </div>
-        </div>
-
-        <button class="btn-primary" id="btnNextTrial" type="button">${st.trialIndex === 2 ? "Submit Anonymized Session" : "Save & Next Proof →"}</button>
-      </div>
-    `;
-
-    wireSliders();
-    document.getElementById("btnNextTrial").addEventListener("click", () =>
-      submitOrAdvanceTrial({
-        proofId: proof.proofId,
-        tier: proof.tier,
-        assignedBlindedSlot: slot,
-        elapsedSeconds: Math.round((Date.now() - st.trialStartedAt) / 1000),
-        answers: spec.rubricQuestions.map((q, idx) => ({
-          dimension: q.dimension,
-          response: document.getElementById(`ans_${idx}`).value.trim(),
-        })),
-        confidence_1_to_5: Number(document.getElementById("rateConf").value),
-        clarity_preference_1_to_5: Number(document.getElementById("rateClar").value),
-      })
-    );
-    return;
-  }
-
-  // Track 2: Teacher Blinded Paired Review (3 A/B pairs)
-  if (st.track === "teacher_pdf") {
-    const isOdd = st.groupOrArm.startsWith("Odd");
-    const firstSlot = isOdd ? "paper-a" : "paper-b";
-    const secondSlot = isOdd ? "paper-b" : "paper-a";
-    const activeSlot = st.teacherTab === "first" ? firstSlot : secondSlot;
-    const firstLabel = firstSlot === "paper-a" ? "Paper A" : "Paper B";
-    const secondLabel = secondSlot === "paper-a" ? "Paper A" : "Paper B";
-    const htmlUrl = `/api/blinded-paper/${encodeURIComponent(proof.proofId)}/${activeSlot}.html`;
-
-    root.innerHTML = `
-      <div class="study-shell">
-        <div class="section-heading">
-          <h2>Pair ${st.trialIndex + 1} of 3 · ${esc(SHORT_PROOF_TITLES[proof.proofId] || proof.title)}</h2>
-          <div class="segmented">
-            <button type="button" class="seg-btn ${st.teacherTab === "first" ? "active accent-mark" : ""}" data-ttab="first">1st: ${esc(firstLabel)}</button>
-            <button type="button" class="seg-btn ${st.teacherTab === "second" ? "active accent-mark" : ""}" data-ttab="second">2nd: ${esc(secondLabel)}</button>
-          </div>
-        </div>
-        <iframe class="study-paper-embed" src="${htmlUrl}" title="Blinded paired manuscript"></iframe>
-
-        <div class="split-two">
-          <div class="field">
-            <label for="faithA">Paper A — Mathematical faithfulness to Lean 4 (1–5)</label>
-            <div class="range-row"><input type="range" id="faithA" min="1" max="5" value="4" /><strong id="valFaithA">4</strong></div>
-          </div>
-          <div class="field">
-            <label for="faithB">Paper B — Mathematical faithfulness to Lean 4 (1–5)</label>
-            <div class="range-row"><input type="range" id="faithB" min="1" max="5" value="4" /><strong id="valFaithB">4</strong></div>
-          </div>
-        </div>
-        <div class="split-two">
-          <div class="field">
-            <label for="clarA">Paper A — Pedagogical clarity (1–5)</label>
-            <div class="range-row"><input type="range" id="clarA" min="1" max="5" value="4" /><strong id="valClarA">4</strong></div>
-          </div>
-          <div class="field">
-            <label for="clarB">Paper B — Pedagogical clarity (1–5)</label>
-            <div class="range-row"><input type="range" id="clarB" min="1" max="5" value="4" /><strong id="valClarB">4</strong></div>
-          </div>
-        </div>
-        <div class="split-two">
-          <div class="field">
-            <label for="prefPaper">Preferred manuscript for teaching</label>
-            <select id="prefPaper">
-              <option value="paper-a">Paper A</option>
-              <option value="paper-b">Paper B</option>
-              <option value="tie">No preference / Tie</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="teacherNote">Brief mathematical rationale</label>
-            <input type="text" id="teacherNote" placeholder="Key strength or defect noticed…" />
-          </div>
-        </div>
-
-        <button class="btn-primary" id="btnNextTrial" type="button">${st.trialIndex === 2 ? "Submit Anonymized Review" : "Save & Next Pair →"}</button>
-      </div>
-    `;
-
-    const tabs = root.querySelectorAll("[data-ttab]");
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (st.teacherTab === btn.dataset.ttab) return;
-        st.teacherTab = btn.dataset.ttab;
-        tabs.forEach((tab) => tab.classList.toggle("active", tab === btn));
-        root.querySelector("iframe").src = htmlUrl.replace(activeSlot, st.teacherTab === "first" ? firstSlot : secondSlot);
-      });
-    });
-    [["faithA", "valFaithA"], ["faithB", "valFaithB"], ["clarA", "valClarA"], ["clarB", "valClarB"]].forEach(([i, o]) => {
-      const inp = document.getElementById(i);
-      inp.addEventListener("input", () => (document.getElementById(o).textContent = inp.value));
-    });
-    document.getElementById("btnNextTrial").addEventListener("click", () =>
-      submitOrAdvanceTrial({
-        proofId: proof.proofId,
-        tier: proof.tier,
-        orderShown: [firstSlot, secondSlot],
-        elapsedSeconds: Math.round((Date.now() - st.trialStartedAt) / 1000),
-        faithfulness_paperA: Number(document.getElementById("faithA").value),
-        faithfulness_paperB: Number(document.getElementById("faithB").value),
-        clarity_paperA: Number(document.getElementById("clarA").value),
-        clarity_paperB: Number(document.getElementById("clarB").value),
-        preferredSlot: document.getElementById("prefPaper").value,
-        rationale: document.getElementById("teacherNote").value.trim(),
-      })
-    );
-    return;
-  }
+  if (st.track !== "interactive_svg") return renderPaperTrial(root, st, proof);
 
   // Track 3: Interactive SVG vs. Reviewed Text
   const condition = getSvgStudyCondition(st.groupOrArm, st.trialIndex);
@@ -1472,12 +1508,20 @@ function wireSliders() {
   rl?.addEventListener("input", () => (document.getElementById("valClar").textContent = rl.value));
 }
 
+async function postStudy(payload) {
+  const res = await fetch("/api/study/submit", {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error("Save failed");
+  return res.json();
+}
+
 async function submitOrAdvanceTrial(trialRecord) {
   const st = state.study;
   st.trials.push(trialRecord);
   if (st.trialIndex < 2) {
     st.trialIndex += 1;
-    st.teacherTab = "first";
+    st.firstReview = null;
     st.trialStartedAt = Date.now();
     renderStudyView();
     return;
@@ -1485,20 +1529,10 @@ async function submitOrAdvanceTrial(trialRecord) {
   const button = document.getElementById("btnNextTrial");
   button.disabled = true;
   try {
-    const res = await fetch("/api/study/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        consentGiven: true,
-        studyTrack: st.track,
-        participantCode: st.participantCode,
-        counterbalanceArm: st.groupOrArm,
-        background: st.background,
-        trials: st.trials,
-      }),
+    st.saveResult = await postStudy({
+      consentGiven: true, studyTrack: st.track, participantCode: st.participantCode,
+      counterbalanceArm: st.groupOrArm, background: st.background, trials: st.trials
     });
-    if (!res.ok) throw new Error("Save failed");
-    st.saveResult = await res.json();
   } catch {
     st.trials.pop();
     button.disabled = false;
@@ -1506,22 +1540,28 @@ async function submitOrAdvanceTrial(trialRecord) {
     return;
   }
   st.finished = true;
-  state.bootstrap.studyResponseCount += 1;
-  renderStudyView();
+  state.bootstrap.studyCounts.total += 1;
+  if (st.track !== "interactive_svg") state.bootstrap.studyCounts[st.track] += 1;
+  if (state.study === st) renderStudyView();
+  else for (const tab of studyTabs.values()) if (tab.session === st) tab.form = null;
 }
 
 function renderActiveView() {
   if (state.activeView === "explorer") renderExplorer();
   else if (state.activeView === "compare") renderCompareView();
   else if (state.activeView === "qwen") renderQwenView();
+  else if (state.activeView === "entry" && !document.getElementById("entryRoot").firstElementChild) renderEntry();
   else if (state.activeView === "study" && !document.getElementById("studyRoot").firstElementChild) renderStudyView();
 }
 
 async function main() {
+  initExamples(initGenerator());
   const res = await fetch("/api/bootstrap");
   if (!res.ok) throw new Error("The local server could not load the project data.");
   state.bootstrap = await res.json();
   initNav();
+  selectTrack("student_pdf");
+  if (isRole(studyRole) || studyRole === "entry") switchView(studyRole);
 
   // Pre-index events by proofId -> Map(eventId -> event) for O(1) hover highlighting
   for (const p of state.bootstrap.proofs) {

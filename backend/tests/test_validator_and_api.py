@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
+from pathlib import Path
 
+from backend import study
 from backend.planner import build_experiment_summary, list_saved_runs
 from backend.schemas import STUDY_RESPONSES_DIR, list_proofs, load_proof
 from backend.server import create_server
@@ -14,6 +17,29 @@ from backend.validator import validate_run_bundle
 
 
 class ProofExplanationStudioTests(unittest.TestCase):
+    def test_manual_papers_are_independent_of_assignment_and_role(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            study.initialize(directory)
+            for track in study.FILES:
+                trials = [
+                    {"proofId": pid, "answer": answer, "reviews": [
+                        {"slot": slot, "enjoyment": 4, "clarity": 3, "feedback": ""}]}
+                    for pid, answer, slot in zip(study.ANSWERS, "CBD", ["paper-a", "paper-b", "paper-b"])
+                ]
+                record = {"studyTrack": track, "counterbalanceArm": "Manual", "trials": trials}
+                path = study.save(directory, record)
+                self.assertEqual(path.name, study.FILES[track])
+                saved = json.loads(path.read_text(encoding="utf-8"))[0]["trials"]
+                self.assertTrue(all(t["correct"] for t in saved))
+                self.assertEqual([t["questionSlot"] for t in saved], ["paper-a", "paper-b", "paper-b"])
+                self.assertEqual([t["reviews"][0]["model"] for t in saved],
+                                 ["gpt-6.1-terra-medium", "gpt-6.1-terra-medium", "gpt-6.2-astra-xhigh"])
+                trials[0]["reviews"][0]["slot"] = "paper-c"
+                with self.assertRaises(ValueError):
+                    study.save(directory, record)
+            self.assertEqual(study.counts(directory), {"student_pdf": 0, "teacher_pdf": 0, "total": 2})
+
     def test_corpus_hashes_verify(self) -> None:
         proofs = list_proofs(verify_hash=True)
         self.assertEqual(len(proofs), 3)

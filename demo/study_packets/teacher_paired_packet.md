@@ -8,7 +8,7 @@
 
 ## Pair 1 — Tier 1: De Morgan's Law (`Set.compl_union`)
 - Files: `../blinded_pdfs/T1_DeMorgan_Paper_A.pdf` vs. `../blinded_pdfs/T1_DeMorgan_Paper_B.pdf`
-- Mathematical faithfulness to the Lean 4 proof (`compl_sup`) [1–5]: Paper A: `___` | Paper B: `___`
+- Faithfulness to the mathematical argument [1–5]: Paper A: `___` | Paper B: `___`
 - Pedagogical clarity for a 1st-year student [1–5]: Paper A: `___` | Paper B: `___`
 - Would you hand this to students without edits? Paper A: `[ ] Yes  [ ] Minor edit  [ ] No` | Paper B: `[ ] Yes  [ ] Minor edit  [ ] No`
 - Preferred manuscript & 1-sentence reason: `Paper A / Paper B / Tie — ____________________________________`

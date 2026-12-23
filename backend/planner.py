@@ -213,6 +213,25 @@ def _build_live_prompt(proof: dict[str, Any], custom_brief: str) -> str:
     )
 
 
+def request_json_completion(
+    messages: list[dict[str, str]], model_id: str, *, reasoning_effort: str | None = None,
+) -> dict[str, Any]:
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    api_base = os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1").rstrip("/")
+    body = {"model": model_id, "messages": messages, "response_format": {"type": "json_object"}}
+    if reasoning_effort:
+        body["reasoning_effort"] = reasoning_effort
+    request = urllib.request.Request(
+        f"{api_base}/chat/completions",
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=90) as response:
+        content = json.load(response)["choices"][0]["message"]["content"]
+    return json.loads(content)
+
+
 def generate_or_replay(
     proof_id: str,
     learner_brief: str,
@@ -226,8 +245,6 @@ def generate_or_replay(
     """
     proof = load_proof(proof_id, verify_hash=True)
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    api_base = os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1").rstrip("/")
-
     if mode != "replay" and api_key:
         started = time.time()
         prompt = _build_live_prompt(proof, learner_brief)
@@ -246,22 +263,9 @@ def generate_or_replay(
                     "role": "user",
                     "content": f"Schema/grounding repair (final attempt). Fix these validation errors:\n{json.dumps(last_errors)}",
                 })
-            body = json.dumps({
-                "model": model_id,
-                "messages": messages,
-                "response_format": {"type": "json_object"},
-            }).encode("utf-8")
-            req = urllib.request.Request(
-                f"{api_base}/chat/completions",
-                data=body,
-                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                method="POST",
-            )
             try:
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                raw_content = payload["choices"][0]["message"]["content"]
-                parsed = json.loads(raw_content)
+                parsed = request_json_completion(messages, model_id)
+                raw_content = json.dumps(parsed)
                 report = validate_run_bundle(
                     proof,
                     parsed.get("proposal", {}),

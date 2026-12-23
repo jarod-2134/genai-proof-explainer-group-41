@@ -5,7 +5,7 @@
 - **Instructions:** Read each 2-page PDF in order, then answer the 3 brief comprehension questions from your own understanding without peeking ahead. Do not write your real name on this sheet; use your assigned pseudonymous ID (e.g., `S01`).
 
 - **Pseudonymous Participant ID:** `________`  |  **Consent given:** `[ ] Yes`
-- **Math background:** `[ ] Undergrad  [ ] Master's/PhD  [ ] Other`  |  **Prior Lean 4 experience:** `[ ] None  [ ] Basic  [ ] Regular`
+- **Math background:** `[ ] Undergrad  [ ] Master's/PhD  [ ] Other`
 
 ---
 

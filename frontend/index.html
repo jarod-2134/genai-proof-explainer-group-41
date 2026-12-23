@@ -16,10 +16,15 @@
     </div>
 
     <nav class="mode-nav" role="tablist" aria-label="Workspace modes">
-      <button class="nav-btn active" data-view="explorer" role="tab" aria-selected="true">Explorer</button>
+      <button class="nav-btn active" data-view="generate" role="tab" aria-selected="true">Generate</button>
+      <button class="nav-btn" data-view="examples" role="tab" aria-selected="false">Examples</button>
+      <button class="nav-btn" data-view="explorer" role="tab" aria-selected="false">Explorer</button>
       <button class="nav-btn" data-view="compare" role="tab" aria-selected="false">Compare</button>
       <button class="nav-btn" data-view="qwen" role="tab" aria-selected="false">0.8B Baseline</button>
-      <button class="nav-btn" data-view="study" role="tab" aria-selected="false">Human Study</button>
+      <button class="nav-btn" data-view="student" role="tab" aria-selected="false">Students</button>
+      <button class="nav-btn" data-view="teacher" role="tab" aria-selected="false">Teachers</button>
+      <button class="nav-btn" data-view="entry" role="tab" aria-selected="false">Data entry</button>
+      <button class="nav-btn" data-view="study" role="tab" aria-selected="false">Study setup</button>
     </nav>
 
     <div class="topbar-actions">
@@ -27,10 +32,94 @@
     </div>
   </header>
 
-  <section class="proof-strip" id="proofBar" aria-label="Three-tier Mathlib4 Lean 4 benchmark ladder"></section>
+  <section class="proof-strip" id="proofBar" aria-label="Three-tier Mathlib4 Lean 4 benchmark ladder" hidden></section>
 
   <main class="workspace">
-    <section id="view-explorer" class="view active">
+    <section id="view-generate" class="view active">
+      <div class="container generate-layout">
+        <form id="generationForm" class="generation-form">
+          <h1>Explain a Lean proof</h1>
+          <div class="field">
+            <div class="generation-source-header">
+              <label for="generationSource">Lean 4 code</label>
+              <button type="button" class="btn" id="generationExample">Load example</button>
+            </div>
+            <textarea id="generationSource" name="source" placeholder="Paste a complete Lean statement and proof, including any imports." spellcheck="false" required></textarea>
+          </div>
+          <div class="split-two">
+            <div class="field">
+              <label for="generationModel">Model</label>
+              <select id="generationModel" name="model" required></select>
+            </div>
+            <div class="field">
+              <label for="generationEffort">Reasoning effort</label>
+              <select id="generationEffort" name="effort" required></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="generationAudience">Learner brief <span class="subtle-text">(optional)</span></label>
+            <input id="generationAudience" name="audience" type="text" maxlength="180" placeholder="E.g. Explain for a first-year mathematics student" />
+          </div>
+          <button type="submit" class="btn-primary" id="generateButton" disabled>Generate explanation</button>
+          <p id="generationStatus" class="subtle-text generation-status" role="status">Loading model settings…</p>
+        </form>
+
+        <div class="generation-result">
+          <div class="generation-empty" id="generationEmpty">
+            <span aria-hidden="true">⊢</span>
+            <h2>Your explanation</h2>
+            <p>Generate a paper and a walkthrough linked to your Lean source.</p>
+          </div>
+          <section id="generationOutput" class="generation-output" aria-label="Generated explanation" hidden>
+            <header class="generation-result-head">
+              <h2 id="generationTitle"></h2>
+              <p id="generationMeta" class="subtle-text"></p>
+              <div class="generation-output-actions">
+                <div class="segmented" aria-label="Output format">
+                  <button type="button" class="seg-btn active" id="generationPaperTab" aria-pressed="true">Paper</button>
+                  <button type="button" class="seg-btn" id="generationStepsTab" aria-pressed="false">Walkthrough</button>
+                </div>
+                <a class="btn" id="generationPdf" download>Download PDF</a>
+              </div>
+              <p id="generationPdfStatus" class="subtle-text" hidden></p>
+            </header>
+            <iframe id="generationPaper" title="Generated academic paper"></iframe>
+            <div class="generation-steps" id="generationSteps" hidden>
+              <div class="canvas-frame" id="generationDiagram"></div>
+              <h3 id="generationStepLabel"></h3>
+              <p id="generationStepText"></p>
+              <pre id="generationStepSource"></pre>
+              <div class="generation-step-actions">
+                <button type="button" class="btn" id="generationPrevious">Previous step</button>
+                <button type="button" class="btn" id="generationNext">Next step</button>
+              </div>
+              <section class="generation-scope">
+                <h3>Assumptions and gaps</h3>
+                <p id="generationScope"></p>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-examples" class="view">
+      <div class="container" id="examplesRoot">
+        <h1>Lean examples</h1>
+        <div class="examples-grid">
+          <section aria-labelledby="coreExamplesTitle">
+            <h2 id="coreExamplesTitle">Core Lean</h2>
+            <div id="coreExamples"></div>
+          </section>
+          <section aria-labelledby="figureExamplesTitle">
+            <h2 id="figureExamplesTitle">Figures with Mathlib</h2>
+            <div id="figureExamples"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-explorer" class="view">
       <div class="explorer-split">
         <aside class="formal-rail" id="formalRail"></aside>
         <div class="artifact-stage">
@@ -53,6 +142,9 @@
 
     <section id="view-study" class="view">
       <div class="container container-narrow" id="studyRoot"></div>
+    </section>
+    <section id="view-entry" class="view">
+      <div class="container" id="entryRoot"></div>
     </section>
   </main>
 
